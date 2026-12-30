@@ -5,5 +5,8 @@
   "online_locked": false,
   "message": "",
   "update_url": "",
-  "announcement": ""
+  "announcement": "",
+  "patch_version": 0,
+  "patch_url": "",
+  "patch_sha256": ""
 }
