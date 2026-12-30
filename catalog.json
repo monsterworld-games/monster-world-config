@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "prices": {
+    "wheel_legend": 100,
+    "wheel_skins": 160
+  },
+  "hide": [],
+  "show": [],
+  "names": {}
+}
