@@ -6,7 +6,7 @@
   "message": "",
   "update_url": "",
   "announcement": "",
-  "patch_version": 0,
-  "patch_url": "",
-  "patch_sha256": ""
+  "patch_version": 1,
+  "patch_url": "https://monsterworld-games.github.io/monster-world-config/patch_v1.pck",
+  "patch_sha256": "0b83e1dc6ea8a7e246d5d50cb000663f9f2a128d1da75479c09b4bd1c9859ad7"
 }
