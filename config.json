@@ -1,11 +1,11 @@
 {
  "min_version": 1,
  "latest_version": 1,
- "locked": false,
+ "locked": true,
  "online_locked": false,
  "message": "",
  "update_url": "",
  "announcement": "",
- "maintenance_at": "",
- "maintenance_note": ""
+ "maintenance_at": "2026-12-30 23:08",
+ "maintenance_note": "اللعبة تحت الصيانة لتحديث سريع - نرجع بعد 5 دقايق"
 }
