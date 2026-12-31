@@ -181,6 +181,8 @@ input:hover,select:hover{border-color:#33415f}
 .note{line-height:1.7}
 .diff .line{padding:4px 0;line-height:1.6}
 #toast{transition:opacity .18s ease,transform .18s ease}
+input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18)}
+.err.soft{color:#e6b34d}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 @media (max-width:430px){
   :root{--pad:14px}
@@ -360,6 +362,7 @@ input:hover,select:hover{border-color:#33415f}
           <input type="text" id="code-new" placeholder="كود جديد" dir="ltr">
           <button class="btn gold" id="code-add" style="flex:0 0 auto">ضيفي</button>
         </div>
+        <div class="hint" id="code-note"></div>
       </div>
     </div>
 
@@ -529,7 +532,33 @@ const $ = (id) => document.getElementById(id);
 const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const num = (v, d) => { const n = parseInt(String(v == null ? "" : v).replace(/[^\d-]/g, ""), 10); return isNaN(n) ? (d || 0) : n; };
+const toLatin = (v) => String(v == null ? "" : v).replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660)).replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0));
+const intOf = (v) => {
+  const s0 = toLatin(v).trim().replace(/[,\s]/g, "");
+  if (!/^[+-]?\d+(\.\d+)?$/.test(s0)) return null;
+  const n = Math.trunc(Number(s0));
+  return Number.isFinite(n) ? n : null;
+};
+const num = (v, d) => { const n = intOf(v); return n === null ? (d || 0) : n; };
+function numField(inp, apply, opt) {
+  const o = opt || {};
+  const check = () => {
+    const raw = String(inp.value || "").trim();
+    if (!raw) { inp.classList.remove("bad"); apply(0); return; }
+    const n = intOf(raw);
+    const bad = n === null || (o.min != null && n < o.min) || (o.max != null && n > o.max);
+    inp.classList.toggle("bad", bad);
+    if (!bad) apply(n);
+  };
+  inp.oninput = check;
+  inp.onblur = () => {
+    const n = intOf(inp.value);
+    if (n !== null) inp.value = String(Math.min(o.max == null ? n : o.max, Math.max(o.min == null ? n : o.min, n)));
+    check();
+  };
+  return check;
+}
+const badFields = () => document.querySelectorAll("input.bad").length;
 
 /* ---------- المفتاح ---------- */
 let TOKEN = "";
@@ -541,6 +570,13 @@ function forgetToken() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {
 const S = { base: {}, work: {}, sha: {}, loaded: false, saving: false, lastCommit: "", sel: null };
 
 /* ---------- GitHub ---------- */
+async function tfetch(url, opt) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => { try { ctl.abort(); } catch (e) {} }, 25000);
+  try { return await fetch(url, Object.assign({}, opt || {}, { signal: ctl.signal })); }
+  catch (e) { throw new Error(e && e.name === "AbortError" ? "TIMEOUT" : "NET"); }
+  finally { clearTimeout(t); }
+}
 function b64encode(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = ""; const chunk = 0x8000;
@@ -554,7 +590,7 @@ function b64decode(b64) {
   return new TextDecoder().decode(u);
 }
 async function ghGet(file) {
-  const r = await fetch(`${API}${file}?ref=${BRANCH}&t=${Date.now()}`, {
+  const r = await tfetch(`${API}${file}?ref=${BRANCH}&t=${Date.now()}`, {
     headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
     cache: "no-store"
   });
@@ -567,7 +603,7 @@ async function ghGet(file) {
 async function ghPut(file, text, sha, message) {
   const body = { message, content: b64encode(text), branch: BRANCH };
   if (sha) body.sha = sha;
-  const r = await fetch(`${API}${file}`, {
+  const r = await tfetch(`${API}${file}`, {
     method: "PUT",
     headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
     body: JSON.stringify(body)
@@ -719,31 +755,6 @@ function renderMain() {
 }
 
 /* ---------- رسم: الهدايا ---------- */
-function giftWho(g) {
-  if (g.to_code) return "للاعب بكوده: " + g.to_code;
-  if (g.to_name) return "للاعب باسمه: " + g.to_name;
-  return "لكل اللاعبين";
-}
-function giftWhat(g) {
-  const out = [];
-  if (num(g.coins) > 0) out.push(num(g.coins) + " عملة");
-  (g.skins || []).forEach(s => out.push("سكن: " + s));
-  (g.skills || []).forEach(s => out.push("مهارة: " + s));
-  return out;
-}
-function giftWho(g) {
-  if (String(g.to || "") === "*") return "لكل اللاعبين";
-  if (g.to_code) return "كود " + String(g.to_code) + (g.to_name ? " · " + String(g.to_name) : "");
-  if (g.to_name) return "اسم " + String(g.to_name);
-  return "من غير مستلم";
-}
-function giftWhat(g) {
-  const out = [];
-  if (num(g.coins)) out.push(num(g.coins) + " عملة");
-  if (Array.isArray(g.skins) && g.skins.length) out.push("سكنات: " + g.skins.join(", "));
-  if (Array.isArray(g.skills) && g.skills.length) out.push("مهارات: " + g.skills.join(", "));
-  return out;
-}
 function renderGifts() {
   const box = $("gift-list"); box.innerHTML = "";
   const arr = (S.work.gifts.gifts = S.work.gifts.gifts || []);
@@ -787,23 +798,22 @@ function setGiftMode(m) {
 document.querySelectorAll("#gift-mode .btn").forEach(b => { b.onclick = () => setGiftMode(b.dataset.mode); });
 $("g-add").onclick = () => {
   const err = $("g-err");
-  err.textContent = "";
-  const code = $("g-code").value.trim().toUpperCase();
+  err.textContent = ""; err.className = "err";
+  const code = $("g-code").value.trim().toUpperCase().replace(/\s+/g, "");
   const name = $("g-name").value.trim();
+  const coinsRaw = String($("g-coins").value || "").trim();
   const coins = num($("g-coins").value);
   const skins = $("g-skins").value.split(",").map(x => x.trim()).filter(Boolean);
   const skills = $("g-skills").value.split(",").map(x => x.trim()).filter(Boolean);
   const msg = $("g-msg").value.trim();
   const exp = $("g-exp").value.trim();
-  if (giftMode() === "one" && !code) {
-    err.textContent = "لازم كود اللاعب — اللعبة بتطابق بالكود، والاسم لوحده مش كفاية.";
-    return;
-  }
-  if (!coins && !skins.length && !skills.length) {
-    err.textContent = "الهدية من غير حاجة. حدّدي عملات أو سكن أو مهارة.";
-    return;
-  }
-  const g = { id: "gift-" + Date.now().toString(36) };
+  if (giftMode() === "one" && !code) { err.textContent = "لازم كود اللاعب — اللعبة بتطابق بالكود، والاسم لوحده مش كفاية."; return; }
+  if (coinsRaw && intOf(coinsRaw) === null) { err.textContent = "العملات لازم تكون رقم صحيح — من غير حروف ولا كسور."; return; }
+  if (coinsRaw && intOf(coinsRaw) < 0) { err.textContent = "العملات لازم تكون صفر أو أكتر."; return; }
+  if (coins > 1000000000) { err.textContent = "الرقم كبير أوي — أقصى حد مليار عملة."; return; }
+  if (exp && !/^\d{4}-\d{2}-\d{2}$/.test(exp)) { err.textContent = "تاريخ الانتهاء بالشكل ده: 2026-12-31"; return; }
+  if (!coins && !skins.length && !skills.length) { err.textContent = "الهدية من غير حاجة. حدّدي عملات أو سكن أو مهارة."; return; }
+  const g = { id: "gift-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5) };
   if (giftMode() === "all") g.to = "*";
   else { g.to_code = code; if (name) g.to_name = name; }
   if (coins) g.coins = coins;
@@ -814,9 +824,13 @@ $("g-add").onclick = () => {
   g.created = new Date().toISOString().slice(0, 16).replace("T", " ");
   S.work.gifts.gifts = S.work.gifts.gifts || [];
   S.work.gifts.gifts.push(g);
+  const unknown = giftMode() === "one" && (S.work.codes.codes || []).map(c => codeText(c).toUpperCase()).indexOf(code) === -1;
   $("g-code").value = ""; $("g-name").value = ""; $("g-coins").value = ""; $("g-skins").value = "";
   $("g-skills").value = ""; $("g-msg").value = ""; $("g-exp").value = "";
-  renderGifts(); markDirty(); toast("الهدية اتضافت — دوسي حفظ");
+  $("g-coins").classList.remove("bad");
+  renderGifts(); markDirty();
+  if (unknown) { err.className = "err soft"; err.textContent = "الهدية اتضافت، بس الكود ده مش في قايمة الأكواد — اللاعب مش هيستلمها قبل ما الكود يبقى في القايمة."; }
+  else toast("الهدية اتضافت — دوسي حفظ");
 };
 
 /* ---------- رسم: الأكواد (محرر) ---------- */
@@ -910,7 +924,7 @@ function codeCard(c, i) {
   };
   const write = () => {
     c.type = fType.value;
-    if (c.type === "coins") c.amount = num(fAmount.value);
+    if (c.type === "coins") { c.amount = num(fAmount.value); fAmount.classList.toggle("bad", !!fAmount.value.trim() && intOf(fAmount.value) === null); }
     if (c.type === "skill" || c.type === "skin") c.id = fId.value.trim();
     c.uses = fUses.value === "-1" ? -1 : (fUses.value === "n" ? Math.max(1, num(fN.value, 1)) : 1);
     c.label = fLabel.value.trim();
@@ -956,7 +970,7 @@ function renderShop() {
     if (c.names[k]) chips.appendChild(el("span", "chip", "الاسم: " + esc(c.names[k])));
     item.appendChild(chips);
     const inp = el("input"); inp.type = "number"; inp.min = "0"; inp.value = num(c.prices[k]); inp.style.marginTop = "10px";
-    inp.oninput = () => { c.prices[k] = num(inp.value); markDirty(); };
+    numField(inp, (n) => { c.prices[k] = n; markDirty(); }, { min: 0, max: 1000000000 });
     item.appendChild(inp);
     pl.appendChild(item);
   });
@@ -1260,6 +1274,12 @@ function openTab(name) {
   $("crumb-title").textContent = t ? t[2] : "";
   try { localStorage.setItem(TAB_KEY, name); } catch (e) {}
   window.scrollTo(0, 0);
+  try {
+    if (S.loaded && !NAV_FROM_POP) {
+      if (isHome) history.replaceState({ s: "home" }, "", location.pathname + location.search);
+      else if (location.hash !== "#" + name) history.pushState({ s: name }, "", "#" + name);
+    }
+  } catch (e) {}
   if (name === "drag") requestAnimationFrame(drawFrame);
 }
 $("back").onclick = () => openTab("home");
@@ -1334,26 +1354,39 @@ $("maint-2min").onclick = () => {
   const v = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
   $("in-maint-at").value = v; S.work.config.maintenance_at = dtToText(v); explainMaint(); markDirty();
 };
+numField($("g-coins"), () => {}, { min: 0, max: 1000000000 });
 $("in-maint-note").oninput = () => { S.work.config.maintenance_note = $("in-maint-note").value; markDirty(); };
 $("in-announce").oninput = () => { S.work.config.announcement = $("in-announce").value; markDirty(); };
 $("in-message").oninput = () => { S.work.config.message = $("in-message").value; markDirty(); };
-$("in-minver").oninput = () => { S.work.config.min_version = num($("in-minver").value); markDirty(); };
-$("in-latver").oninput = () => { S.work.config.latest_version = num($("in-latver").value); markDirty(); };
+numField($("in-minver"), (n) => { S.work.config.min_version = n; markDirty(); }, { min: 0, max: 999999 });
+numField($("in-latver"), (n) => { S.work.config.latest_version = n; markDirty(); }, { min: 0, max: 999999 });
 $("in-upurl").oninput = () => { S.work.config.update_url = $("in-upurl").value; markDirty(); };
 
 /* ---------- إضافة ---------- */
 $("code-add").onclick = () => {
-  const v = $("code-new").value.trim();
-  if (!v) return;
+  const note = $("code-note");
+  note.textContent = ""; note.className = "hint";
+  const v = $("code-new").value.trim().toUpperCase().replace(/\s+/g, "");
+  if (!v) { note.textContent = "اكتبي الكود الأول."; return; }
+  if (!/^[A-Z0-9_-]+$/.test(v)) { note.textContent = "الكود بحروف إنجليزي وأرقام بس — من غير مسافات ولا رموز."; return; }
   S.work.codes.codes = S.work.codes.codes || [];
-  S.work.codes.codes.push({ code: v, type: "coins", amount: 100, uses: 1, id: "" }); $("code-new").value = "";
-  renderCodes(); markDirty();
+  if (S.work.codes.codes.some(c => codeText(c).toUpperCase() === v)) { note.textContent = "الكود «" + v + "» موجود بالفعل في القايمة."; return; }
+  S.work.codes.codes.push({ code: v, type: "coins", amount: 100, uses: 1, id: "" });
+  $("code-new").value = ""; renderCodes(); markDirty();
+  note.textContent = "اتضاف «" + v + "» — لسه محتاج حفظ.";
 };
-$("price-add").onclick = () => { S.work.catalog.prices = S.work.catalog.prices || {}; S.work.catalog.prices["اسم_العنصر"] = 0; renderShop(); markDirty(); };
+function freeKey(obj, base) { let k = base, i = 2; while (Object.prototype.hasOwnProperty.call(obj, k)) k = base + " " + i++; return k; }
+$("price-add").onclick = () => { S.work.catalog.prices = S.work.catalog.prices || {}; S.work.catalog.prices[freeKey(S.work.catalog.prices, "عنصر جديد")] = 0; renderShop(); markDirty(); };
 $("shop-hide").onclick = () => { const v = $("shop-item").value.trim(); if (!v) return; S.work.catalog.hide = S.work.catalog.hide || []; if (S.work.catalog.hide.indexOf(v) === -1) S.work.catalog.hide.push(v); $("shop-item").value = ""; renderShop(); markDirty(); };
 $("shop-show").onclick = () => { const v = $("shop-item").value.trim(); if (!v) return; S.work.catalog.show = S.work.catalog.show || []; if (S.work.catalog.show.indexOf(v) === -1) S.work.catalog.show.push(v); $("shop-item").value = ""; renderShop(); markDirty(); };
-$("name-add").onclick = () => { S.work.catalog.names = S.work.catalog.names || {}; S.work.catalog.names["اسم_العنصر"] = ""; renderShop(); markDirty(); };
-$("text-add").onclick = () => { S.work.config.texts = S.work.config.texts || {}; S.work.config.texts["نص قديم"] = ""; renderTexts(); markDirty(); };
+$("name-add").onclick = () => { S.work.catalog.names = S.work.catalog.names || {}; S.work.catalog.names[freeKey(S.work.catalog.names, "اسم جديد")] = ""; renderShop(); markDirty(); };
+$("text-add").onclick = () => {
+  S.work.config.texts = S.work.config.texts || {};
+  S.work.config.texts[freeKey(S.work.config.texts, "نص جديد")] = "";
+  renderTexts(); markDirty();
+  const ins = $("text-list").querySelectorAll("input");
+  if (ins.length) { const last = ins[ins.length - 1]; last.focus(); if (last.select) last.select(); }
+};
 
 /* ---------- السحب ---------- */
 $("drag-target").onchange = () => drawFrame();
@@ -1388,13 +1421,22 @@ $("node-add").onclick = () => {
 window.addEventListener("resize", () => { if ($("sec-drag").classList.contains("on")) drawFrame(); });
 
 /* ---------- متقدم ---------- */
+let ADV_CONFIRM = "";
 $("adv-check").onclick = () => {
   try {
     const o = JSON.parse($("adv-json").value);
-    if (typeof o !== "object" || Array.isArray(o)) throw new Error("لازم يكون كائن {}");
+    if (typeof o !== "object" || Array.isArray(o) || !o) throw new Error("لازم يكون كائن {}");
+    const dropped = Object.keys(S.base.config || {}).filter(k => !(k in o));
+    const critical = ["texts", "ui", "patch_version", "patch_url", "patch_sha256", "locked", "maintenance_at"].filter(k => dropped.indexOf(k) !== -1);
+    if (critical.length && ADV_CONFIRM !== "yes") {
+      ADV_CONFIRM = "yes";
+      $("adv-msg").innerHTML = '<span style="color:var(--bad)">النسخة دي هتشيل من اللعبة: ' + esc(critical.join(" · ")) + '</span><br><span class="hint">لو ده مقصود، دوسي «راجعي التنسيق» تاني.</span>';
+      return;
+    }
+    ADV_CONFIRM = "";
     S.work.config = o;
     renderMain(); renderTexts(); renderDrag(); markDirty();
-    $("adv-msg").innerHTML = '<span style="color:var(--ok)">التنسيق سليم ✓</span>';
+    $("adv-msg").innerHTML = '<span style="color:var(--ok)">التنسيق سليم ✓</span>' + (dropped.length ? '<br><span class="hint">هيتشال: ' + esc(dropped.join(" · ")) + "</span>" : "");
   } catch (e) {
     $("adv-msg").innerHTML = '<span style="color:var(--bad)">فيه غلطة: ' + esc(e.message) + "</span>";
   }
@@ -1572,6 +1614,15 @@ async function waitLive(changes) {
   return false;
 }
 async function doSave() {
+  if (S.saving) return;
+  const bad = badFields();
+  if (bad) {
+    $("sheet-title").textContent = "فيه خانة غلط";
+    $("sheet-body").innerHTML = '<div class="note">فيه ' + bad + ' خانة رقمها مش صح (معلّمة بالأحمر). صلّحيها الأول — مش هحفظ رقم غلط.</div>';
+    $("sheet-ok").classList.add("hidden");
+    $("sheet-cancel").textContent = "تمام";
+    return;
+  }
   const changes = changedFiles();
   if (!changes.length) return;
   S.saving = true; markDirty();
@@ -1616,9 +1667,13 @@ async function doSave() {
     const m = String(err.message || err);
     const msg = m === "TOKEN_BAD" ? "المفتاح مش مقبول أو انتهى. اعملي واحد جديد من الإعدادات والصقيه."
       : m === "CONFLICT" ? "حد تاني عدّل الملف في نفس اللحظة. اقفلي الرسالة، اضغطي «اقرأي كل حاجة من السيرفر من جديد»، وبعدين احفظي تاني."
+      : m === "TIMEOUT" ? "جيت هاب مبيردّش. الشبكة واقفة — كل اللي كتبتيه لسه هنا. جرّبي تحفظي تاني بعد شوية."
+      : m === "NET" ? "الشبكة قطعت والحفظ وقف. كل اللي كتبتيه لسه هنا — جرّبي تاني."
       : m;
+    const landed = commits.map(c => c.file).join(" · ");
     $("sheet-title").textContent = "مش اتحفظ";
-    $("sheet-body").innerHTML = '<div class="note">' + esc(msg) + "</div>";
+    $("sheet-body").innerHTML = '<div class="note">' + esc(msg) + "</div>" +
+      (landed ? '<div class="hint">اللي اتحفظ فعلاً: <span class="mono">' + esc(landed) + "</span> — الباقي لسه في الشاشة. دوسي حفظ تاني وكمّلي.</div>" : "");
     $("sheet-ok").classList.add("hidden");
     $("sheet-cancel").textContent = "تمام";
     setStatus("فيه مشكلة", false);
@@ -1644,6 +1699,20 @@ $("sheet-ok").onclick = () => {
   doSave();
 };
 
+/* ---------- حماية من القفل والرجوع ---------- */
+window.addEventListener("beforeunload", (e) => {
+  if (S.loaded && changedFiles().length) { e.preventDefault(); e.returnValue = "فيه تغييرات مش متحفظة"; return "فيه تغييرات مش متحفظة"; }
+});
+window.addEventListener("popstate", (e) => {
+  const st = e.state && e.state.s;
+  const fromHash = location.hash ? location.hash.slice(1) : "";
+  const want = st || fromHash || "home";
+  NAV_FROM_POP = true;
+  openTab($("sec-" + want) ? want : "home");
+  NAV_FROM_POP = false;
+});
+let NAV_FROM_POP = false;
+
 /* ---------- بداية ---------- */
 (function init() {
   const t = savedToken();
@@ -1660,3 +1729,4 @@ $("sheet-ok").onclick = () => {
 </script>
 </body>
 </html>
+
