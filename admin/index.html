@@ -101,7 +101,7 @@ textarea{min-height:120px;line-height:1.5;direction:ltr;text-align:left;font-fam
   <div class="status" id="status">بتحميل…</div>
 </div>
 
-<div class="tabs" id="tabs">
+<div class="tabs hidden" id="tabs">
   <div class="tab active" data-sec="main">الصيانة</div>
   <div class="tab" data-sec="gifts">الهدايا</div>
   <div class="tab" data-sec="codes">الأكواد</div>
@@ -284,7 +284,7 @@ textarea{min-height:120px;line-height:1.5;direction:ltr;text-align:left;font-fam
   </div>
 </div>
 
-<div class="bar">
+<div class="bar hidden" id="bar">
   <div class="inner">
     <div class="dirty" id="dirty">مفيش تغييرات</div>
     <button class="btn gold" id="save">حفظ وتحديث اللعبة</button>
@@ -325,9 +325,11 @@ let TOKEN = "";
 function savedToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
 function saveToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
 function forgetToken() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
-function showApp() { $("setup-card").classList.add("hidden"); $("sections").classList.remove("hidden"); }
+function showApp() { $("setup-card").classList.add("hidden"); $("sections").classList.remove("hidden"); $("tabs").classList.remove("hidden"); $("bar").classList.remove("hidden"); }
 function showSetup(msg) {
   $("sections").classList.add("hidden");
+  $("tabs").classList.add("hidden");
+  $("bar").classList.add("hidden");
   $("setup-card").classList.remove("hidden");
   $("setup-msg").innerHTML = msg || "";
 }
