@@ -297,31 +297,34 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
         <input type="text" id="in-message" placeholder="مثال: بنصلّح حاجة صغيرة ونرجع">
       </div>
 
+      <button class="btn ghost wide" id="more-main" style="margin-bottom:14px">إعدادات نادرة (تحديث إجباري، اللعب الجماعي، المفتاح)</button>
+      <div id="main-more" class="hidden">
       <div class="card">
         <h2>تحديث إجباري</h2>
-        <p class="lead">لو «أقل نسخة مسموحة» أكبر من نسخة اللاعب، اللعبة تطلب منه يحدّث وميفتحش.</p>
+        <p class="lead">لو «أقل نسخة تقبلها اللعبة» أكبر من نسخة اللاعب، اللعبة تطلب منه يحدّث وميفتحش.</p>
         <div class="row">
           <div><label>أقل نسخة مسموحة</label><input type="number" id="in-minver" min="0" step="1"></div>
-          <div><label>آخر نسخة</label><input type="number" id="in-latver" min="0" step="1"></div>
+          <div><label>آخر نسخة نزلت</label><input type="number" id="in-latver" min="0" step="1"></div>
         </div>
-        <label>رابط التحديث</label>
+        <label>لينك التحديث في المتجر</label>
         <input type="text" id="in-upurl" placeholder="https://play.google.com/store/apps/details?id=..." dir="ltr">
       </div>
 
       <div class="card">
-        <h2>صيانة الأونلاين</h2>
-        <p class="lead">بتقفل اللعب الأونلاين بس، واللعب العادي بيفضل شغال.</p>
+        <h2>قفل اللعب الجماعي</h2>
+        <p class="lead">بيقفل اللعب مع الناس بس، واللعب العادي بيفضل شغال.</p>
         <button class="btn ghost wide" id="btn-online">أوقف الأونلاين</button>
       </div>
 
       <div class="card">
-        <h2>المفتاح على التليفون</h2>
-        <p class="lead">المفتاح ده هو اللي بيخلي اللوحة تحفظ. موجود على المتصفح ده بس.</p>
-        <button class="btn danger wide" id="key-forget">امسحي المفتاح من الموبايل</button>
-        <label>مفتاح جديد (لو القديم انتهى)</label>
+        <h2>مفتاح الحفظ</h2>
+        <p class="lead">ده اللي بيخلي اللوحة تحفظ. محفوظ على التليفون ده بس.</p>
+        <button class="btn danger wide" id="key-forget">امسحي المفتاح من التليفون</button>
+        <label>مفتاح جديد</label>
         <input type="password" id="new-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
         <button class="btn gold wide" id="key-change" style="margin-top:10px">تغيير المفتاح</button>
         <div id="key-msg" class="hint" style="margin-top:8px"></div>
+      </div>
       </div>
     </div>
 
@@ -334,9 +337,10 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
           <button class="btn" data-mode="all">لكل اللاعبين</button>
         </div>
         <div id="gift-one">
-          <label>كود اللاعب (ده اللي اللعبة بتطابقه)</label>
+          <label>كود اللاعب</label>
           <input type="text" id="g-code" dir="ltr" placeholder="MW-XXXX-XXXX">
-          <label>اسم اللاعب (اختياري، وبيتكتب مع الكود بس)</label>
+          <button class="btn ghost wide" id="more-gift" style="margin-top:6px">خيارات زيادة (اسم، سكن، مهارة، رسالة، آخر يوم)</button>
+        <div id="gift-more" class="hidden"><label>اسم اللاعب (اختياري، وبيتكتب مع الكود بس)</label>
           <input type="text" id="g-name" placeholder="اسم يظهر في الرسالة">
         </div>
         <div id="gift-all" class="hidden">
@@ -344,14 +348,14 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
         </div>
         <label>عملات</label>
         <input type="number" id="g-coins" min="0" placeholder="0">
-        <label>سكنات (بينهم فاصلة، اختياري)</label>
+        <label>سكنات (اختياري، بينهم فاصلة)</label>
         <input type="text" id="g-skins" dir="ltr" placeholder="kaioken, joker">
-        <label>مهارات (بينهم فاصلة، اختياري)</label>
+        <label>مهارات (اختياري، بينهم فاصلة)</label>
         <input type="text" id="g-skills" dir="ltr" placeholder="nova, beam">
         <label>رسالة تظهر مع الهدية (اختياري)</label>
         <input type="text" id="g-msg" placeholder="كل سنة وأنت طيب">
-        <label>تنتهي في (اختياري)</label>
-        <input type="text" id="g-exp" dir="ltr" placeholder="2027-01-10">
+        <label>آخر يوم للهدية (اختياري)</label>
+        <input type="text" id="g-exp" dir="ltr" placeholder="2027-01-10"></div>
         <div id="g-err" class="hint" style="color:var(--bad);min-height:22px"></div>
         <button class="btn gold wide" id="g-add">ضيفي الهدية للقايمة</button>
       </div>
@@ -365,8 +369,8 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
     <div class="sec" id="sec-codes">
       <div class="card">
         <h2>الأكواد</h2>
-        <p class="lead">الكود اللي هنا شغال، واللي مش هنا مرفوض. كل كود بيتقبل مرة واحدة على كل تليفون، واللعبة هي اللي بتحدد جايزته.</p>
-        <div class="note">كود <b class="mono">M1000MK</b> هو الوحيد اللي اللعبة بتديله عملات: <b>1000 عملة</b>. لو شلتيه، اللعبة بتخصم الـ1000 من اللي استخدمه.</div>
+        <p class="lead">اللي هنا شغال، واللي مش هنا مرفوض. كل كود مرة واحدة على كل تليفون.</p>
+        <div class="note">كود <b class="mono">M1000MK</b> لوحده اللي بيدي <b>1000 عملة</b>. لو شلتيه، اللي خدها بتتخصم منه.</div>
         <div id="code-list"></div>
         <div class="row" style="margin-top:12px">
           <input type="text" id="code-new" placeholder="كود جديد" dir="ltr">
@@ -384,7 +388,7 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
         <button class="btn wide" id="price-add">+ ضيفي سعر</button>
       </div>
       <div class="card">
-        <h2>متاح ولا مخفي</h2>
+        <h2>إظهار وإخفاء العناصر</h2>
         <p class="lead">العنصر اللي في «مخفي» بيختفي من المتجر، واللي في «مرجّع» بيظهر حتى لو كان مخفي تلقائيًا.</p>
         <div id="shop-state"></div>
         <div class="row" style="margin-top:12px">
@@ -394,7 +398,7 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
         </div>
       </div>
       <div class="card">
-        <h2>أسماء بديلة</h2>
+        <h2>أسماء تانية للعناصر</h2>
         <p class="lead">تغيير اسم العنصر اللي بيظهر في المتجر.</p>
         <div id="name-list"></div>
         <button class="btn wide" id="name-add">+ ضيفي اسم</button>
@@ -432,11 +436,11 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
         <div class="note" id="drag-note">اسحبي المربع الذهبي بإيدك. أول ما تسيبي، التغيير بيتسجل وتقدري تحفظيه من تحت.</div>
       </div>
       <div class="card">
-        <h2>عنصر مش في القايمة؟</h2>
+        <h2>عنصر تاني مش في القايمة</h2>
         <p class="lead">لو عايزة تحرّكي عنصر تاني، اكتبي اسمه مرة واحدة وبعدها هتلاقيه في القايمة فوق.</p>
-        <label>الشاشة</label>
+        <label>اسم الشاشة</label>
         <input type="text" id="node-screen" placeholder="Control" dir="ltr">
-        <label>اسم العنصر</label>
+        <label>اسم العنصر في اللعبة</label>
         <input type="text" id="node-name" placeholder="RemoteMailboxHolder" dir="ltr">
         <div class="row" style="margin-top:10px">
           <div><label>العرض</label><input type="number" id="node-w" placeholder="128"></div>
@@ -468,22 +472,22 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
 
     <div class="sec" id="sec-adv">
       <div class="card">
-        <h2>كل الإعدادات</h2>
-        <p class="lead">ده ملف اللعبة كامل. عدّلي براحتك، واللوحة مش هتحفظ لو فيه غلطة في التنسيق.</p>
+        <h2>الإعدادات كاملة</h2>
+        <p class="lead">ده ملف اللعبة كامل. عدّلي براحتك — اللوحة مش هتحفظ لو الصيغة غلط.</p>
         <textarea id="adv-json" spellcheck="false"></textarea>
         <div class="row" style="margin-top:12px">
-          <button class="btn" id="adv-check">راجعي التنسيق</button>
+          <button class="btn" id="adv-check">راجعي الصيغة</button>
           <button class="btn ghost" id="adv-reset">رجّعي نسخة السيرفر</button>
         </div>
         <div id="adv-msg" class="hint" style="margin-top:8px"></div>
       </div>
       <div class="card">
-        <h2>باتش: ده الطريق العادي لأي تغيير جوه اللعبة</h2>
-        <p class="lead">أي تغيير جوه اللعبة — كود، شاشة، صورة، خط، مكان زر، سعر، كود هدايا — بيتعمل بباتش، ومش محتاج نسخة جديدة من المتجر. الباتش هو الطريق الأساسي، والنسخة الجديدة (build) للحاجات اللي جوه التطبيق نفسه بس. اللاعب بياخد الباتش أول ما يفتح اللعبة.</p>
+        <h2>رفع تحديث للعبة (باتش)</h2>
+        <p class="lead">أي تغيير جوه اللعبة (كود، شاشة، صورة، سعر، مكان زر) بيتعمل بباتش، واللاعب بياخده أول ما يفتح اللعبة — من غير نسخة جديدة من المتجر.</p>
         <div class="note">الباتش مش بيغيّر اسم التطبيق ولا الأيقونة ولا الأذونات ولا مكتبة Epic — دي محتاجة نسخة جديدة من المتجر. وخلّي الباتش صغير قد ما تقدري، كل لاعب بينزّله على النت بتاعه.</div>
         <div id="patch-now" class="hint" style="margin-bottom:12px"></div>
         <input type="file" id="patch-file" accept=".pck" class="hidden">
-        <button class="btn wide" id="patch-pick">اختاري ملف الباتش (.pck)</button>
+        <button class="btn wide" id="patch-pick">اختاري ملف التحديث (.pck)</button>
         <div id="patch-info" class="hidden" style="margin-top:12px">
           <div class="item" style="margin:0">
             <div class="head"><div class="ttl" id="patch-name">—</div></div>
@@ -493,7 +497,7 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
             </div>
             <div class="mono" id="patch-hash" style="margin-top:8px"></div>
           </div>
-          <button class="btn gold wide" id="patch-go" style="margin-top:12px">انشر الباتش</button>
+          <button class="btn gold wide" id="patch-go" style="margin-top:12px">انشر التحديث</button>
         </div>
         <div id="patch-msg" class="hint" style="margin-top:10px"></div>
       </div>
@@ -502,7 +506,7 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
         <h2>الملفات</h2>
         <p class="lead">الهدايا والأكواد والأسعار في ملفات منفصلة، وبتتحفظ مع بعض في نفس الضغطة.</p>
         <div id="files-info" class="hint"></div>
-        <button class="btn ghost wide" id="reload-all" style="margin-top:12px">اقرأي كل حاجة من السيرفر من جديد</button>
+        <button class="btn ghost wide" id="reload-all" style="margin-top:12px">اقرأي كل حاجة من جديد</button>
       </div>
     </div>
 
@@ -512,7 +516,7 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
 <div class="bar hidden" id="bar">
   <div class="in">
     <div class="cnt" id="dirty">مفيش تغييرات</div>
-    <button class="btn gold" id="save" disabled>راجعي التغييرات وبعدين احفظي</button>
+    <button class="btn gold" id="save" disabled>حفظ</button>
   </div>
 </div>
 
@@ -1445,6 +1449,16 @@ window.addEventListener("resize", () => { if ($("sec-drag").classList.contains("
 
 /* ---------- متقدم ---------- */
 let ADV_CONFIRM = "";
+$("more-main").onclick = () => {
+  const b = $("main-more");
+  b.classList.toggle("hidden");
+  $("more-main").textContent = b.classList.contains("hidden") ? "إعدادات نادرة (تحديث إجباري، اللعب الجماعي، المفتاح)" : "إخفاء الإعدادات النادرة";
+};
+$("more-gift").onclick = () => {
+  const b = $("gift-more");
+  b.classList.toggle("hidden");
+  $("more-gift").textContent = b.classList.contains("hidden") ? "خيارات زيادة (اسم، سكن، مهارة، رسالة، آخر يوم)" : "إخفاء الخيارات الزيادة";
+};
 $("adv-check").onclick = () => {
   try {
     const o = JSON.parse($("adv-json").value);
