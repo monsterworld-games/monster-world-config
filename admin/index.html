@@ -619,6 +619,10 @@ function explainMaint() {
   const c = S.work.config || {};
   const at = String(c.maintenance_at || "").trim();
   const parts = [];
+  const atMs = at ? Date.parse(at.replace(" ", "T")) : 0;
+  if (atMs && atMs < Date.now() && !c.locked) {
+    parts.push("الميعاد ده عدّى واللعبة مش مقفولة — يعني مفيش صيانة بتحصل، والعدّاد مش بيظهر للاعبين. امسحيه لو مش عايزاه.");
+  }
   if (c.locked) parts.push("النتيجة: أي لاعب يفتح اللعبة دلوقتي بيشوف شاشة الصيانة، واللي جوه مرحلة بيرجع للشاشة الرئيسية.");
   else parts.push("النتيجة: اللعبة مفتوحة للاعبين، ومفيش شاشة صيانة.");
   if (at) {
