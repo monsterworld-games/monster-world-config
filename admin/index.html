@@ -119,9 +119,10 @@ textarea{min-height:120px;line-height:1.5;direction:ltr;text-align:left;font-fam
     <div class="warn">
       <b>٣ خطوات وخلاص:</b><br>
       ١) دوسي على الزرار اللي تحت. لو مش مسجّلة دخول في جيت هاب، سجّلي الأول وهترجعي لنفس الصفحة لوحدها.<br>
-      ٢) في الصفحة اللي هتفتح: سيبك من <b>Note</b> زي ما هو، واختاري <b>Expiration</b> (سنة مثلاً)، وتأكدي إن <b>public_repo</b> معلّم، وبعدين دوسي <b>Generate token</b>.<br>
+      ٢) في الصفحة اللي هتفتح: اختاري <b>Expiration = 30 days</b>، وتأكدي إن <b>public_repo</b> معلّم، وبعدين دوسي <b>Generate token</b>.<br>
       ٣) انسخي المفتاح اللي هيظهر (بيظهر مرة واحدة بس) والصقيه في الخانة تحت، وبعدين دوسي «حفظ وابدأي».
     </div>
+    <p class="hint">تقدري في أي وقت تمسحي المفتاح من جيت هاب وتعملي واحد جديد — اللعبة نفسها مش هتتأثر.</p>
     <a class="btn gold wide" id="key-link" href="#" target="_blank" rel="noopener">افتحي صفحة المفتاح في جيت هاب</a>
     <label style="margin-top:16px">المفتاح (يبدأ بـ ghp_)</label>
     <input type="password" id="setup-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
@@ -170,6 +171,15 @@ textarea{min-height:120px;line-height:1.5;direction:ltr;text-align:left;font-fam
           <b>الأونلاين مقفول</b>
           <button class="tgl" id="sw-online" aria-label="أونلاين"></button>
         </div>
+      </div>
+      <div class="card">
+        <h2>المفتاح على التليفون</h2>
+        <p class="hint">المفتاح ده هو اللي بيخلي اللوحة تحفظ. موجود على المتصفح ده بس.</p>
+        <button class="btn ghost wide" id="key-forget">امسحي المفتاح من الموبايل</button>
+        <label style="margin-top:14px">مفتاح جديد (لو القديم انتهى)</label>
+        <input type="password" id="new-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
+        <button class="btn gold wide" id="key-change" style="margin-top:10px">تغيير المفتاح</button>
+        <div id="key-msg" class="hint" style="margin-top:8px"></div>
       </div>
     </div>
 
@@ -268,16 +278,6 @@ textarea{min-height:120px;line-height:1.5;direction:ltr;text-align:left;font-fam
         <p class="hint">الهدايا والأكواد والأسعار في ملفات منفصلة، واللوحة بتحفظها مع بعض في نفس الضغطة.</p>
         <div id="files-info" class="hint"></div>
         <button class="btn ghost wide" id="reload-all" style="margin-top:10px">اقرأي كل حاجة من السيرفر من جديد</button>
-      </div>
-      <div class="card">
-        <h2>المفتاح</h2>
-        <p class="hint">لو المفتاح انتهى أو عايزة تغيّريه، اعملي واحد جديد من نفس اللينك والصقيه هنا.</p>
-        <input type="password" id="new-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
-        <div class="row" style="margin-top:10px">
-          <button class="btn gold" id="key-change">تغيير المفتاح</button>
-          <button class="btn ghost" id="key-forget">امسحي المفتاح من التليفون</button>
-        </div>
-        <div id="key-msg" class="hint" style="margin-top:8px"></div>
       </div>
     </div>
 
