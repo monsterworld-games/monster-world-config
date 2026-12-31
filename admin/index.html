@@ -25,7 +25,16 @@ a{color:var(--blue)}
   padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(160deg,var(--gold),var(--gold2));
   display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:21px;flex:0 0 auto}
-.top .sub{color:var(--muted);font-size:12.5px;margin-top:1px}
+.top>div:nth-child(2){min-width:0;flex:1 1 auto}
+.top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{color:var(--muted);font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){
+  .top{padding:10px 12px;gap:8px;min-height:56px}
+  .logo{width:36px;height:36px;border-radius:12px;font-size:18px}
+  .top h1{font-size:15px}
+  .top .sub{font-size:11px}
+  .pill{font-size:11px;padding:5px 9px}
+}
 .pill{margin-inline-start:auto;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
   color:var(--muted);white-space:nowrap;flex:0 0 auto}
 .pill.on{color:#06210f;background:var(--ok);border-color:var(--ok);font-weight:800}
@@ -1685,9 +1694,14 @@ async function doSave() {
       : m === "NET" ? "الشبكة قطعت والحفظ وقف. كل اللي كتبتيه لسه هنا — جرّبي تاني."
       : m;
     const landed = commits.map(c => c.file).join(" · ");
-    $("sheet-title").textContent = "مش اتحفظ";
-    $("sheet-body").innerHTML = '<div class="note">' + esc(msg) + "</div>" +
-      (landed ? '<div class="hint">اللي اتحفظ فعلاً: <span class="mono">' + esc(landed) + "</span> — الباقي لسه في الشاشة. دوسي حفظ تاني وكمّلي.</div>" : "");
+    $("sheet-title").textContent = m === "TOKEN_BAD" ? "المفتاح انتهى" : "مش اتحفظ";
+    const keyBlock = m === "TOKEN_BAD"
+      ? '<div class="note"><b>المفتاح انتهى.</b> جيت هاب رفض المفتاح، والحفظ مش هيشتغل لحد ما تحطي واحد جديد. كل اللي كتبتيه لسه هنا زي ما هو.</div>' +
+        '<a class="btn gold wide" href="' + TOKEN_URL + '" target="_blank" rel="noopener" style="margin-top:10px;display:block;text-align:center;text-decoration:none">افتحي صفحة المفتاح في جيت هاب</a>' +
+        '<div class="hint" style="margin-top:8px">بعد ما تجيبي المفتاح: اقفلي الرسالة دي، افتحي قسم <b>متقدم</b> → <b>المفتاح على التليفون</b>، والصقيه هناك. وبعدين احفظي عادي.</div>'
+      : '<div class="note">' + esc(msg) + "</div>" +
+        (landed ? '<div class="hint">اللي اتحفظ فعلاً: <span class="mono">' + esc(landed) + "</span> — الباقي لسه في الشاشة. دوسي حفظ تاني وكمّلي.</div>" : "");
+    $("sheet-body").innerHTML = keyBlock;
     $("sheet-ok").classList.add("hidden");
     $("sheet-cancel").textContent = "تمام";
     setStatus("فيه مشكلة", false);
