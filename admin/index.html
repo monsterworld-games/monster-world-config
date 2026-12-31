@@ -387,12 +387,31 @@ async function loadAll() {
   S.sha.config = c ? c.sha : null; S.sha.gifts = g ? g.sha : null;
   S.sha.codes = co ? co.sha : null; S.sha.catalog = ca ? ca.sha : null;
   S.baseText = { config: c ? c.text : "", gifts: g ? g.text : "", codes: co ? co.text : "", catalog: ca ? ca.text : "" };
+  normalize();
   S.work = clone(S.base);
   S.loaded = true;
   renderAll();
   setStatus("متصل", true);
   showApp();
   $("sub").textContent = `${OWNER}/${REPO} · ${BRANCH}`;
+}
+
+/* المفاتيح الاختيارية بتتظبط في النسختين مع بعض، عشان ميبقاش فيه "تغيير" وهمي من غير ما تعمل حاجة */
+function normalize() {
+  const c = S.base.config || (S.base.config = {});
+  const g = S.base.gifts || (S.base.gifts = {});
+  const co = S.base.codes || (S.base.codes = {});
+  const ca = S.base.catalog || (S.base.catalog = {});
+  if (c.texts === undefined) c.texts = {};
+  if (c.ui === undefined) c.ui = {};
+  if (g.gifts === undefined) g.gifts = [];
+  if (g.badges === undefined) g.badges = {};
+  if (g.reserved === undefined) g.reserved = {};
+  if (co.codes === undefined) co.codes = [];
+  if (ca.prices === undefined) ca.prices = {};
+  if (ca.hide === undefined) ca.hide = [];
+  if (ca.show === undefined) ca.show = [];
+  if (ca.names === undefined) ca.names = {};
 }
 
 function setStatus(txt, ok) {
