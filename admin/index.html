@@ -242,7 +242,6 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
   </div>
   <div class="tiles" id="tiles"></div>
 </div>
-</div>
 
 <div id="skeleton" class="hidden"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 
@@ -339,23 +338,25 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
         <div id="gift-one">
           <label>كود اللاعب</label>
           <input type="text" id="g-code" dir="ltr" placeholder="MW-XXXX-XXXX">
-          <button class="btn ghost wide" id="more-gift" style="margin-top:6px">خيارات زيادة (اسم، سكن، مهارة، رسالة، آخر يوم)</button>
-        <div id="gift-more" class="hidden"><label>اسم اللاعب (اختياري، وبيتكتب مع الكود بس)</label>
-          <input type="text" id="g-name" placeholder="اسم يظهر في الرسالة">
         </div>
         <div id="gift-all" class="hidden">
           <div class="note">هدية واحدة لكل اللاعبين — مش قايمة أسماء. أي لاعب يفتح اللعبة هيلاقيها في صندوق الرسايل وياخدها مرة واحدة.</div>
         </div>
         <label>عملات</label>
         <input type="number" id="g-coins" min="0" placeholder="0">
-        <label>سكنات (اختياري، بينهم فاصلة)</label>
-        <input type="text" id="g-skins" dir="ltr" placeholder="kaioken, joker">
-        <label>مهارات (اختياري، بينهم فاصلة)</label>
-        <input type="text" id="g-skills" dir="ltr" placeholder="nova, beam">
-        <label>رسالة تظهر مع الهدية (اختياري)</label>
-        <input type="text" id="g-msg" placeholder="كل سنة وأنت طيب">
-        <label>آخر يوم للهدية (اختياري)</label>
-        <input type="text" id="g-exp" dir="ltr" placeholder="2027-01-10"></div>
+        <button class="btn ghost wide" id="more-gift" style="margin-top:6px">خيارات زيادة (اسم، سكن، مهارة، رسالة، آخر يوم)</button>
+        <div id="gift-more" class="hidden">
+          <label>اسم اللاعب (اختياري)</label>
+          <input type="text" id="g-name" placeholder="اسم يظهر في الرسالة">
+          <label>سكنات (اختياري، بينهم فاصلة)</label>
+          <input type="text" id="g-skins" dir="ltr" placeholder="kaioken, joker">
+          <label>مهارات (اختياري، بينهم فاصلة)</label>
+          <input type="text" id="g-skills" dir="ltr" placeholder="nova, beam">
+          <label>رسالة تظهر مع الهدية (اختياري)</label>
+          <input type="text" id="g-msg" placeholder="كل سنة وأنت طيب">
+          <label>آخر يوم للهدية (اختياري)</label>
+          <input type="text" id="g-exp" dir="ltr" placeholder="2027-01-10">
+        </div>
         <div id="g-err" class="hint" style="color:var(--bad);min-height:22px"></div>
         <button class="btn gold wide" id="g-add">ضيفي الهدية للقايمة</button>
       </div>
