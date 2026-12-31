@@ -9,14 +9,6 @@
       "from": "مروه رياض",
       "message": "١٥٠٠ عملة هدية",
       "created": "2026-12-31 22:38"
-    },
-    {
-      "id": "gift-test-v2-20261231",
-      "to_code": "MW-TEST-V2AA",
-      "coins": 3,
-      "from": "اختبار",
-      "message": "هدية اختبار v2",
-      "created": "2026-12-31 23:57"
     }
   ],
   "badges": {}
