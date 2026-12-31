@@ -984,10 +984,11 @@ const DAILY_FIELDS = [
   ["wheel_coins", "خانة العجلة العادية", 10],
   ["wheel_bonus_coins", "خانة العجلة المكافأة", 50]
 ];
-function dataBox() { const c = S.work.config; c.data = (c.data && typeof c.data === "object") ? c.data : {}; return c.data; }
+function dataBox() { const c = S.work.config; return (c.data && typeof c.data === "object") ? c.data : {}; }
+function dataWrite() { const c = S.work.config; c.data = (c.data && typeof c.data === "object") ? c.data : {}; return c.data; }
 function dataHand(id) { const d = dataBox(); const arr = Array.isArray(d.hand_skills) ? d.hand_skills : []; for (let i = 0; i < arr.length; i++) if (String(arr[i].id) === id) return arr[i]; return null; }
 function setHand(id, key, val) {
-  const d = dataBox();
+  const d = dataWrite();
   d.hand_skills = Array.isArray(d.hand_skills) ? d.hand_skills : [];
   let row = null;
   for (let i = 0; i < d.hand_skills.length; i++) if (String(d.hand_skills[i].id) === id) row = d.hand_skills[i];
@@ -1018,7 +1019,7 @@ function renderData() {
   for (let n = 1; n <= LEVEL_DEFAULT.length; n++) {
     const f = el("input"); f.type = "text";
     f.value = names[String(n)] != null ? names[String(n)] : LEVEL_DEFAULT[n - 1];
-    f.oninput = () => { const d = dataBox(); d.level_names = (d.level_names && typeof d.level_names === "object") ? d.level_names : {}; d.level_names[String(n)] = f.value; markDirty(); };
+    f.oninput = () => { const d = dataWrite(); d.level_names = (d.level_names && typeof d.level_names === "object") ? d.level_names : {}; d.level_names[String(n)] = f.value; markDirty(); };
     ll.appendChild(el("label", null, "المرحلة " + n));
     ll.appendChild(f);
   }
@@ -1029,7 +1030,7 @@ function renderData() {
     const f = el("input"); f.type = "number"; f.min = "0";
     const d = dataBox();
     f.value = d[key] != null ? d[key] : fdef[2];
-    f.oninput = () => { const dd = dataBox(); dd[key] = num(f.value); markDirty(); };
+    f.oninput = () => { const dd = dataWrite(); dd[key] = num(f.value); markDirty(); };
     dl.appendChild(el("label", null, fdef[1]));
     dl.appendChild(f);
   });
@@ -1039,7 +1040,7 @@ function renderData() {
   nf.value = Array.isArray(cur) ? cur.join(", ") : "3, 11";
   nf.oninput = () => {
     const parts = nf.value.split(",").map(x => num(x, -1)).filter(x => x > 0);
-    const dd = dataBox(); dd.no_ad_revive_levels = parts; markDirty();
+    const dd = dataWrite(); dd.no_ad_revive_levels = parts; markDirty();
   };
 }
 
