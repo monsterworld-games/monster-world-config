@@ -248,7 +248,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
     <div class="sec" id="sec-gifts">
       <div class="card">
         <h2>ابعتي هدية</h2>
-        <p class="lead">اختاري الأول لمين، وبعدين إيه اللي بياخده.</p>
+        <p class="lead">اختاري الأول لمين، وبعدين إيه اللي بياخده. اللاعب بيشوفها في صندوق الرسايل أول ما يفتح اللعبة — مش فورًا.</p>
         <div class="seg" id="gift-mode">
           <button class="btn on" data-mode="one">للاعب واحد</button>
           <button class="btn" data-mode="all">لكل اللاعبين</button>
@@ -431,7 +431,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 <div class="bar hidden" id="bar">
   <div class="in">
     <div class="cnt" id="dirty">مفيش تغييرات</div>
-    <button class="btn gold" id="save" disabled>حفظ ونزّليها للاعبين</button>
+    <button class="btn gold" id="save" disabled>راجعي التغييرات وبعدين احفظي</button>
   </div>
 </div>
 
@@ -1529,10 +1529,16 @@ $("save").onclick = () => {
   $("sheet-ok").classList.remove("hidden");
   $("sheet-ok").textContent = "تأكيد الحفظ";
   $("sheet-cancel").textContent = "رجوع";
+  SHEET_OPENED_AT = Date.now();
   $("sheet").classList.add("on");
 };
 $("sheet-cancel").onclick = () => $("sheet").classList.remove("on");
-$("sheet-ok").onclick = () => { $("sheet-ok").classList.add("hidden"); doSave(); };
+let SHEET_OPENED_AT = 0;
+$("sheet-ok").onclick = () => {
+  if (Date.now() - SHEET_OPENED_AT < 700) { toast("راجعي اللي هيتغير الأول"); return; }
+  $("sheet-ok").classList.add("hidden");
+  doSave();
+};
 
 /* ---------- بداية ---------- */
 (function init() {
