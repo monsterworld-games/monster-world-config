@@ -755,6 +755,19 @@ function renderMain() {
 }
 
 /* ---------- رسم: الهدايا ---------- */
+function giftWho(g) {
+  if (String(g.to || "") === "*") return "لكل اللاعبين";
+  if (g.to_code) return "كود " + String(g.to_code) + (g.to_name ? " · " + String(g.to_name) : "");
+  if (g.to_name) return "اسم " + String(g.to_name);
+  return "من غير مستلم";
+}
+function giftWhat(g) {
+  const out = [];
+  if (num(g.coins)) out.push(num(g.coins) + " عملة");
+  if (Array.isArray(g.skins) && g.skins.length) out.push("سكنات: " + g.skins.join(", "));
+  if (Array.isArray(g.skills) && g.skills.length) out.push("مهارات: " + g.skills.join(", "));
+  return out;
+}
 function renderGifts() {
   const box = $("gift-list"); box.innerHTML = "";
   const arr = (S.work.gifts.gifts = S.work.gifts.gifts || []);
