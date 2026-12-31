@@ -3,14 +3,14 @@
  "latest_version": 1,
  "locked": false,
  "online_locked": false,
- "message": "رسالة اختبار من اللوحة",
+ "message": "",
  "update_url": "",
- "announcement": "اختبار اللوحة — هيتشال حالًا",
+ "announcement": "",
  "maintenance_at": "",
- "maintenance_note": "ملاحظة اختبار",
+ "maintenance_note": "",
  "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_v1.pck",
  "patch_version": 1,
  "patch_sha256": "33627815e5e2ff6f615e69e183983ecdb42040b48793ada3376d4c41892dfbfb",
- "texts": {"رسالة قديمة": "رسالة جديدة"},
- "ui": {"mailbox": {"x": 10, "y": 20}}
+ "texts": {},
+ "ui": {}
 }
