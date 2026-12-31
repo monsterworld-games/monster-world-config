@@ -190,6 +190,27 @@ input:hover,select:hover{border-color:#33415f}
   .chips{gap:5px}
   .tab{padding:9px 13px}
 }
+
+/* ---------- الشكل الجديد: أقسام ---------- */
+.home{padding:18px 16px 8px;max-width:1000px;margin:0 auto}
+.hero h1{font-size:24px;line-height:1.3;margin:0 0 6px}
+.hero p{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.7}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:16px 14px;border-radius:18px;background:var(--card);
+  border:1px solid var(--line);cursor:pointer;transition:transform .08s ease,border-color .15s ease,background .15s ease;min-height:104px;justify-content:center}
+.tile:active{transform:translateY(1px)}
+.tile:hover{border-color:#3a4a6b;background:var(--card2)}
+.tile .t{font-size:16px;font-weight:700;color:var(--text)}
+.tile .d{font-size:12.5px;color:var(--muted);line-height:1.5}
+.tile .ic{font-size:20px;line-height:1}
+.crumb{display:flex;align-items:center;gap:10px;padding:12px 16px 0;max-width:1000px;margin:0 auto}
+.crumb #crumb-title{font-size:15px;font-weight:700;color:var(--muted)}
+@media (min-width:700px){
+  .tiles{grid-template-columns:repeat(3,1fr);gap:14px}
+  .hero h1{font-size:28px}
+  .home{padding-top:24px}
+}
+@media (max-width:430px){.hero h1{font-size:20px}.tile{min-height:96px;padding:14px 12px}.tile .t{font-size:15px}}
 </style>
 </head>
 <body>
@@ -202,15 +223,13 @@ input:hover,select:hover{border-color:#33415f}
   <div class="pill" id="status">بتحمّل…</div>
 </div>
 
-<div class="tabs hidden" id="tabs">
-  <div class="tab on" data-sec="main">الصيانة</div>
-  <div class="tab" data-sec="gifts">الهدايا</div>
-  <div class="tab" data-sec="codes">الأكواد</div>
-  <div class="tab" data-sec="shop">المتجر</div>
-  <div class="tab" data-sec="texts">النصوص</div>
-  <div class="tab" data-sec="drag">الأماكن</div>
-  <div class="tab" data-sec="data">البيانات</div>
-  <div class="tab" data-sec="adv">متقدم</div>
+<div class="home hidden" id="tabs">
+  <div class="hero">
+    <h1>لوحة تحكم مونستر وورلد</h1>
+    <p>كل حاجة في اللعبة من الموبايل. اختاري القسم اللي عايزاه.</p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</div>
 </div>
 
 <div id="skeleton" class="hidden"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
@@ -234,7 +253,12 @@ input:hover,select:hover{border-color:#33415f}
     <div id="setup-msg" class="hint" style="margin-top:8px"></div>
   </div>
 
-  <div id="sections" class="hidden">
+    <div class="crumb hidden" id="crumb">
+    <button class="btn sm ghost" id="back">‹ الأقسام</button>
+    <span id="crumb-title"></span>
+  </div>
+
+<div id="sections" class="hidden">
 
     <div class="sec on" id="sec-main">
       <div class="card">
@@ -1204,12 +1228,40 @@ function renderAll() {
 }
 
 /* ---------- تابات ---------- */
+const TILES = [
+  ["main", "🛠", "الصيانة", "قفل اللعبة، العدّاد، والرسالة"],
+  ["gifts", "🎁", "الهدايا", "ابعتي عملات أو عناصر للاعبين"],
+  ["codes", "🔑", "الأكواد", "أكواد اللعبة وجايزتها"],
+  ["shop", "🛒", "المتجر", "أسعار العناصر"],
+  ["texts", "💬", "النصوص", "بدّلي كلام اللعبة"],
+  ["drag", "🎯", "الأماكن", "حرّكي أزرار الشاشة"],
+  ["data", "📊", "البيانات", "أسماء المراحل والمكافآت"],
+  ["adv", "⚙", "متقدم", "كل الإعدادات ونشر الباتش"]
+];
+function renderTiles() {
+  const box = $("tiles");
+  if (!box || box.childElementCount) return;
+  TILES.forEach(t => {
+    const d = el("div", "tile");
+    d.innerHTML = '<div class="ic">' + t[1] + '</div><div class="t">' + t[2] + "</div><div class=\"d\">" + t[3] + "</div>";
+    d.onclick = () => openTab(t[0]);
+    box.appendChild(d);
+  });
+}
 function openTab(name) {
-  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.sec === name));
+  const isHome = name === "home";
+  renderTiles();
+  $("tabs").classList.toggle("hidden", !isHome);
+  $("sections").classList.toggle("hidden", isHome);
+  $("crumb").classList.toggle("hidden", isHome);
   document.querySelectorAll(".sec").forEach(x => x.classList.toggle("on", x.id === "sec-" + name));
+  const t = TILES.filter(x => x[0] === name)[0];
+  $("crumb-title").textContent = t ? t[2] : "";
   try { localStorage.setItem(TAB_KEY, name); } catch (e) {}
+  window.scrollTo(0, 0);
   if (name === "drag") requestAnimationFrame(drawFrame);
 }
+$("back").onclick = () => openTab("home");
 $("tabs").addEventListener("click", (e) => {
   const t = e.target.closest(".tab");
   if (!t) return;
@@ -1240,7 +1292,7 @@ async function tryKey(key, msgBox, inputBox) {
 }
 function restoreTab() {
   let t = "main";
-  try { t = localStorage.getItem(TAB_KEY) || "main"; } catch (e) {}
+  try { t = localStorage.getItem(TAB_KEY) || "home"; } catch (e) {}
   if (!$("sec-" + t)) t = "main";
   openTab(t);
 }
