@@ -213,10 +213,38 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
 
     <div class="sec" id="sec-gifts">
       <div class="card">
-        <h2>الهدايا</h2>
-        <p class="lead">كل هدية بتوصل لصندوق رسايل اللاعب، وبياخدها مرة واحدة. حدّدي لمين وإيه وقد إيه وإمتى تنتهي.</p>
-        <div id="gift-list"></div>
-        <button class="btn wide" id="gift-add">+ ضيفي هدية</button>
+        <h2>ابعتي هدية</h2>
+        <p class="lead">اختاري الأول لمين، وبعدين إيه اللي بياخده.</p>
+        <div class="seg" id="gift-mode">
+          <button class="btn on" data-mode="one">للاعب واحد</button>
+          <button class="btn" data-mode="all">لكل اللاعبين</button>
+        </div>
+        <div id="gift-one">
+          <label>كود اللاعب (ده اللي اللعبة بتطابقه)</label>
+          <input type="text" id="g-code" dir="ltr" placeholder="MW-XXXX-XXXX">
+          <label>اسم اللاعب (اختياري، وبيتكتب مع الكود بس)</label>
+          <input type="text" id="g-name" placeholder="اسم يظهر في الرسالة">
+        </div>
+        <div id="gift-all" class="hidden">
+          <div class="note">هدية واحدة لكل اللاعبين — مش قايمة أسماء. أي لاعب يفتح اللعبة هيلاقيها في صندوق الرسايل وياخدها مرة واحدة.</div>
+        </div>
+        <label>عملات</label>
+        <input type="number" id="g-coins" min="0" placeholder="0">
+        <label>سكنات (بينهم فاصلة، اختياري)</label>
+        <input type="text" id="g-skins" dir="ltr" placeholder="kaioken, joker">
+        <label>مهارات (بينهم فاصلة، اختياري)</label>
+        <input type="text" id="g-skills" dir="ltr" placeholder="nova, beam">
+        <label>رسالة تظهر مع الهدية (اختياري)</label>
+        <input type="text" id="g-msg" placeholder="كل سنة وأنت طيب">
+        <label>تنتهي في (اختياري)</label>
+        <input type="text" id="g-exp" dir="ltr" placeholder="2027-01-10">
+        <div id="g-err" class="hint" style="color:var(--bad);min-height:22px"></div>
+        <button class="btn gold wide" id="g-add">ضيفي الهدية للقايمة</button>
+      </div>
+      <div class="card">
+        <h2>الهدايا اللي هتتبعت</h2>
+        <p class="lead">دي اللي هتتحفظ لما تدوسي حفظ. مسح أي واحدة هنا بيشيلها من الملف.</p>
+        <div id="gift-list" style="min-height:140px"></div>
       </div>
     </div>
 
@@ -596,88 +624,93 @@ function giftWhat(g) {
   (g.skills || []).forEach(s => out.push("مهارة: " + s));
   return out;
 }
-function giftCard(g, i) {
-  const box = el("div", "item");
-  const head = el("div", "head");
-  head.appendChild(el("div", "ttl", esc(g.message ? g.message : (g.id || "هدية"))));
-  const act = el("div", "act");
-  const del = el("button", "btn sm danger", "مسح");
-  del.onclick = () => { S.work.gifts.gifts.splice(i, 1); renderGifts(); markDirty(); };
-  act.appendChild(del);
-  head.appendChild(act);
-  box.appendChild(head);
-  const chips = el("div", "chips");
-  chips.appendChild(el("span", "chip gold", esc(giftWho(g))));
-  const what = giftWhat(g);
-  if (what.length) what.forEach(w => chips.appendChild(el("span", "chip", esc(w))));
-  else chips.appendChild(el("span", "chip off", "من غير جايزة"));
-  chips.appendChild(el("span", "chip", g.expires ? "ينتهي: " + esc(g.expires) : "من غير نهاية"));
-  if (g.id) chips.appendChild(el("span", "chip mono", esc(g.id)));
-  box.appendChild(chips);
-
-  const edit = el("button", "btn ghost sm", "تعديل");
-  edit.style.marginTop = "8px";
-  const form = el("div", "hidden");
-  form.style.marginTop = "10px";
-  box.appendChild(edit); box.appendChild(form);
-
-  const fId = el("input"); fId.type = "text"; fId.dir = "ltr"; fId.value = g.id || ""; fId.placeholder = "id مميز";
-  const fMode = el("select");
-  fMode.innerHTML = `<option value="all">لكل اللاعبين</option><option value="code">للاعب بكوده</option><option value="name">للاعب باسمه</option>`;
-  fMode.value = g.to_code ? "code" : (g.to_name ? "name" : "all");
-  const fTarget = el("input"); fTarget.type = "text"; fTarget.dir = "ltr";
-  fTarget.value = g.to_code || g.to_name || "";
-  fTarget.placeholder = fMode.value === "code" ? "MW-XXXX-XXXX" : "اسم اللاعب";
-  fTarget.style.display = fMode.value === "all" ? "none" : "block";
-  const fMsg = el("input"); fMsg.type = "text"; fMsg.value = g.message || ""; fMsg.placeholder = "كلام يظهر مع الهدية";
-  const fCoins = el("input"); fCoins.type = "number"; fCoins.min = "0"; fCoins.value = num(g.coins);
-  const fSkins = el("input"); fSkins.type = "text"; fSkins.dir = "ltr"; fSkins.value = (g.skins || []).join(", "); fSkins.placeholder = "skin1, skin2";
-  const fSkills = el("input"); fSkills.type = "text"; fSkills.dir = "ltr"; fSkills.value = (g.skills || []).join(", "); fSkills.placeholder = "skill1, skill2";
-  const fExp = el("input"); fExp.type = "text"; fExp.dir = "ltr"; fExp.value = g.expires || ""; fExp.placeholder = "2026-01-30 20:00";
-
-  const add = (label, input) => { form.appendChild(el("label", null, label)); form.appendChild(input); };
-  add("المعرّف (ما يتكررش)", fId);
-  add("لمين؟", fMode);
-  add("الكود أو الاسم", fTarget);
-  add("رسالة", fMsg);
-  add("عملات", fCoins);
-  add("سكنات (بينهم فاصلة)", fSkins);
-  add("مهارات (بينهم فاصلة)", fSkills);
-  add("ينتهي في (بتوقيت مصر، اختياري)", fExp);
-
-  const commit = () => {
-    const o = S.work.gifts.gifts[i] || {};
-    const n = { id: fId.value.trim() };
-    if (fMode.value === "all") n.to = "*";
-    else if (fMode.value === "code") n.to_code = fTarget.value.trim().toUpperCase();
-    else n.to_name = fTarget.value.trim();
-    if (fMsg.value.trim()) n.message = fMsg.value.trim();
-    const coins = num(fCoins.value);
-    if (coins) n.coins = coins;
-    const sk = fSkins.value.split(",").map(x => x.trim()).filter(Boolean);
-    const sl = fSkills.value.split(",").map(x => x.trim()).filter(Boolean);
-    if (sk.length) n.skins = sk;
-    if (sl.length) n.skills = sl;
-    if (fExp.value.trim()) n.expires = fExp.value.trim();
-    if (o.created) n.created = o.created;
-    S.work.gifts.gifts[i] = n;
-    markDirty();
-  };
-  [fId, fMsg, fCoins, fSkins, fSkills, fExp].forEach(x => x.oninput = commit);
-  fTarget.oninput = commit;
-  fMode.onchange = () => { fTarget.style.display = fMode.value === "all" ? "none" : "block"; fTarget.placeholder = fMode.value === "code" ? "MW-XXXX-XXXX" : "اسم اللاعب"; commit(); };
-  edit.onclick = () => {
-    const open = form.classList.toggle("hidden");
-    edit.textContent = open ? "تعديل" : "قفل التعديل";
-  };
-  return box;
+function giftWho(g) {
+  if (String(g.to || "") === "*") return "لكل اللاعبين";
+  if (g.to_code) return "كود " + String(g.to_code) + (g.to_name ? " · " + String(g.to_name) : "");
+  if (g.to_name) return "اسم " + String(g.to_name);
+  return "من غير مستلم";
+}
+function giftWhat(g) {
+  const out = [];
+  if (num(g.coins)) out.push(num(g.coins) + " عملة");
+  if (Array.isArray(g.skins) && g.skins.length) out.push("سكنات: " + g.skins.join(", "));
+  if (Array.isArray(g.skills) && g.skills.length) out.push("مهارات: " + g.skills.join(", "));
+  return out;
 }
 function renderGifts() {
   const box = $("gift-list"); box.innerHTML = "";
   const arr = (S.work.gifts.gifts = S.work.gifts.gifts || []);
-  if (!arr.length) box.appendChild(el("div", "hint", "مفيش هدايا دلوقتي. دوسي «ضيفي هدية»."));
+  if (!arr.length) {
+    const h = el("div", "hint");
+    h.innerHTML = "مفيش هدايا لسه. اكتبي كود اللاعب (أو اختاري «لكل اللاعبين»)، حدّدي العملات، وبعدين دوسي <b>«ضيفي الهدية للقايمة»</b> فوق — وبعدها <b>حفظ</b>.";
+    box.appendChild(h);
+    return;
+  }
   arr.forEach((g, i) => box.appendChild(giftCard(g, i)));
 }
+function giftCard(g, i) {
+  const arr = S.work.gifts.gifts;
+  const box = el("div", "item");
+  const head = el("div", "head");
+  head.appendChild(el("div", "ttl", esc(giftWho(g))));
+  const act = el("div", "act");
+  const del = el("button", "btn sm danger", "مسح");
+  del.onclick = () => { arr.splice(i, 1); renderGifts(); markDirty(); };
+  act.appendChild(del);
+  head.appendChild(act);
+  box.appendChild(head);
+  const chips = el("div", "chips");
+  const what = giftWhat(g);
+  if (what.length) what.forEach(w => chips.appendChild(el("span", "chip gold", esc(w))));
+  else chips.appendChild(el("span", "chip off", "من غير جايزة"));
+  if (g.message) chips.appendChild(el("span", "chip", esc(String(g.message))));
+  if (g.expires) chips.appendChild(el("span", "chip", "ينتهي: " + esc(String(g.expires))));
+  if (g.id) chips.appendChild(el("span", "chip mono", esc(String(g.id))));
+  box.appendChild(chips);
+  return box;
+}
+function giftMode() { return (S.giftMode || "one"); }
+function setGiftMode(m) {
+  S.giftMode = m;
+  document.querySelectorAll("#gift-mode .btn").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+  $("gift-one").classList.toggle("hidden", m !== "one");
+  $("gift-all").classList.toggle("hidden", m !== "all");
+  $("g-err").textContent = "";
+}
+document.querySelectorAll("#gift-mode .btn").forEach(b => { b.onclick = () => setGiftMode(b.dataset.mode); });
+$("g-add").onclick = () => {
+  const err = $("g-err");
+  err.textContent = "";
+  const code = $("g-code").value.trim().toUpperCase();
+  const name = $("g-name").value.trim();
+  const coins = num($("g-coins").value);
+  const skins = $("g-skins").value.split(",").map(x => x.trim()).filter(Boolean);
+  const skills = $("g-skills").value.split(",").map(x => x.trim()).filter(Boolean);
+  const msg = $("g-msg").value.trim();
+  const exp = $("g-exp").value.trim();
+  if (giftMode() === "one" && !code) {
+    err.textContent = "لازم كود اللاعب — اللعبة بتطابق بالكود، والاسم لوحده مش كفاية.";
+    return;
+  }
+  if (!coins && !skins.length && !skills.length) {
+    err.textContent = "الهدية من غير حاجة. حدّدي عملات أو سكن أو مهارة.";
+    return;
+  }
+  const g = { id: "gift-" + Date.now().toString(36) };
+  if (giftMode() === "all") g.to = "*";
+  else { g.to_code = code; if (name) g.to_name = name; }
+  if (coins) g.coins = coins;
+  if (skins.length) g.skins = skins;
+  if (skills.length) g.skills = skills;
+  if (msg) g.message = msg;
+  if (exp) g.expires = exp;
+  g.created = new Date().toISOString().slice(0, 16).replace("T", " ");
+  S.work.gifts.gifts = S.work.gifts.gifts || [];
+  S.work.gifts.gifts.push(g);
+  $("g-code").value = ""; $("g-name").value = ""; $("g-coins").value = ""; $("g-skins").value = "";
+  $("g-skills").value = ""; $("g-msg").value = ""; $("g-exp").value = "";
+  renderGifts(); markDirty(); toast("الهدية اتضافت — دوسي حفظ");
+};
 
 /* ---------- رسم: الأكواد (محرر) ---------- */
 const CODE_TYPES = [["coins", "عملات"], ["skill", "مهارة"], ["skin", "سكن"], ["levels", "فتح كل المراحل"], ["online", "فتح الأونلاين"], ["god", "وضع الخلود"], ["all_skills", "كل المهارات"]];
@@ -1171,11 +1204,6 @@ $("in-latver").oninput = () => { S.work.config.latest_version = num($("in-latver
 $("in-upurl").oninput = () => { S.work.config.update_url = $("in-upurl").value; markDirty(); };
 
 /* ---------- إضافة ---------- */
-$("gift-add").onclick = () => {
-  const arr = (S.work.gifts.gifts = S.work.gifts.gifts || []);
-  arr.push({ id: "gift" + Date.now().toString(36).slice(-5), to: "*", created: new Date().toISOString().slice(0, 16).replace("T", " ") });
-  renderGifts(); markDirty();
-};
 $("code-add").onclick = () => {
   const v = $("code-new").value.trim();
   if (!v) return;
