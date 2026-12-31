@@ -1389,15 +1389,19 @@ async function doSave() {
     let html = commits.length
       ? commits.map(c => '<div class="good">اتحفظ ✓ — <span class="mono">' + esc(c.file) + '</span> · كوميت <a href="' + c.url + '" target="_blank" rel="noopener" class="mono">' + esc(c.sha.slice(0, 7)) + "</a></div>").join("")
       : '<div class="hint">مفيش حاجة اتغيرت على السيرفر.</div>';
-    $("sheet-title").textContent = "بنتأكد إنها وصلت للاعبين…";
-    $("sheet-body").innerHTML = html + '<div class="hint"><span class="spin"></span> بنستنى جيت هاب ينشر التغيير… (ممكن ياخد لحد دقيقة)</div>';
-    const live = await waitLive(changes);
-    $("sheet-title").textContent = live ? "بقى لايف ✓" : "اتحفظ، والنشر لسه";
-    $("sheet-body").innerHTML = html + (live
-      ? '<div class="good"><b>التغيير بقى لايف.</b> أي لاعب يفتح اللعبة دلوقتي هيشوفه، واللي جوه اللعبة بياخده في خلال دقيقة.</div>'
-      : '<div class="note">الكوميت اتحفظ، بس الصفحة لسه بتتحدّث. استني دقيقة وجرّبي تاني، أو دوسي «اقرأي كل حاجة من السيرفر من جديد».</div>');
+    $("sheet-title").textContent = "اتحفظ ✓";
+    $("sheet-body").innerHTML = html + '<div class="hint" id="live-note"><span class="spin"></span> بنستنى جيت هاب ينشر التغيير في الخلفية. مش لازم تستني هنا — هقولك أول ما يبقى لايف.</div>';
     $("sheet-cancel").textContent = "تمام";
-    setStatus(live ? "متصل · آخر حفظ لايف" : "متصل · مستني النشر", true);
+    setStatus("متصل · اتحفظ، بنستنى النشر", true);
+    setTimeout(() => { if ($("sheet").classList.contains("on") && $("sheet-title").textContent === "اتحفظ ✓") $("sheet").classList.remove("on"); }, 1100);
+    waitLive(changes).then((live) => {
+      const note = $("live-note");
+      if (note) note.innerHTML = live
+        ? '<span style="color:var(--ok)"><b>بقى لايف ✓</b> — أي لاعب يفتح اللعبة دلوقتي هيشوفه، واللي جوه اللعبة بياخده في خلال دقيقة.</span>'
+        : '<span style="color:var(--bad)">الكوميت اتحفظ، بس الصفحة لسه بتتحدّث. استني دقيقة وجرّبي تاني، أو دوسي «اقرأي كل حاجة من السيرفر من جديد».</span>';
+      setStatus(live ? "متصل · آخر حفظ لايف" : "متصل · مستني النشر", live);
+      toast(live ? "التغيير بقى لايف ✓" : "اتحفظ، والنشر لسه");
+    });
   } catch (err) {
     const m = String(err.message || err);
     const msg = m === "TOKEN_BAD" ? "المفتاح مش مقبول أو انتهى. اعملي واحد جديد من الإعدادات والصقيه."
