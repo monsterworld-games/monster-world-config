@@ -1,23 +1,15 @@
 {
-  "version": 1,
-  "reserved": {},
-  "gifts": [
-    {
-      "id": "gift-black-cat-1500-20261231",
-      "to_code": "MW-WHRN-KXSQ",
-      "coins": 1500,
-      "from": "مروه رياض",
-      "message": "كل سنة وأنت طيب يا صاحبي 🎉 ١٥٠٠ عملة مني ليك، العب واستمتع. ولو احتجت أي حاجة في اللعبة قولي.",
-      "created": "2026-12-31 22:38"
-    },
-    {
-      "id": "gift-badge-test-20270101",
-      "to_code": "MW-TEST-V3AA",
-      "coins": 2,
-      "from": "اختبار",
-      "message": "اختبار العدّاد",
-      "created": "2027-01-01 00:15"
-    }
-  ],
-  "badges": {}
+ "version": 1,
+ "reserved": {},
+ "gifts": [
+  {
+   "id": "gift-black-cat-1500-20261231",
+   "to_code": "MW-WHRN-KXSQ",
+   "coins": 1500,
+   "from": "مروه رياض",
+   "message": "كل سنة وأنت طيب يا صاحبي 🎉 ١٥٠٠ عملة مني ليك، العب واستمتع. ولو احتجت أي حاجة في اللعبة قولي.",
+   "created": "2026-12-31 22:38"
+  }
+ ],
+ "badges": {}
 }
