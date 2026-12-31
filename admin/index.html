@@ -498,6 +498,42 @@ function changedFiles() {
   }
   return out;
 }
+function giftKey(g) { return String((g && g.id) ? g.id : ""); }
+// دمج الهدايا بالـ id: اللي في السيرفر ومش ظاهر على الشاشة بيفضل، والمسح بيحصل بس لو هي مسحته بنفسها
+function mergeGifts(freshObj, workObj, baseObj) {
+  const fresh = Array.isArray(freshObj.gifts) ? freshObj.gifts : [];
+  const work = Array.isArray(workObj.gifts) ? workObj.gifts : [];
+  const base = Array.isArray(baseObj.gifts) ? baseObj.gifts : [];
+  const workIds = work.map(giftKey);
+  const removed = base.filter(g => workIds.indexOf(giftKey(g)) === -1).map(giftKey);
+  const out = [];
+  for (const g of fresh) {
+    const id = giftKey(g);
+    if (removed.indexOf(id) !== -1) continue;            // هي مسحتها من الشاشة
+    const w = work.filter(x => giftKey(x) === id)[0];
+    out.push(clone(w || g));                              // تعديلها لو موجود، وإلا اللي في السيرفر
+  }
+  for (const g of work) {
+    const id = giftKey(g);
+    if (!fresh.some(x => giftKey(x) === id)) out.push(clone(g));   // هدية جديدة
+  }
+  const res = clone(freshObj);
+  res.gifts = out;
+  return res;
+}
+function giftRemovals() {
+  const base = Array.isArray(S.base.gifts.gifts) ? S.base.gifts.gifts : [];
+  const work = Array.isArray(S.work.gifts.gifts) ? S.work.gifts.gifts : [];
+  const workIds = work.map(giftKey);
+  return base.filter(g => workIds.indexOf(giftKey(g)) === -1);
+}
+function giftAdditions() {
+  const base = Array.isArray(S.base.gifts.gifts) ? S.base.gifts.gifts : [];
+  const work = Array.isArray(S.work.gifts.gifts) ? S.work.gifts.gifts : [];
+  const baseIds = base.map(giftKey);
+  return work.filter(g => baseIds.indexOf(giftKey(g)) === -1);
+}
+
 function mergeInto(fresh, work, base) {
   const obj = clone(fresh || {});
   for (const k of topDiff(base, work)) {
@@ -1334,6 +1370,14 @@ function diffHtml() {
       html += '<div class="line">' + esc(LABELS[k] || k) + ": <span class=\"old\">" + esc(short(S.base[ch.key][k])) +
         '</span> <span class="new">' + esc(short(S.work[ch.key][k])) + "</span></div>";
     }
+    if (ch.key === "gifts") {
+      for (const g of giftAdditions()) {
+        html += '<div class="line"><span class="new">هدية جديدة: ' + esc(String(g.to_code || g.to_name || g.to || "للكل")) + " · " + num(g.coins) + " عملة</span></div>";
+      }
+      for (const g of giftRemovals()) {
+        html += '<div class="line"><span class="old">هتتشال: ' + esc(String(g.to_code || g.to_name || g.to || "للكل")) + " · " + num(g.coins) + " عملة · " + esc(String(g.id || "")) + "</span></div>";
+      }
+    }
     html += "</div>";
   }
   return html;
@@ -1373,7 +1417,7 @@ async function doSave() {
     for (const ch of changes) {
       const fresh = await ghGet(ch.file);
       const freshObj = fresh ? JSON.parse(fresh.text || "{}") : {};
-      const merged = mergeInto(freshObj, S.work[ch.key], S.base[ch.key]);
+      const merged = ch.key === "gifts" ? mergeGifts(freshObj, S.work.gifts, S.base.gifts) : mergeInto(freshObj, S.work[ch.key], S.base[ch.key]);
       const text = stringify(merged);
       JSON.parse(text);
       if (fresh && text === fresh.text) { S.base[ch.key] = merged; continue; }
