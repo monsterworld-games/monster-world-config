@@ -113,23 +113,20 @@ textarea{min-height:120px;line-height:1.5;direction:ltr;text-align:left;font-fam
 
 <div class="wrap">
 
-  <div class="card" id="token-card">
-    <h2>١. صلّحي الوصول مرة واحدة</h2>
-    <p class="hint">اللوحة محتاجة مفتاح من GitHub عشان تقدر تحفظ. المفتاح بيتخزن في المتصفح ده بس،
-      ومش بيتحفظ في اللعبة ولا في أي مكان تاني.</p>
+  <div class="card" id="setup-card">
+    <h2>ابدأي من هنا</h2>
+    <p class="hint">المفتاح ده بيسمح للصفحة تحفظ تغييراتك في اللعبة على جيت هاب، وهو زي كلمة سر لحسابك هناك — بيتحفظ على تليفونك بس، ومش بيتبعت لأي مكان تاني.</p>
     <div class="warn">
-      <b>إزاي تجيبي المفتاح (دقيقتين):</b><br>
-      ١) افتحي <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a><br>
-      ٢) Repository access → <b>Only select repositories</b> → اختاري <b>monster-world-config</b><br>
-      ٣) Permissions → Repository permissions → <b>Contents = Read and write</b> → Generate token → انسخي المفتاح
+      <b>٣ خطوات وخلاص:</b><br>
+      ١) دوسي على الزرار اللي تحت. لو مش مسجّلة دخول في جيت هاب، سجّلي الأول وهترجعي لنفس الصفحة لوحدها.<br>
+      ٢) في الصفحة اللي هتفتح: سيبك من <b>Note</b> زي ما هو، واختاري <b>Expiration</b> (سنة مثلاً)، وتأكدي إن <b>public_repo</b> معلّم، وبعدين دوسي <b>Generate token</b>.<br>
+      ٣) انسخي المفتاح اللي هيظهر (بيظهر مرة واحدة بس) والصقيه في الخانة تحت، وبعدين دوسي «حفظ وابدأي».
     </div>
-    <label>المفتاح (يبدأ بـ github_pat_ أو ghp_)</label>
-    <input type="password" id="token-in" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
-    <div class="row" style="margin-top:12px">
-      <button class="btn gold" id="token-save">حفظ المفتاح وابدأي</button>
-      <button class="btn ghost" id="token-help">المفتاح مش شغال؟</button>
-    </div>
-    <div id="token-msg" class="hint" style="margin-top:8px"></div>
+    <a class="btn gold wide" id="key-link" href="#" target="_blank" rel="noopener">افتحي صفحة المفتاح في جيت هاب</a>
+    <label style="margin-top:16px">المفتاح (يبدأ بـ ghp_)</label>
+    <input type="password" id="setup-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
+    <button class="btn gold wide" id="setup-save" style="margin-top:12px">حفظ وابدأي</button>
+    <div id="setup-msg" class="hint" style="margin-top:8px"></div>
   </div>
 
   <div id="sections" class="hidden">
@@ -272,6 +269,16 @@ textarea{min-height:120px;line-height:1.5;direction:ltr;text-align:left;font-fam
         <div id="files-info" class="hint"></div>
         <button class="btn ghost wide" id="reload-all" style="margin-top:10px">اقرأي كل حاجة من السيرفر من جديد</button>
       </div>
+      <div class="card">
+        <h2>المفتاح</h2>
+        <p class="hint">لو المفتاح انتهى أو عايزة تغيّريه، اعملي واحد جديد من نفس اللينك والصقيه هنا.</p>
+        <input type="password" id="new-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
+        <div class="row" style="margin-top:10px">
+          <button class="btn gold" id="key-change">تغيير المفتاح</button>
+          <button class="btn ghost" id="key-forget">امسحي المفتاح من التليفون</button>
+        </div>
+        <div id="key-msg" class="hint" style="margin-top:8px"></div>
+      </div>
     </div>
 
   </div>
@@ -302,7 +309,7 @@ const REPO  = "monster-world-config";
 const BRANCH = "main";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const PAGES = `https://monsterworld-games.github.io/${REPO}/`;
-const TOKEN_KEY = "mw_panel_token";
+const STORE_KEY = "mw_panel_secret";
 const FILES = ["config.json", "gifts.json", "codes.json", "catalog.json"];
 
 const $ = (id) => document.getElementById(id);
@@ -310,9 +317,20 @@ const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls)
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
-/* ================= التوكن ================= */
-function token() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
-function setToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
+/* ================= المفتاح ================= */
+const TOKEN_KEY = "mw_panel_token";
+const TOKEN_PAGE = "https://github.com/settings/tokens/new?scopes=public_repo&description=Monster%20World%20admin%20panel";
+const TOKEN_URL = "https://github.com/login?return_to=" + encodeURIComponent(TOKEN_PAGE);
+let TOKEN = "";
+function savedToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+function saveToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
+function forgetToken() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+function showApp() { $("setup-card").classList.add("hidden"); $("sections").classList.remove("hidden"); }
+function showSetup(msg) {
+  $("sections").classList.add("hidden");
+  $("setup-card").classList.remove("hidden");
+  $("setup-msg").innerHTML = msg || "";
+}
 
 /* ================= حالة ================= */
 const S = {
@@ -337,7 +355,7 @@ function b64decode(b64) {
 }
 async function ghGet(file) {
   const r = await fetch(`${API}${file}?ref=${BRANCH}&t=${Date.now()}`, {
-    headers: { Authorization: `Bearer ${token()}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
     cache: "no-store"
   });
   if (r.status === 404) return null;
@@ -351,7 +369,7 @@ async function ghPut(file, text, sha, message) {
   if (sha) body.sha = sha;
   const r = await fetch(`${API}${file}`, {
     method: "PUT",
-    headers: { Authorization: `Bearer ${token()}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
     body: JSON.stringify(body)
   });
   if (r.status === 401) throw new Error("TOKEN_BAD");
@@ -373,8 +391,7 @@ async function loadAll() {
   S.loaded = true;
   renderAll();
   setStatus("متصل", true);
-  $("token-card").classList.add("hidden");
-  $("sections").classList.remove("hidden");
+  showApp();
   $("sub").textContent = `${OWNER}/${REPO} · ${BRANCH}`;
 }
 
@@ -660,25 +677,33 @@ $("tabs").addEventListener("click", (e) => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-$("token-save").onclick = async () => {
-  const t = $("token-in").value.trim();
-  if (!t) { $("token-msg").textContent = "الصقي المفتاح الأول."; return; }
-  setToken(t);
-  $("token-msg").textContent = "بنجرب المفتاح…";
+$("key-link").href = TOKEN_URL;
+async function tryKey(key, msgBox, inputBox) {
+  if (!key || key.length < 20) { $(msgBox).textContent = "المفتاح شكله مش كامل. انسخيه كله من جيت هاب."; return; }
+  $(msgBox).textContent = "بنتأكد من المفتاح…";
+  TOKEN = key;
   try {
     await loadAll();
-    $("token-msg").textContent = "";
+    saveToken(key);
+    if (inputBox) $(inputBox).value = "";
+    $(msgBox).textContent = "";
+    setStatus("متصل ✓", true);
   } catch (err) {
-    if (String(err.message) === "TOKEN_BAD") {
-      $("token-msg").innerHTML = "المفتاح مش مقبول. اتأكدي إنه <b>Contents: Read and write</b> على مستودع <b>monster-world-config</b>، وإنه لسه مش منتهي.";
-      setStatus("المفتاح مش شغال", false);
+    TOKEN = "";
+    const m = String(err.message || err);
+    if (m === "TOKEN_BAD") {
+      $(msgBox).innerHTML = "المفتاح مش مقبول. اتأكدي إنك نسختيه كله، وإن <b>public_repo</b> معلّم عليه وقت الإنشاء.";
     } else {
-      $("token-msg").textContent = "حصلت مشكلة: " + err.message;
+      $(msgBox).textContent = "مشكلة: " + m;
     }
   }
-};
-$("token-help").onclick = () => {
-  $("token-msg").innerHTML = "لو المفتاح انتهى: ارجعي لنفس اللينك فوق واعملي واحد جديد، وبعدين الصقيه هنا تاني. المفتاح القديم مش بيأثر على اللعبة.";
+}
+$("setup-save").onclick = () => tryKey($("setup-key").value.trim(), "setup-msg", "setup-key");
+$("key-change").onclick = () => tryKey($("new-key").value.trim(), "key-msg", "new-key");
+$("key-forget").onclick = () => {
+  forgetToken(); TOKEN = "";
+  showSetup("المفتاح اتشال من التليفون. حطي واحد جديد في الخانة اللي فوق.");
+  setStatus("محتاجة مفتاح", false);
 };
 
 /* ================= الصيانة ================= */
@@ -892,24 +917,22 @@ $("sheet-cancel").onclick = () => { $("sheet").classList.remove("show"); };
 $("sheet-ok").onclick = () => { $("sheet-ok").classList.add("hidden"); doSave(); };
 
 /* ================= بداية ================= */
-(async function init() {
-  if (!token()) {
-    setStatus("محتاجة المفتاح", false);
-    return;
-  }
-  try { await loadAll(); }
-  catch (err) {
-    if (String(err.message) === "TOKEN_BAD") {
+(function init() {
+  const t = savedToken();
+  if (!t) { showSetup(); setStatus("محتاجة مفتاح", false); return; }
+  TOKEN = t;
+  loadAll().catch((err) => {
+    const m = String(err.message || err);
+    TOKEN = "";
+    if (m === "TOKEN_BAD") {
+      forgetToken();
+      showSetup("المفتاح اللي على التليفون انتهى أو اتلغى. اعملي واحد جديد من الزرار اللي فوق.");
       setStatus("المفتاح انتهى", false);
-      $("token-card").classList.remove("hidden");
-      $("sections").classList.add("hidden");
-      $("token-msg").innerHTML = "المفتاح اللي محفوظ مش مقبول. اعملي واحد جديد من اللينك فوق والصقيه هنا.";
     } else {
+      showSetup("مش عارف أقرأ من جيت هاب: " + m);
       setStatus("مشكلة اتصال", false);
-      $("token-card").classList.remove("hidden");
-      $("token-msg").textContent = "مش عارف أقرأ من GitHub: " + err.message;
     }
-  }
+  });
 })();
 </script>
 </body>
