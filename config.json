@@ -8,6 +8,9 @@
  "announcement": "",
  "maintenance_at": "2026-12-31 22:28",
  "maintenance_note": "",
+ "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_v1.pck",
+ "patch_version": 1,
+ "patch_sha256": "33627815e5e2ff6f615e69e183983ecdb42040b48793ada3376d4c41892dfbfb",
  "texts": {},
  "ui": {}
 }
