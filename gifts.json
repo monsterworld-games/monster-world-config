@@ -1,14 +1,6 @@
 {
  "version": 1,
  "reserved": {},
- "gifts": [
-  {
-   "id": "MW-WHRN-KXSQ",
-   "to_code": "MW-WHRN-KXSQ",
-   "message": "احلي تحيا لمحمود يجيدعاان",
-   "coins": 2000,
-   "created": "2026-12-31 20:15"
-  }
- ],
+ "gifts": [],
  "badges": {}
 }
