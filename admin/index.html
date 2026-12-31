@@ -1254,6 +1254,7 @@ function openTab(name) {
   $("tabs").classList.toggle("hidden", !isHome);
   $("sections").classList.toggle("hidden", isHome);
   $("crumb").classList.toggle("hidden", isHome);
+  if (isHome) $("bar").classList.add("hidden"); else $("bar").classList.remove("hidden");
   document.querySelectorAll(".sec").forEach(x => x.classList.toggle("on", x.id === "sec-" + name));
   const t = TILES.filter(x => x[0] === name)[0];
   $("crumb-title").textContent = t ? t[2] : "";
