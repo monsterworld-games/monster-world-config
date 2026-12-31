@@ -220,7 +220,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
       <div class="card">
         <h2>الأكواد</h2>
         <p class="lead">الكود اللي هنا شغال، واللي مش هنا مرفوض. كل كود بيتقبل مرة واحدة على كل تليفون، واللعبة هي اللي بتحدد جايزته.</p>
-        <div class="note">كود <b class="mono">M1000MK</b> هو الوحيد اللي اللعبة بتديله عملات: <b>١٠٠٠ عملة</b>. لو شلتيه، اللعبة بتخصم الـ١٠٠٠ من اللي استخدمه.</div>
+        <div class="note">كود <b class="mono">M1000MK</b> هو الوحيد اللي اللعبة بتديله عملات: <b>1000 عملة</b>. لو شلتيه، اللعبة بتخصم الـ1000 من اللي استخدمه.</div>
         <div id="code-list"></div>
         <div class="row" style="margin-top:12px">
           <input type="text" id="code-new" placeholder="كود جديد" dir="ltr">
@@ -614,7 +614,7 @@ function renderCodes() {
     const chips = el("div", "chips");
     chips.appendChild(el("span", "chip ok", "شغال"));
     chips.appendChild(el("span", "chip", "مرة واحدة لكل تليفون"));
-    if (String(c).trim().toUpperCase() === "M1000MK") chips.appendChild(el("span", "chip gold", "١٠٠٠ عملة"));
+    if (String(c).trim().toUpperCase() === "M1000MK") chips.appendChild(el("span", "chip gold", "1000 عملة"));
     item.appendChild(chips);
     box.appendChild(item);
   });
