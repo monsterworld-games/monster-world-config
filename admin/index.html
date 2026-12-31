@@ -907,6 +907,8 @@ function codeCard(c, i) {
 }
 
 /* ---------- رسم: المتجر ---------- */
+const ITEM_NAMES = { wheel_legend: "سكن العجلة الأسطوري", wheel_skins: "سكنات العجلة" };
+function itemName(id) { return ITEM_NAMES[String(id)] || String(id); }
 function renderShop() {
   const c = S.work.catalog;
   c.prices = c.prices || {}; c.hide = c.hide || []; c.show = c.show || []; c.names = c.names || {};
@@ -917,7 +919,7 @@ function renderShop() {
   items.forEach((k) => {
     const item = el("div", "item");
     const head = el("div", "head");
-    head.appendChild(el("div", "ttl mono", esc(k)));
+    head.appendChild(el("div", "ttl", esc(itemName(k))));
     const act = el("div", "act");
     const del = el("button", "btn sm danger", "مسح");
     del.onclick = () => { delete c.prices[k]; renderShop(); markDirty(); };
