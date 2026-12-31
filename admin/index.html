@@ -133,6 +133,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
   <div class="tab" data-sec="shop">المتجر</div>
   <div class="tab" data-sec="texts">النصوص</div>
   <div class="tab" data-sec="drag">الأماكن</div>
+  <div class="tab" data-sec="data">البيانات</div>
   <div class="tab" data-sec="adv">متقدم</div>
 </div>
 
@@ -299,6 +300,26 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
           <div><label>الطول</label><input type="number" id="node-h" placeholder="128"></div>
         </div>
         <button class="btn wide" id="node-add" style="margin-top:12px">ضيفيه للقايمة</button>
+      </div>
+    </div>
+
+    <div class="sec" id="sec-data">
+      <div class="card">
+        <h2>مهارات اليد</h2>
+        <p class="lead">الاسم والسعر والشرح. اللي تسيبيه زي ما هو مش هيتغير.</p>
+        <div id="hand-list"></div>
+      </div>
+      <div class="card">
+        <h2>أسماء المراحل</h2>
+        <p class="lead">الاسم اللي بيظهر في اختيار المراحل وفي الأونلاين.</p>
+        <div id="level-list"></div>
+      </div>
+      <div class="card">
+        <h2>مكافآت يومية</h2>
+        <p class="lead">عملات الدخول اليومي، جائزة الأسبوع، سعر السكن المجاني، وعجلة الحظ.</p>
+        <div id="daily-box"></div>
+        <label>مراحل من غير إحياء بالإعلان (أرقام بينهم فاصلة)</label>
+        <input type="text" id="noadv-input" dir="ltr" placeholder="3, 11">
       </div>
     </div>
 
@@ -622,30 +643,115 @@ function renderGifts() {
   arr.forEach((g, i) => box.appendChild(giftCard(g, i)));
 }
 
-/* ---------- رسم: الأكواد ---------- */
+/* ---------- رسم: الأكواد (محرر) ---------- */
+const CODE_TYPES = [["coins", "عملات"], ["skill", "مهارة"], ["skin", "سكن"], ["levels", "فتح كل المراحل"], ["online", "فتح الأونلاين"], ["god", "وضع الخلود"], ["all_skills", "كل المهارات"]];
+const LEGACY_10 = ["RX78GP", "KY09LZ", "MN45WQ", "PL99HT", "VF22XA", "BK88JD", "QW11ER", "ZS33DF", "YU66IO", "HJ77KL"];
+function codeTypeName(t) { for (let i = 0; i < CODE_TYPES.length; i++) if (CODE_TYPES[i][0] === String(t)) return CODE_TYPES[i][1]; return String(t || "—"); }
+function codeIsObj(c) { return !!c && typeof c === "object" && !Array.isArray(c); }
+function codeText(c) { return codeIsObj(c) ? String(c.code || "") : String(c); }
+function usesLabel(u) { const n = Number(u); if (n < 0) return "مفتوح (من غير حد)"; if (n === 1) return "مرة واحدة"; return n + " مرات"; }
+function legacyGuess(code) {
+  const k = String(code).trim().toUpperCase();
+  if (k === "M1000MK") return { type: "coins", amount: 1000, label: "1000 عملة" };
+  if (k === "MRG909") return { type: "levels", amount: 0, label: "فتح كل المراحل" };
+  if (k === "MRHAK") return { type: "god", amount: 0, label: "وضع الخلود" };
+  if (k === "MRSKILLS") return { type: "all_skills", amount: 0, label: "كل المهارات" };
+  if (k === "MRONLINE") return { type: "online", amount: 0, label: "فتح الأونلاين" };
+  if (LEGACY_10.indexOf(k) !== -1) return { type: "coins", amount: 10, label: "10 عملات" };
+  if (k.indexOf("SK_") === 0) return { type: "skill", id: String(code).toLowerCase(), amount: 0, label: "مهارة" };
+  return { type: "skin", id: String(code), amount: 0, label: "سكن" };
+}
 function renderCodes() {
   const box = $("code-list"); box.innerHTML = "";
   const arr = (S.work.codes.codes = S.work.codes.codes || []);
-  if (!arr.length) box.appendChild(el("div", "hint", "مفيش أكواد شغالة."));
-  arr.forEach((c, i) => {
-    const item = el("div", "item");
-    const head = el("div", "head");
-    head.appendChild(el("div", "ttl mono", esc(c)));
-    const act = el("div", "act");
-    const copy = el("button", "btn sm ghost", "نسخ");
-    copy.onclick = async () => { try { await navigator.clipboard.writeText(c); copy.textContent = "اتنسخ ✓"; setTimeout(() => copy.textContent = "نسخ", 1500); } catch (e) { copy.textContent = "مش متاح"; } };
-    const del = el("button", "btn sm danger", "مسح");
-    del.onclick = () => { S.work.codes.codes.splice(i, 1); renderCodes(); markDirty(); };
-    act.appendChild(copy); act.appendChild(del);
-    head.appendChild(act);
-    item.appendChild(head);
-    const chips = el("div", "chips");
+  if (!arr.length) box.appendChild(el("div", "hint", "مفيش أكواد شغالة. دوسي «ضيفي» تحت."));
+  arr.forEach((c, i) => box.appendChild(codeCard(c, i)));
+}
+function codeCard(c, i) {
+  const arr = S.work.codes.codes;
+  const box = el("div", "item");
+  const head = el("div", "head");
+  const code = codeText(c);
+  head.appendChild(el("div", "ttl mono", esc(code)));
+  const act = el("div", "act");
+  const copy = el("button", "btn sm ghost", "نسخ");
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(code); copy.textContent = "اتنسخ ✓"; setTimeout(() => { copy.textContent = "نسخ"; }, 1500); } catch (e) { copy.textContent = "مش متاح"; } };
+  const del = el("button", "btn sm danger", "مسح");
+  del.onclick = () => { arr.splice(i, 1); renderCodes(); markDirty(); };
+  act.appendChild(copy); act.appendChild(del);
+  head.appendChild(act); box.appendChild(head);
+
+  const chips = el("div", "chips");
+  if (codeIsObj(c)) {
     chips.appendChild(el("span", "chip ok", "شغال"));
-    chips.appendChild(el("span", "chip", "مرة واحدة لكل تليفون"));
-    if (String(c).trim().toUpperCase() === "M1000MK") chips.appendChild(el("span", "chip gold", "1000 عملة"));
-    item.appendChild(chips);
-    box.appendChild(item);
-  });
+    const t = String(c.type || "");
+    chips.appendChild(el("span", "chip gold", codeTypeName(t) + (t === "coins" ? " · " + num(c.amount) : (c.id ? " · " + esc(String(c.id)) : ""))));
+    chips.appendChild(el("span", "chip", usesLabel(c.uses)));
+  } else {
+    const g = legacyGuess(code);
+    chips.appendChild(el("span", "chip ok", "شغال"));
+    chips.appendChild(el("span", "chip off", "جايزته جوه اللعبة" + (g ? " · " + g.label : "")));
+    chips.appendChild(el("span", "chip", "مرة واحدة"));
+  }
+  box.appendChild(chips);
+
+  if (!codeIsObj(c)) {
+    const conv = el("button", "btn ghost sm", "تحويله لكود متحكم فيه");
+    conv.style.marginTop = "8px";
+    conv.onclick = () => {
+      const g = legacyGuess(code) || { type: "coins", amount: 100 };
+      arr[i] = { code: code, type: g.type, amount: num(g.amount), uses: 1, id: g.id || "" };
+      renderCodes(); markDirty();
+    };
+    box.appendChild(conv);
+    return box;
+  }
+
+  const edit = el("button", "btn ghost sm", "تعديل");
+  edit.style.marginTop = "8px";
+  const form = el("div", "hidden");
+  form.style.marginTop = "10px";
+  box.appendChild(edit); box.appendChild(form);
+
+  const fType = el("select");
+  fType.innerHTML = CODE_TYPES.map(t => '<option value="' + t[0] + '">' + t[1] + "</option>").join("");
+  fType.value = String(c.type || "coins");
+  const fAmount = el("input"); fAmount.type = "number"; fAmount.min = "0"; fAmount.value = num(c.amount);
+  const fId = el("input"); fId.type = "text"; fId.dir = "ltr"; fId.value = c.id || ""; fId.placeholder = "معرّف المهارة أو السكن";
+  const fUses = el("select");
+  fUses.innerHTML = '<option value="1">مرة واحدة</option><option value="n">عدد مرات</option><option value="-1">مفتوح (من غير حد)</option>';
+  const u = Number(c.uses);
+  fUses.value = (u < 0) ? "-1" : (u === 1 ? "1" : "n");
+  const fN = el("input"); fN.type = "number"; fN.min = "1"; fN.value = u > 1 ? u : 2;
+  fN.style.display = fUses.value === "n" ? "block" : "none";
+  const fLabel = el("input"); fLabel.type = "text"; fLabel.value = c.label || ""; fLabel.placeholder = "ملاحظة لنفسك (اختياري)";
+
+  const sync = () => {
+    const t = fType.value;
+    fAmount.style.display = t === "coins" ? "block" : "none";
+    fId.style.display = (t === "skill" || t === "skin") ? "block" : "none";
+    fN.style.display = fUses.value === "n" ? "block" : "none";
+  };
+  const write = () => {
+    c.type = fType.value;
+    if (c.type === "coins") c.amount = num(fAmount.value);
+    if (c.type === "skill" || c.type === "skin") c.id = fId.value.trim();
+    c.uses = fUses.value === "-1" ? -1 : (fUses.value === "n" ? Math.max(1, num(fN.value, 1)) : 1);
+    c.label = fLabel.value.trim();
+    sync(); markDirty();
+  };
+  fType.onchange = write; fAmount.oninput = write; fId.oninput = write; fUses.onchange = write; fN.oninput = write; fLabel.oninput = write;
+  sync();
+
+  const add = (label, input) => { form.appendChild(el("label", null, label)); form.appendChild(input); };
+  add("الجايزة", fType);
+  add("عدد العملات", fAmount);
+  add("العنصر (id)", fId);
+  add("عدد مرات الاستخدام", fUses);
+  add("العدد", fN);
+  add("ملاحظة", fLabel);
+  edit.onclick = () => { const h = form.classList.toggle("hidden"); edit.textContent = h ? "تعديل" : "إغلاق"; };
+  return box;
 }
 
 /* ---------- رسم: المتجر ---------- */
@@ -864,8 +970,81 @@ function renderAdv() {
   $("files-info").innerHTML = "config.json · gifts.json · codes.json · catalog.json · patches/<br>آخر حفظ: " +
     (S.lastCommit ? '<span class="mono">' + esc(S.lastCommit) + "</span>" : "لسه محصلش في الجلسة دي");
 }
+/* ---------- رسم: البيانات ---------- */
+const LEVEL_DEFAULT = ["غابة الهمس", "كهف الأصداء", "مدينة الشيطان", "قلعة اللهب", "وادي البلور", "شعاب الغرق", "مغارة المرجان", "أعماق الهاوية", "مصر", "قلعة العملاق", "عرين العملاق"];
+const HAND_DEFAULT = [
+  { id: "dive_strike", name: "الهبوط الهجومي", price: 30 },
+  { id: "charged_punch", name: "اليد المشحونة", price: 90 },
+  { id: "slide_punch", name: "سرعة البرق", price: 60 }
+];
+const DAILY_FIELDS = [
+  ["day_coins", "عملات الدخول اليومي", 10],
+  ["week_coins", "جائزة اليوم السابع", 50],
+  ["free_skin_price", "سعر السكن المجاني", 50],
+  ["wheel_coins", "خانة العجلة العادية", 10],
+  ["wheel_bonus_coins", "خانة العجلة المكافأة", 50]
+];
+function dataBox() { const c = S.work.config; c.data = (c.data && typeof c.data === "object") ? c.data : {}; return c.data; }
+function dataHand(id) { const d = dataBox(); const arr = Array.isArray(d.hand_skills) ? d.hand_skills : []; for (let i = 0; i < arr.length; i++) if (String(arr[i].id) === id) return arr[i]; return null; }
+function setHand(id, key, val) {
+  const d = dataBox();
+  d.hand_skills = Array.isArray(d.hand_skills) ? d.hand_skills : [];
+  let row = null;
+  for (let i = 0; i < d.hand_skills.length; i++) if (String(d.hand_skills[i].id) === id) row = d.hand_skills[i];
+  if (!row) { row = { id: id }; d.hand_skills.push(row); }
+  row[key] = val;
+  markDirty();
+}
+function renderData() {
+  const hl = $("hand-list"); hl.innerHTML = "";
+  HAND_DEFAULT.forEach((h) => {
+    const row = dataHand(h.id);
+    const box = el("div", "item");
+    box.appendChild(el("div", "ttl", esc(h.name) + " · " + h.id));
+    const fName = el("input"); fName.type = "text"; fName.value = row && row.name != null ? row.name : h.name;
+    const fPrice = el("input"); fPrice.type = "number"; fPrice.min = "0"; fPrice.value = row && row.price != null ? row.price : h.price;
+    const fDesc = el("input"); fDesc.type = "text"; fDesc.value = row && row.desc != null ? row.desc : ""; fDesc.placeholder = "الشرح (اختياري)";
+    fName.oninput = () => setHand(h.id, "name", fName.value);
+    fPrice.oninput = () => setHand(h.id, "price", num(fPrice.value));
+    fDesc.oninput = () => setHand(h.id, "desc", fDesc.value);
+    hl.appendChild(box);
+    const add = (label, input) => { box.appendChild(el("label", null, label)); box.appendChild(input); };
+    add("الاسم", fName); add("السعر", fPrice); add("الشرح", fDesc);
+  });
+
+  const ll = $("level-list"); ll.innerHTML = "";
+  const d0 = dataBox();
+  const names = (d0.level_names && typeof d0.level_names === "object") ? d0.level_names : {};
+  for (let n = 1; n <= LEVEL_DEFAULT.length; n++) {
+    const f = el("input"); f.type = "text";
+    f.value = names[String(n)] != null ? names[String(n)] : LEVEL_DEFAULT[n - 1];
+    f.oninput = () => { const d = dataBox(); d.level_names = (d.level_names && typeof d.level_names === "object") ? d.level_names : {}; d.level_names[String(n)] = f.value; markDirty(); };
+    ll.appendChild(el("label", null, "المرحلة " + n));
+    ll.appendChild(f);
+  }
+
+  const dl = $("daily-box"); dl.innerHTML = "";
+  DAILY_FIELDS.forEach((fdef) => {
+    const key = fdef[0];
+    const f = el("input"); f.type = "number"; f.min = "0";
+    const d = dataBox();
+    f.value = d[key] != null ? d[key] : fdef[2];
+    f.oninput = () => { const dd = dataBox(); dd[key] = num(f.value); markDirty(); };
+    dl.appendChild(el("label", null, fdef[1]));
+    dl.appendChild(f);
+  });
+
+  const nf = $("noadv-input");
+  const cur = dataBox().no_ad_revive_levels;
+  nf.value = Array.isArray(cur) ? cur.join(", ") : "3, 11";
+  nf.oninput = () => {
+    const parts = nf.value.split(",").map(x => num(x, -1)).filter(x => x > 0);
+    const dd = dataBox(); dd.no_ad_revive_levels = parts; markDirty();
+  };
+}
+
 function renderAll() {
-  renderMain(); renderGifts(); renderCodes(); renderShop(); renderTexts(); renderDrag(); renderAdv();
+  renderMain(); renderGifts(); renderCodes(); renderShop(); renderTexts(); renderDrag(); renderData(); renderAdv();
   markDirty();
 }
 
@@ -964,7 +1143,7 @@ $("code-add").onclick = () => {
   const v = $("code-new").value.trim();
   if (!v) return;
   S.work.codes.codes = S.work.codes.codes || [];
-  S.work.codes.codes.push(v); $("code-new").value = "";
+  S.work.codes.codes.push({ code: v, type: "coins", amount: 100, uses: 1, id: "" }); $("code-new").value = "";
   renderCodes(); markDirty();
 };
 $("price-add").onclick = () => { S.work.catalog.prices = S.work.catalog.prices || {}; S.work.catalog.prices["اسم_العنصر"] = 0; renderShop(); markDirty(); };
