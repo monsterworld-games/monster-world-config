@@ -9,6 +9,13 @@
       "from": "مروه رياض",
       "message": "١٥٠٠ عملة هدية",
       "created": "2026-12-31 22:38"
+    },
+    {
+      "id": "gift-test-panel-20261231",
+      "to_code": "MW-TEST-0000",
+      "coins": 1,
+      "message": "اختبار اللوحة",
+      "created": "2026-12-31 22:54"
     }
   ],
   "badges": {}
