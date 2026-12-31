@@ -107,6 +107,10 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
 .readout{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .readout .v{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted)}
 .readout .v b{color:var(--text);font-weight:800}
+#toast{position:fixed;inset-inline:16px;bottom:96px;z-index:70;background:#1d2740;border:1px solid var(--gold);
+  color:#ffe6a8;padding:14px 16px;border-radius:16px;text-align:center;font-weight:800;font-size:15px;
+  opacity:0;transform:translateY(8px);transition:.18s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
 .skel{background:linear-gradient(90deg,#141b2e 25%,#1b2338 37%,#141b2e 63%);background-size:400% 100%;
   animation:sh 1.2s ease-in-out infinite;border-radius:14px;height:88px;margin:10px 0}
 @keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
@@ -157,10 +161,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
       <div class="card">
         <h2>الصيانة</h2>
         <p class="lead">بتقفل اللعبة على كل اللاعبين وتطلّع اللي جوه المراحل للشاشة الرئيسية.</p>
-        <div class="switch">
-          <b>اللعبة مقفولة دلوقتي</b>
-          <button class="tgl" id="sw-locked" aria-label="قفل اللعبة"></button>
-        </div>
+        <button class="btn gold wide" id="btn-locked">فعّل الصيانة</button>
         <label>ميعاد الصيانة (بتوقيت مصر)</label>
         <input type="datetime-local" id="in-maint-at">
         <div class="row" style="margin-top:10px">
@@ -190,10 +191,12 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         </div>
         <label>رابط التحديث</label>
         <input type="text" id="in-upurl" placeholder="https://play.google.com/store/apps/details?id=..." dir="ltr">
-        <div class="switch" style="margin-top:14px">
-          <b>الأونلاين مقفول</b>
-          <button class="tgl" id="sw-online" aria-label="قفل الأونلاين"></button>
-        </div>
+      </div>
+
+      <div class="card">
+        <h2>صيانة الأونلاين</h2>
+        <p class="lead">بتقفل اللعب الأونلاين بس، واللعب العادي بيفضل شغال.</p>
+        <button class="btn ghost wide" id="btn-online">أوقف الأونلاين</button>
       </div>
 
       <div class="card">
@@ -476,18 +479,22 @@ function explainMaint() {
   const c = S.work.config || {};
   const at = String(c.maintenance_at || "").trim();
   const parts = [];
-  if (c.locked) parts.push("اللعبة <b>مقفولة دلوقتي</b>: أي لاعب يفتحها بيشوف شاشة الصيانة، واللي جوه مرحلة بيرجع للشاشة الرئيسية.");
-  else parts.push("اللعبة <b>مفتوحة</b> للاعبين دلوقتي.");
+  if (c.locked) parts.push("النتيجة: أي لاعب يفتح اللعبة دلوقتي بيشوف شاشة الصيانة، واللي جوه مرحلة بيرجع للشاشة الرئيسية.");
+  else parts.push("النتيجة: اللعبة مفتوحة للاعبين، ومفيش شاشة صيانة.");
   if (at) {
     parts.push(`في <b>${esc(at)}</b> بتوقيت مصر اللعبة بتتقفل لوحدها: العدّاد يظهر على كل الشاشات، وأول ما الوقت يوصل اللاعب بيرجع للرئيسية ويشوف شاشة الصيانة.`);
     parts.push("عشان تفتحيها تاني: امسحي الميعاد واقفلي «اللعبة مقفولة دلوقتي».");
-  } else if (!c.locked) parts.push("مفيش ميعاد متسجل، فالعدّاد مش هيظهر.");
+  } else if (!c.locked) parts.push("لو حددتي ميعاد، اللعبة هتقفل لوحدها في الوقت ده، والعدّاد هيظهر على كل الشاشات قبلها.");
   $("maint-explain").innerHTML = parts.join("<br>");
 }
 function renderMain() {
   const c = S.work.config || {};
-  $("sw-locked").classList.toggle("on", !!c.locked);
-  $("sw-online").classList.toggle("on", !!c.online_locked);
+  const b1 = $("btn-locked");
+  b1.textContent = c.locked ? "أوقف الصيانة" : "فعّل الصيانة";
+  b1.className = "btn wide " + (c.locked ? "danger" : "gold");
+  const b2 = $("btn-online");
+  b2.textContent = c.online_locked ? "شغّل الأونلاين" : "أوقف الأونلاين";
+  b2.className = "btn wide " + (c.online_locked ? "gold" : "ghost");
   $("in-maint-at").value = textToDt(c.maintenance_at);
   $("in-maint-note").value = c.maintenance_note || "";
   $("in-announce").value = c.announcement || "";
@@ -889,9 +896,28 @@ $("key-forget").onclick = () => {
   setStatus("محتاجة مفتاح", false);
 };
 
+/* ---------- تنبيه صغير ---------- */
+let _toastT = null;
+function toast(msg) {
+  let n = $("toast");
+  if (!n) { n = el("div"); n.id = "toast"; document.body.appendChild(n); }
+  n.textContent = msg;
+  n.classList.add("on");
+  clearTimeout(_toastT);
+  _toastT = setTimeout(() => n.classList.remove("on"), 2600);
+}
+
 /* ---------- الصيانة ---------- */
-$("sw-locked").onclick = () => { S.work.config.locked = !S.work.config.locked; renderMain(); markDirty(); };
-$("sw-online").onclick = () => { S.work.config.online_locked = !S.work.config.online_locked; renderMain(); markDirty(); };
+$("btn-locked").onclick = () => {
+  S.work.config.locked = !S.work.config.locked;
+  toast(S.work.config.locked ? "تم تفعيل وضع الصيانة" : "تم إيقاف وضع الصيانة");
+  renderMain(); markDirty();
+};
+$("btn-online").onclick = () => {
+  S.work.config.online_locked = !S.work.config.online_locked;
+  toast(S.work.config.online_locked ? "تم إيقاف الأونلاين" : "تم تشغيل الأونلاين");
+  renderMain(); markDirty();
+};
 $("in-maint-at").oninput = () => { S.work.config.maintenance_at = dtToText($("in-maint-at").value); explainMaint(); markDirty(); };
 $("maint-clear").onclick = () => { $("in-maint-at").value = ""; S.work.config.maintenance_at = ""; explainMaint(); markDirty(); };
 $("maint-2min").onclick = () => {
@@ -939,6 +965,7 @@ $("drag-hide").onclick = () => {
   const r = targetRect(t);
   if (t.key === "mailbox") { ui.mailbox = ui.mailbox || {}; ui.mailbox.hidden = !r.hidden; }
   else { ui[t.screen][t.node].visible = r.hidden; }
+  toast("تم رجوع العنصر لمكانه");
   markDirty(); renderDrag();
 };
 $("node-add").onclick = () => {
