@@ -314,6 +314,27 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         <div id="adv-msg" class="hint" style="margin-top:8px"></div>
       </div>
       <div class="card">
+        <h2>باتش: تعديل جوه اللعبة</h2>
+        <p class="lead">الباتش بيغيّر أي حاجة جوه اللعبة نفسها: كود، شاشة، صورة، خط، مكان زر. اللاعب بياخده أول ما يفتح اللعبة.</p>
+        <div class="note">مش بيغيّر اسم التطبيق ولا الأذونات ولا مكتبة Epic — دي محتاجة نسخة جديدة من المتجر. وخلّي الباتش صغير قد ما تقدري، كل لاعب بينزّله على النت بتاعه.</div>
+        <div id="patch-now" class="hint" style="margin-bottom:12px"></div>
+        <input type="file" id="patch-file" accept=".pck" class="hidden">
+        <button class="btn wide" id="patch-pick">اختاري ملف الباتش (.pck)</button>
+        <div id="patch-info" class="hidden" style="margin-top:12px">
+          <div class="item" style="margin:0">
+            <div class="head"><div class="ttl" id="patch-name">—</div></div>
+            <div class="chips">
+              <span class="chip" id="patch-size">—</span>
+              <span class="chip gold" id="patch-ver">—</span>
+            </div>
+            <div class="mono" id="patch-hash" style="margin-top:8px"></div>
+          </div>
+          <button class="btn gold wide" id="patch-go" style="margin-top:12px">انشر الباتش</button>
+        </div>
+        <div id="patch-msg" class="hint" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
         <h2>الملفات</h2>
         <p class="lead">الهدايا والأكواد والأسعار في ملفات منفصلة، وبتتحفظ مع بعض في نفس الضغطة.</p>
         <div id="files-info" class="hint"></div>
@@ -839,7 +860,8 @@ function attachDrag(box, t, sc) {
 /* ---------- متقدم ---------- */
 function renderAdv() {
   $("adv-json").value = stringify(S.work.config);
-  $("files-info").innerHTML = "config.json · gifts.json · codes.json · catalog.json<br>آخر حفظ: " +
+  renderPatchNow();
+  $("files-info").innerHTML = "config.json · gifts.json · codes.json · catalog.json · patches/<br>آخر حفظ: " +
     (S.lastCommit ? '<span class="mono">' + esc(S.lastCommit) + "</span>" : "لسه محصلش في الجلسة دي");
 }
 function renderAll() {
@@ -997,6 +1019,113 @@ $("adv-check").onclick = () => {
 };
 $("adv-reset").onclick = () => { S.work.config = clone(S.base.config); renderAll(); $("adv-msg").textContent = "رجعت لنسخة السيرفر."; };
 $("reload-all").onclick = async () => { try { await loadAll(); } catch (e) { alert("مشكلة في القراءة: " + e.message); } };
+
+
+/* ---------- الباتش ---------- */
+let PATCH_BUF = null, PATCH_HASH = "", PATCH_BYTES = 0, PATCH_NAME = "";
+const PATCH_MAX = 40 * 1024 * 1024;
+
+function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(2) + " ميجا" : Math.max(1, Math.round(n / 1024)) + " كيلو"; }
+async function sha256hex(buf) {
+  const d = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(d)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function b64bytes(u8) {
+  let bin = ""; const chunk = 0x8000;
+  for (let i = 0; i < u8.length; i += chunk) bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+  return btoa(bin);
+}
+async function ghPutRaw(path, b64, sha, message) {
+  const body = { message, content: b64, branch: BRANCH };
+  if (sha) body.sha = sha;
+  const r = await fetch(`${API}${path}`, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (r.status === 401) throw new Error("TOKEN_BAD");
+  if (r.status === 409) throw new Error("CONFLICT");
+  if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch (e) {} throw new Error(`PUT ${path} ${r.status} ${m}`); }
+  return await r.json();
+}
+function nextPatchVersion() { return num((S.work.config || {}).patch_version, 0) + 1; }
+function renderPatchNow() {
+  const c = S.work.config || {};
+  const v = num(c.patch_version, 0);
+  const box = $("patch-now");
+  if (!v) { box.innerHTML = "مفيش باتش منشور دلوقتي. أول باتش هيتنشر كنسخة <b>1</b>."; return; }
+  box.innerHTML = "المنشور دلوقتي: النسخة <b>" + v + "</b>" +
+    (c.patch_sha256 ? ' · بصمة <span class="mono">' + esc(String(c.patch_sha256).slice(0, 12)) + "…</span>" : "") +
+    (c.patch_url ? ' · <span class="mono">' + esc(String(c.patch_url).split("/").pop()) + "</span>" : "") +
+    "<br>الباتش الجاي هيتنشر كنسخة <b>" + (v + 1) + "</b>.";
+}
+$("patch-pick").onclick = () => $("patch-file").click();
+$("patch-file").onchange = async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  $("patch-msg").textContent = "بنتأكد من الملف…";
+  PATCH_BUF = null; PATCH_HASH = ""; PATCH_BYTES = 0; PATCH_NAME = "";
+  if (!/\.pck$/i.test(f.name)) { $("patch-msg").innerHTML = '<span style="color:var(--bad)">ده مش ملف باتش. لازم يكون اسمه بينتهي بـ .pck ويطلع من جودوت.</span>'; return; }
+  if (f.size > PATCH_MAX) { $("patch-msg").innerHTML = '<span style="color:var(--bad)">الملف كبير (' + fmtSize(f.size) + "). خليه أصغر من 40 ميجا عشان اللاعبين ينزّلوه.</span>"; return; }
+  const buf = await f.arrayBuffer();
+  const head = new Uint8Array(buf.slice(0, 4));
+  const magic = String.fromCharCode(head[0], head[1], head[2], head[3]);
+  if (magic !== "GDPC") { $("patch-msg").innerHTML = '<span style="color:var(--bad)">الملف مش باتش جودوت سليم. اختاري الملف اللي بينتج من جودوت بصيغة pck.</span>'; return; }
+  PATCH_BUF = buf; PATCH_BYTES = f.size; PATCH_NAME = f.name;
+  PATCH_HASH = await sha256hex(buf);
+  $("patch-name").textContent = f.name;
+  $("patch-size").textContent = fmtSize(f.size);
+  $("patch-ver").textContent = "هتتنشر كنسخة " + nextPatchVersion();
+  $("patch-hash").textContent = "sha256: " + PATCH_HASH;
+  $("patch-info").classList.remove("hidden");
+  $("patch-msg").textContent = "";
+};
+$("patch-go").onclick = async () => {
+  if (!PATCH_BUF) return;
+  const v = nextPatchVersion();
+  const path = "patches/patch_v" + v + ".pck";
+  const url = PAGES + path;
+  $("patch-go").disabled = true;
+  $("patch-msg").innerHTML = '<span class="spin"></span> بنرفع الملف على جيت هاب… (' + fmtSize(PATCH_BYTES) + ")";
+  try {
+    await ghPutRaw(path, b64bytes(new Uint8Array(PATCH_BUF)), null, "باتش جديد: النسخة " + v);
+    $("patch-msg").innerHTML = '<span class="spin"></span> بنكتب النسخة الجديدة في إعدادات اللعبة…';
+    const fresh = await ghGet("config.json");
+    const cur = fresh ? JSON.parse(fresh.text || "{}") : {};
+    cur.patch_version = v;
+    cur.patch_url = url;
+    cur.patch_sha256 = PATCH_HASH;
+    await ghPut("config.json", stringify(cur), fresh ? fresh.sha : null, "لوحة التحكم: نشر باتش النسخة " + v);
+    S.base.config = clone(cur);
+    S.work.config = clone(cur);
+    renderMain(); renderPatchNow(); markDirty();
+    $("patch-msg").innerHTML = '<span class="spin"></span> بنستنى جيت هاب ينشر الملف… (ممكن ياخد دقيقة)';
+    const live = await waitPatchLive(v, url, PATCH_BYTES);
+    $("patch-msg").innerHTML = live
+      ? '<div class="good"><b>الباتش بقى جاهز.</b> النسخة ' + v + ' موجودة على النت، وأي لاعب يفتح اللعبة هياخدها أوتوماتيك. البصمة: <span class="mono">' + PATCH_HASH.slice(0, 16) + '…</span></div>'
+      : '<div class="note">الملف اترفع والإعدادات اتكتبت، بس النشر لسه. استني دقيقة وجرّبي «اقرأي كل حاجة من السيرفر من جديد».</div>';
+    setStatus(live ? "متصل · باتش جديد جاهز" : "متصل · مستني النشر", true);
+  } catch (err) {
+    const m = String(err.message || err);
+    $("patch-msg").innerHTML = '<div class="note">' + esc(m === "TOKEN_BAD" ? "المفتاح مش مقبول أو انتهى." : m) + "</div>";
+  } finally {
+    $("patch-go").disabled = false;
+  }
+};
+async function waitPatchLive(v, url, bytes) {
+  const end = Date.now() + 180000;
+  while (Date.now() < end) {
+    try {
+      const c = await fetch(PAGES + "config.json?cb=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+      if (Number(c.patch_version) === v && String(c.patch_sha256) === PATCH_HASH) {
+        const r = await fetch(url + "?cb=" + Date.now(), { cache: "no-store" });
+        if (r.ok) { const b = await r.arrayBuffer(); if (b.byteLength === bytes) return true; }
+      }
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 4000));
+  }
+  return false;
+}
 
 /* ---------- الحفظ ---------- */
 const LABELS = {
