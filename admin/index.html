@@ -2354,6 +2354,109 @@ let NAV_FROM_POP = false;
     } catch (e) {}
   };
 
+  /* ---------- 6ب) مهارات السكنات ---------- */
+  function skinMap() {
+    if (!S.loaded || !S.work || !S.work.config || typeof S.work.config !== "object") return {};
+    const c = S.work.config;
+    if (!c.data || typeof c.data !== "object") c.data = {};
+    if (!c.data.skin_skills || typeof c.data.skin_skills !== "object") c.data.skin_skills = {};
+    return c.data.skin_skills;
+  }
+  function renderSkinSkills() {
+    const box = $("skin-list"); if (!box) return;
+    box.innerHTML = "";
+    const m = skinMap();
+    const keys = Object.keys(m);
+    if (!keys.length) box.appendChild(D("div", "hint", "مفيش تبديلات. ضيف سكن والمهارة اللي عايزه ياخدها."));
+    keys.forEach((skin) => {
+      const it = D("div", "item");
+      const head = D("div", "head");
+      head.appendChild(D("div", "ttl mono", esc(skin)));
+      const act = D("div", "act");
+      const del = D("button", "btn sm danger", "مسح");
+      del.onclick = () => { delete m[skin]; renderSkinSkills(); markDirty(); };
+      act.appendChild(del); head.appendChild(act);
+      it.appendChild(head);
+      const sel = D("input");
+      sel.type = "text"; sel.dir = "ltr"; sel.value = m[skin] || ""; sel.placeholder = "skill id";
+      sel.oninput = () => { m[skin] = sel.value.trim(); markDirty(); };
+      it.appendChild(D("label", null, "المهارة (id)"));
+      it.appendChild(sel);
+      box.appendChild(it);
+    });
+  }
+  function addSkinSkillsSection() {
+    const secs = $("sections"); if (!secs || $("sec-skills")) return;
+    const sec = D("div", "sec"); sec.id = "sec-skills";
+    sec.innerHTML =
+      '<div class="card">' +
+        '<h2>مهارات السكنات</h2>' +
+        '<p class="lead">كل سكن بياخد مهارة. من هنا تغيّر أي سكن لأي مهارة، والجدول بيتحفظ في إعدادات اللعبة على طول.</p>' +
+        '<div class="note"><b>مهم:</b> الجدول ده بيتحفظ وبيوصل للعبة، لكن تفعيله جوه اللعبة محتاج تحديث للعبة (باتش) — اللعبة الحالية مش بتقرا الجدول ده لسه. الجدول هيفضل محفوظ وجاهز أول ما التحديث ينزل.</div>' +
+        '<div id="skin-list"></div>' +
+        '<label>السكن (id أو كوده)</label><input type="text" id="skin-id" dir="ltr" placeholder="مثال: جوكر / darken / kaioken">' +
+        '<label>المهارة اللي هياخدها (id)</label><input type="text" id="skin-skill" dir="ltr" placeholder="مثال: midas_fist">' +
+        '<div id="skin-msg" class="hint" style="min-height:20px"></div>' +
+        '<button class="btn gold wide" id="skin-add">ضيف التبديل</button>' +
+      '</div>';
+    secs.appendChild(sec);
+    sec.querySelector("#skin-add").onclick = () => {
+      const sk = sec.querySelector("#skin-id").value.trim();
+      const sv = sec.querySelector("#skin-skill").value.trim();
+      const msg = sec.querySelector("#skin-msg");
+      if (!sk || !sv) { msg.className = "hint err"; msg.textContent = "اكتب السكن والمهارة الاتنين."; return; }
+      skinMap()[sk] = sv;
+      sec.querySelector("#skin-id").value = ""; sec.querySelector("#skin-skill").value = "";
+      msg.className = "good"; msg.textContent = "اتضاف ✓ — دوس حفظ.";
+      renderSkinSkills(); markDirty();
+    };
+    if (S.loaded) renderSkinSkills();
+  }
+  try {
+    TILES.push(["skills", "✨", "مهارات السكنات", "أي سكن بياخد أنهي مهارة", "", () => ""]);
+    T2.splice(6, 0, ["skills", "", "مهارات السكنات", "أي سكن بياخد أنهي مهارة", "rgba(139,92,246,.22)", () => Object.keys((S.work.config && S.work.config.data && S.work.config.data.skin_skills) || {}).length + " تبديل"]);
+    ICON.skills = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg>';
+  } catch (e) {}
+
+  /* ---------- 7أ) تحقق قبل الحفظ ---------- */
+  function validateWork() {
+    const out = [];
+    const codes = (S.work.codes && S.work.codes.codes) || [];
+    const seen = {};
+    codes.forEach((c, i) => {
+      const k = codeText(c).trim();
+      if (!k) { out.push("كود فاضي في السطر " + (i + 1)); return; }
+      const up = k.toUpperCase();
+      if (seen[up]) out.push("كود مكرر: " + k); else seen[up] = 1;
+      if (/\s/.test(k)) out.push("كود فيه مسافة: " + k);
+      if (codeIsObj(c)) {
+        if (String(c.type) === "coins" && num(c.amount) <= 0) out.push("كود " + k + ": جايزته صفر عملة");
+        if ((String(c.type) === "skill" || String(c.type) === "skin") && !String(c.id || "").trim()) out.push("كود " + k + ": ناقصه معرّف العنصر");
+      }
+    });
+    ((S.work.gifts && S.work.gifts.gifts) || []).forEach((g) => {
+      if (!g.to_code && !g.to_name && String(g.to || "") !== "*") out.push("هدية من غير مستلم (لا كود ولا اسم ولا «للكل»)");
+      if (num(g.coins) < 0) out.push("هدية بعملات سالبة");
+      if (!num(g.coins) && !(g.skins || []).length && !(g.skills || []).length) out.push("هدية من غير أي حاجة (لا عملات ولا عناصر)");
+    });
+    const c = S.work.config || {};
+    if (num(c.min_version) > num(c.latest_version)) out.push("أقل نسخة مسموحة أكبر من آخر نسخة");
+    if (c.locked && !String(c.maintenance_note || "").trim()) out.push("الصيانة شغالة ومفيش رسالة بتظهر للاعب");
+    if (c.online_locked && c.locked) out.push("الصيانة والأونلاين مقفولين مع بعض");
+    return out;
+  }
+  const _diffHtml = diffHtml;
+  diffHtml = function () {
+    let html = _diffHtml();
+    let warns = [];
+    try { warns = validateWork(); } catch (e) {}
+    if (warns.length) {
+      html = '<div class="note"><b>بصّ على دول قبل ما تحفظ:</b><br>' + warns.slice(0, 8).map((w) => "• " + esc(w)).join("<br>") +
+        (warns.length > 8 ? "<br>• وكمان " + (warns.length - 8) + " حاجة" : "") + "</div>" + html;
+    }
+    return html;
+  };
+
   /* ---------- 7ب) سجل آخر التغييرات ---------- */
   async function loadActivity() {
     const box = $("activity"); if (!box) return;
@@ -2433,9 +2536,14 @@ let NAV_FROM_POP = false;
     try { if ($("sub")) $("sub").textContent = "كل حاجة في اللعبة · من الموبايل"; } catch (e) {}
     try { if (!draftOffered) { draftOffered = true; offerDraft(); } } catch (e) {}
     try { addReservedCard(); } catch (e) {}
+    try { addSkinSkillsSection(); } catch (e) {}
     try { loadActivity(); } catch (e) {}
   }
   [0, 120, 600, 1500].forEach((ms) => setTimeout(bootV2, ms));
+
+  /* الأقسام الجديدة تتبني بدري عشان استرجاع التاب يلاقيها */
+  try { addReservedCard(); } catch (e) {}
+  try { addSkinSkillsSection(); } catch (e) {}
 
   /* ---------- 9) شبكة أمان للأخطاء ---------- */
   window.addEventListener("error", function (ev) {
