@@ -2091,6 +2091,7 @@ let NAV_FROM_POP = false;
         ٢) اختاري <b>Expiration = 30 days</b> وتأكدي إن <b>public_repo</b> معلّم، وبعدين <b>Generate token</b>.<br>
         ٣) انسخي المفتاح (بيظهر مرة واحدة) والصقيه فوق ودوسي «حفظ واختبار».
       </div>`);
+    try { addPasteButtons(); } catch (e) {}
     const msg = s.box.querySelector("#conn-msg");
     const who = s.box.querySelector("#conn-who");
     if (tok) {
@@ -2579,6 +2580,33 @@ let NAV_FROM_POP = false;
   }
   [0, 120, 600, 1500].forEach((ms) => setTimeout(bootV2, ms));
 
+  /* زر لصق من الحافظة */
+  function addPasteButtons() {
+    [["setup-key", "setup-save"], ["conn-key", null]].forEach((pair) => {
+      const inp = $(pair[0]); if (!inp || inp.dataset.paste) return;
+      inp.dataset.paste = "1";
+      const row = D("div", "row"); row.style.marginTop = "8px";
+      const btn = D("button", "btn ghost sm", "الصق من الحافظة");
+      const msg = D("div", "hint"); msg.style.minWidth = "0";
+      btn.type = "button";
+      btn.onclick = async () => {
+        try {
+          const t = (await navigator.clipboard.readText()).trim();
+          if (!t) { msg.className = "hint err"; msg.textContent = "الحافظة فاضية."; return; }
+          inp.value = t;
+          try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+          msg.className = "good"; msg.textContent = "اتلصق ✓ — دوس حفظ واختبار";
+        } catch (e) {
+          msg.className = "hint err";
+          msg.textContent = "المتصفح مش سامح باللصق التلقائي — اضغط مطوّل على الخانة واختار لصق.";
+        }
+      };
+      row.appendChild(btn);
+      inp.parentNode.insertBefore(row, inp.nextSibling);
+      row.appendChild(msg);
+    });
+  }
+
   /* ---------- 4ب) شاشة أول مرة / المفتاح المنتهي ---------- */
   function decorateSetup(msg) {
     const card = $("setup-card"); if (!card || card.dataset.v2) return;
@@ -2608,6 +2636,7 @@ let NAV_FROM_POP = false;
     const state = D("div", "chip " + (hasTok ? "off" : "gold"), hasTok ? "المفتاح منتهي أو مرفوض" : "مفيش مفتاح على الجهاز ده");
     hero.querySelector(".setup-txt").appendChild(state);
     card.classList.add("setup-card-v2");
+    try { addPasteButtons(); } catch (e) {}
     card.querySelectorAll(":scope > p.hint").forEach((el) => { el.style.display = "none"; });
   }
   const _showSetup2 = showSetup;
