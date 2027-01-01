@@ -50,6 +50,13 @@
   "sk_fire",
   "sk_frost",
   "sk_shadow",
-  "sk_gold"
+  "sk_gold",
+  {
+   "code": "1",
+   "type": "levels",
+   "amount": 0,
+   "uses": 1,
+   "id": ""
+  }
  ]
 }
