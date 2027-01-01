@@ -8,9 +8,12 @@
  "announcement": "الصيانه",
  "maintenance_at": "",
  "maintenance_note": "بنصلح اللعبه",
- "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_8.pck",
- "patch_version": 8,
- "patch_sha256": "fc175b07b8fbd65292554a4ed660021f334925ca1ccc4350694d004e11fae69c",
+ "maintenance_minutes": 0,
+ "maintenance_notice": true,
+ "maintenance_lead_minutes": 2,
+ "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_9.pck",
+ "patch_version": 9,
+ "patch_sha256": "e1bf3d4ba43174451ad8dcf21e0d5168ad4cb984492a4284c6a4c5e3c9ea3a57",
  "texts": {},
  "ui": {}
 }
