@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- panel build 2027-01-01 03:45 hotfix -->
+<!-- panel build 2027-01-01 v2-premium -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -8,240 +8,312 @@
 <title>لوحة تحكم مونستر وورلد</title>
 <style>
 :root{
-  --bg:#0a0e1c; --bg2:#0e1424; --card:#141b2e; --card2:#1b2338; --line:#28324e;
-  --gold:#ffcf5a; --gold2:#f5a524; --ink:#1a1200;
-  --text:#eef1fb; --muted:#98a2c0; --ok:#38d07f; --bad:#ff6b6b; --blue:#6ea8ff;
-  --r:18px; --pad:16px; --tap:52px;
+  --bg:#05070f; --bg2:#0a0f1d; --card:rgba(19,27,48,.92); --card2:#16203a; --line:#233152;
+  --gold:#ffcb52; --gold2:#f59e0b; --violet:#8b5cf6; --cyan:#22d3ee;
+  --ok:#34d399; --bad:#fb7185; --text:#eef2ff; --muted:#93a1c2;
+  --r:22px; --pad:16px; --tap:52px;
+  --glow:0 18px 40px -18px rgba(0,0,0,.9);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.65}
-body{padding-bottom:104px;overscroll-behavior-y:contain}
-h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.2px}
-h2{font-size:18px;margin:0 0 12px;font-weight:800}
-p{margin:6px 0}
-a{color:var(--blue)}
-.top{position:sticky;top:0;z-index:30;background:rgba(10,14,28,.96);backdrop-filter:blur(8px);
-  padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:64px}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(160deg,var(--gold),var(--gold2));
-  display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:21px;flex:0 0 auto}
-.top>div:nth-child(2){min-width:0;flex:1 1 auto}
-.top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top .sub{color:var(--muted);font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:380px){
-  .top{padding:10px 12px;gap:8px;min-height:56px}
-  .logo{width:36px;height:36px;border-radius:12px;font-size:18px}
-  .top h1{font-size:15px}
-  .top .sub{font-size:11px}
-  .pill{font-size:11px;padding:5px 9px}
+  font-family:"Noto Sans Arabic","Segoe UI",system-ui,-apple-system,Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{
+  padding-bottom:110px;overscroll-behavior-y:contain;min-height:100vh;
+  background:
+    radial-gradient(1100px 520px at 88% -8%, rgba(139,92,246,.20), transparent 62%),
+    radial-gradient(900px 460px at 6% 4%, rgba(255,203,82,.13), transparent 60%),
+    radial-gradient(700px 700px at 50% 110%, rgba(34,211,238,.08), transparent 60%),
+    linear-gradient(180deg,#05070f 0%, #070b16 40%, #05070f 100%);
+  background-attachment:fixed;
 }
-.pill{margin-inline-start:auto;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
-  color:var(--muted);white-space:nowrap;flex:0 0 auto}
-.pill.on{color:#06210f;background:var(--ok);border-color:var(--ok);font-weight:800}
-.pill.bad{color:#2a0000;background:var(--bad);border-color:var(--bad);font-weight:800}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;position:sticky;top:64px;z-index:25;
-  background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{white-space:nowrap;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);
-  color:var(--muted);font-size:14.5px;font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.tab.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.wrap{padding:16px;max-width:780px;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);margin:0 0 12px}
-.card>.lead{color:var(--muted);font-size:13.5px;margin:-4px 0 14px}
-.hint{color:var(--muted);font-size:13.5px}
-.note{background:#241a08;border:1px solid #6a4a12;color:#ffd79a;border-radius:14px;padding:12px 14px;font-size:13.5px;margin:12px 0}
-.good{background:#0d2a1c;border:1px solid #1e6b45;color:#a9f0c9;border-radius:14px;padding:12px 14px;font-size:13.5px;margin:12px 0}
-label{display:block;font-size:13.5px;color:var(--muted);margin:14px 0 7px;font-weight:700}
-input,textarea,select{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);
-  border-radius:14px;padding:14px;font-size:16px;font-family:inherit;min-height:var(--tap);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--gold)}
-textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;line-height:1.6}
-.row{display:flex;gap:10px;align-items:center}
+h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.2px}
+h2{font-size:17.5px;margin:0 0 10px;font-weight:800;letter-spacing:-.2px}
+p{margin:6px 0}
+a{color:#8fb6ff}
+::selection{background:rgba(255,203,82,.35)}
+
+/* ===== شريط علوي ===== */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:11px;
+  padding:11px 14px;min-height:62px;
+  background:linear-gradient(180deg, rgba(8,12,22,.96), rgba(8,12,22,.82));
+  backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{width:40px;height:40px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+  font-weight:900;font-size:20px;color:#20160a;
+  background:linear-gradient(160deg,#ffe6a1,var(--gold) 45%,var(--gold2));
+  box-shadow:0 8px 22px -8px rgba(245,158,11,.8), inset 0 1px 0 rgba(255,255,255,.7)}
+.top>div:nth-child(2){min-width:0;flex:1 1 auto}
+.top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
+.top .sub{color:var(--muted);font-size:11.5px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px}
+.conn{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;cursor:pointer;
+  font:inherit;font-size:12px;font-weight:800;color:var(--muted);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:999px;padding:7px 11px;min-height:36px}
+.conn .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+.conn.on{color:#062b1c;background:linear-gradient(180deg,#5ee6ad,#34d399);border-color:transparent}
+.conn.on .dot{background:#062b1c;box-shadow:0 0 0 3px rgba(6,43,28,.25)}
+.conn.bad{color:#2b0710;background:linear-gradient(180deg,#ff9aa8,#fb7185);border-color:transparent}
+.conn.bad .dot{background:#2b0710;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:380px){.top{padding:9px 11px;gap:8px}.logo{width:34px;height:34px;border-radius:12px;font-size:17px}.top h1{font-size:15px}.top .sub{font-size:10.5px}.conn{font-size:11px;padding:6px 9px}}
+
+/* ===== الصفحة الرئيسية ===== */
+.home{padding:14px 14px 4px;max-width:1020px;margin:0 auto}
+.hero{position:relative;overflow:hidden;border-radius:26px;border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(155deg,#1a1233 0%, #101a33 52%, #0b1220 100%);
+  box-shadow:var(--glow);margin-bottom:14px}
+.hero .artwrap{position:absolute;inset-inline:0;bottom:0;height:66%;z-index:1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top,#000 42%,rgba(0,0,0,.35) 78%,transparent 100%);
+  mask-image:linear-gradient(to top,#000 42%,rgba(0,0,0,.35) 78%,transparent 100%)}
+.hero .art{width:100%;height:100%;display:block}
+.hero-in{position:relative;z-index:2;padding:20px 18px 78px}
+.kicker{font-size:10.5px;letter-spacing:2.4px;color:rgba(255,203,82,.85);font-weight:800;direction:ltr;text-align:right}
+.hero h1{font-size:25px;line-height:1.25;margin:6px 0 6px;
+  background:linear-gradient(180deg,#fff,#cbd6f5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b9c6e6;font-size:13px;margin:0;max-width:32em}
+.stats{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.stat{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;padding:6px 10px;color:#dbe4ff;backdrop-filter:blur(4px)}
+.stat b{color:var(--gold);font-size:13px}
+.stat.warn{background:rgba(251,113,133,.16);border-color:rgba(251,113,133,.4);color:#ffd7dd}
+.stat.good{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.35);color:#c7f7e3}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 13px 13px;border-radius:20px;
+  background:linear-gradient(170deg, rgba(30,41,72,.95), rgba(15,21,38,.95));
+  border:1px solid rgba(255,255,255,.08);cursor:pointer;min-height:118px;justify-content:flex-end;
+  transition:transform .12s ease, border-color .18s ease, box-shadow .18s ease;overflow:hidden}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120px 80px at 88% -10%, var(--tint,rgba(255,203,82,.22)), transparent 70%)}
+.tile:active{transform:scale(.985)}
+.tile:hover{border-color:rgba(255,255,255,.2);box-shadow:0 16px 34px -20px #000}
+.tile .ic{position:absolute;top:11px;inset-inline-start:12px;width:40px;height:40px;border-radius:13px;
+  display:grid;place-items:center;color:#ffe6ad;
+  background:linear-gradient(160deg, rgba(255,203,82,.20), rgba(255,255,255,.04));
+  border:1px solid rgba(255,203,82,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.tile .ic svg{width:21px;height:21px;display:block}
+.tile .n{position:absolute;top:12px;inset-inline-end:12px;font-size:11px;font-weight:800;
+  color:var(--gold);background:rgba(255,203,82,.12);border:1px solid rgba(255,203,82,.3);
+  border-radius:999px;padding:2px 8px}
+.tile .t{font-size:15px;font-weight:800;color:#fff;line-height:1.3}
+.tile .d{font-size:11.5px;color:var(--muted);line-height:1.45}
+@media (min-width:700px){
+  .tiles{grid-template-columns:repeat(3,1fr);gap:13px}
+  .hero h1{font-size:30px}.hero-in{padding:26px 24px}
+  .home{padding-top:20px}
+}
+@media (max-width:430px){.hero h1{font-size:21px}.tile{min-height:108px;padding:12px 11px 11px}.tile .t{font-size:14px}}
+.foot{margin:16px 2px 8px;font-size:11.5px;color:var(--muted);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ===== مسار القسم ===== */
+.crumb{display:flex;align-items:center;gap:10px;padding:10px 16px 0;max-width:1020px;margin:0 auto}
+.crumb #crumb-title{font-size:14px;font-weight:800;color:var(--muted)}
+.wrap{padding:14px 14px 0;max-width:780px;margin:0 auto}
+
+/* ===== كروت ===== */
+.card{position:relative;background:var(--card);border:1px solid rgba(255,255,255,.075);
+  border-radius:var(--r);padding:var(--pad);margin:0 0 12px;box-shadow:var(--glow);
+  backdrop-filter:blur(6px);animation:fadeUp .28s ease both}
+.card::before{content:"";position:absolute;inset-inline:14px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card>.lead{color:var(--muted);font-size:12.5px;margin:-3px 0 13px;line-height:1.6}
+.hint{color:var(--muted);font-size:12.5px;line-height:1.6}
+.note{background:linear-gradient(180deg,rgba(255,203,82,.10),rgba(255,203,82,.05));
+  border:1px solid rgba(255,203,82,.28);color:#ffe6ad;border-radius:16px;padding:11px 13px;font-size:12.5px;margin:11px 0}
+.good{background:linear-gradient(180deg,rgba(52,211,153,.12),rgba(52,211,153,.05));
+  border:1px solid rgba(52,211,153,.3);color:#b6f5da;border-radius:16px;padding:11px 13px;font-size:12.5px;margin:11px 0}
+label{display:block;font-size:12px;color:var(--muted);margin:13px 0 6px;font-weight:800;letter-spacing:.1px}
+input,textarea,select{width:100%;background:#0c1425;color:var(--text);border:1px solid var(--line);
+  border-radius:14px;padding:13px;font-size:16px;font-family:inherit;min-height:var(--tap);outline:none;
+  transition:border-color .15s, box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:rgba(255,203,82,.75);box-shadow:0 0 0 4px rgba(255,203,82,.12)}
+input.bad{border-color:var(--bad)!important;box-shadow:0 0 0 4px rgba(251,113,133,.14)!important}
+textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.6}
+.row{display:flex;gap:9px;align-items:center}
 .row>*{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:16px;
-  padding:14px 18px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;background:var(--card2);
-  color:var(--text);min-height:var(--tap);text-decoration:none}
-.btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--ink)}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
-.btn.sm{padding:9px 14px;font-size:13.5px;border-radius:12px;min-height:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:15px;
+  padding:13px 17px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;background:var(--card2);
+  color:var(--text);min-height:var(--tap);text-decoration:none;transition:transform .1s, filter .15s}
+.btn:active{transform:scale(.985)}
+.btn.gold{background:linear-gradient(180deg,#ffe19a,var(--gold) 40%,var(--gold2));color:#22180a;
+  box-shadow:0 12px 26px -12px rgba(245,158,11,.85), inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.ghost{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#cfd8f0}
+.btn.sm{padding:8px 13px;font-size:12.5px;border-radius:11px;min-height:38px}
 .btn.wide{width:100%}
-.btn:disabled{opacity:.45}
-.btn.danger{background:#2a1114;border:1px solid #6b2027;color:#ff9c9c}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card2);
-  border:1px solid var(--line);border-radius:16px;padding:14px;min-height:var(--tap)}
-.switch b{font-size:15.5px;font-weight:800}
-.tgl{width:62px;height:36px;border-radius:999px;background:#39406a;position:relative;flex:0 0 auto;transition:.18s;border:none;cursor:pointer}
-.tgl::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:30px;height:30px;border-radius:50%;background:#fff;transition:.18s}
-.tgl.on{background:var(--ok)}
-.tgl.on::after{inset-inline-start:29px}
+.btn:disabled{opacity:.4;box-shadow:none}
+.btn.danger{background:linear-gradient(180deg,rgba(251,113,133,.22),rgba(251,113,133,.12));
+  border:1px solid rgba(251,113,133,.45);color:#ffb3bd}
+.btn.on{background:linear-gradient(180deg,rgba(255,203,82,.9),rgba(245,158,11,.85));color:#22180a;border-color:transparent}
+.seg{display:flex;gap:6px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:5px;margin:4px 0 10px}
+.seg .btn{background:transparent;box-shadow:none;border:none;flex:1;min-height:44px;font-size:13.5px;color:var(--muted);border-radius:12px}
+.seg .btn.on{background:linear-gradient(180deg,#ffe19a,var(--gold2));color:#22180a}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0e1729;
+  border:1px solid var(--line);border-radius:16px;padding:13px;min-height:var(--tap)}
+.switch b{font-size:14.5px;font-weight:800}
+.tgl{width:58px;height:34px;border-radius:999px;background:#33405f;position:relative;flex:0 0 auto;transition:.18s;border:none;cursor:pointer}
+.tgl::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.tgl.on{background:linear-gradient(180deg,#5ee6ad,#34d399)}
+.tgl.on::after{inset-inline-start:27px}
+
+/* ===== أقسام وعناصر ===== */
 .sec{display:none}
 .sec.on{display:block}
-.item{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
-.item .head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-.item .head .ttl{font-weight:800;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item .head .act{margin-inline-start:auto;display:flex;gap:8px;flex:0 0 auto}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#0f1729;
-  border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-.chip.ok{color:#a9f0c9;border-color:#1e6b45;background:#0d2a1c}
-.chip.off{color:#ffb4b4;border-color:#6b2027;background:#2a1114}
-.chip.gold{color:#ffd79a;border-color:#6a4a12;background:#241a08}
-.mono{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}
-.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(10,14,28,.97);backdrop-filter:blur(8px);
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.bar .in{max-width:780px;margin:0 auto;display:flex;gap:12px;align-items:center}
-.bar .cnt{font-size:13px;color:var(--gold);flex:1;font-weight:700}
-.sheet{position:fixed;inset:0;z-index:60;background:rgba(3,6,14,.75);display:none;align-items:flex-end;justify-content:center}
-.sheet.on{display:flex}
-.sheet .box{background:var(--card);border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-width:780px;
-  max-height:88vh;overflow:auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
-.diff{font-size:14px;margin:10px 0;padding:12px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
-.diff .k{color:var(--gold);font-weight:800;font-size:13.5px;margin-bottom:6px}
-.diff .line{margin-top:6px}
-.diff .old{color:var(--bad);text-decoration:line-through;margin-inline-end:8px}
-.diff .new{color:var(--ok);font-weight:800}
-.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+.item{position:relative;background:linear-gradient(180deg,#131d33,#0f1729);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:13px;margin:9px 0;overflow:hidden}
+.item::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--gold),transparent)}
+.item .head{display:flex;align-items:center;gap:9px;margin-bottom:3px}
+.item .head .ttl{font-weight:800;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .head .act{margin-inline-start:auto;display:flex;gap:7px;flex:0 0 auto}
+.item .ttl{font-weight:800;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);font-size:11.5px;color:var(--muted);font-weight:700}
+.chip.ok{color:#b6f5da;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.12)}
+.chip.off{color:#ffb3bd;border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.12)}
+.chip.gold{color:#ffe6ad;border-color:rgba(255,203,82,.4);background:rgba(255,203,82,.12)}
+.chip.tap{cursor:pointer}
+.chip.tap:active{transform:scale(.96)}
+.mono{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all;letter-spacing:.3px}
+.search{position:relative;margin-bottom:8px}
+.search input{padding-inline-start:40px}
+.search .ic{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--muted);pointer-events:none}
+
+/* ===== شريط الحفظ ===== */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg, rgba(5,7,15,.98), rgba(5,7,15,.72) 70%, transparent)}
+.bar .in{max-width:780px;margin:0 auto;display:flex;gap:10px;align-items:center;
+  background:rgba(16,24,42,.94);border:1px solid rgba(255,255,255,.1);border-radius:20px;
+  padding:8px 8px 8px 14px;box-shadow:0 18px 40px -16px #000;backdrop-filter:blur(10px)}
+.bar .cnt{font-size:12.5px;color:var(--muted);flex:1;font-weight:800}
+.bar .cnt.dirty{color:var(--gold)}
+
+/* ===== شيت ===== */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(2,4,10,.72);display:none;align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(6px)}
+.sheet.on{display:flex;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet .box{background:linear-gradient(180deg,#141d33,#0c1322);border:1px solid rgba(255,255,255,.1);
+  border-radius:26px 26px 0 0;width:100%;max-width:780px;max-height:90vh;overflow:auto;
+  padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:up .26s cubic-bezier(.2,.8,.2,1) both;
+  box-shadow:0 -20px 60px -20px #000}
+@keyframes up{from{transform:translateY(22px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .box::before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:rgba(255,255,255,.2);margin:2px auto 12px}
+.diff{font-size:13px;margin:9px 0;padding:11px;border-radius:14px;background:#0e1729;border:1px solid rgba(255,255,255,.07)}
+.diff .k{color:var(--gold);font-weight:800;font-size:12px;margin-bottom:5px}
+.diff .line{margin-top:5px;line-height:1.55}
+.diff .old{color:#ff9aa8;text-decoration:line-through;margin-inline-end:7px;opacity:.85}
+.diff .new{color:#8ff0c4;font-weight:800}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .hidden{display:none!important}
-/* محرر السحب */
+.sk{height:84px;border-radius:20px;margin:10px 14px;background:linear-gradient(90deg,#0e1729,#16223c,#0e1729);
+  background-size:200% 100%;animation:shim 1.3s infinite}
+@keyframes shim{to{background-position:-200% 0}}
+
+/* ===== محرر الأماكن ===== */
 .frameWrap{position:relative;width:100%;aspect-ratio:2400/1080;background:
-  radial-gradient(circle at 30% 20%,#131c31,#0b1120 70%);border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
-.frameWrap .grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),
-  linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);background-size:8.333% 8.333%}
-.frameWrap .tag{position:absolute;top:8px;inset-inline-start:10px;font-size:11.5px;color:var(--muted);background:rgba(0,0,0,.35);padding:3px 8px;border-radius:8px}
-.el{position:absolute;border:2px solid var(--gold);background:rgba(255,207,90,.16);border-radius:10px;
-  display:grid;place-items:center;font-size:12px;font-weight:800;color:#ffe6a8;cursor:grab;touch-action:none;user-select:none;
-  padding:2px;text-align:center;line-height:1.15;overflow:hidden}
+  radial-gradient(circle at 30% 20%,#141d33,#080d18 72%);border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none}
+.frameWrap .grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);background-size:8.333% 8.333%}
+.frameWrap .tag{position:absolute;top:8px;inset-inline-start:10px;font-size:11px;color:var(--muted);
+  background:rgba(0,0,0,.4);padding:3px 8px;border-radius:9px;font-weight:700}
+.el{position:absolute;border:2px solid var(--gold);background:rgba(255,203,82,.16);border-radius:10px;
+  display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#ffe6a8;cursor:grab;touch-action:none;user-select:none;
+  padding:2px;text-align:center;line-height:1.15;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
 .el:active{cursor:grabbing}
-.el.sel{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-.readout{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.readout .v{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted)}
+.el.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.readout{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.readout .v{background:#0e1729;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:7px 11px;font-size:12px;color:var(--muted)}
 .readout .v b{color:var(--text);font-weight:800}
-#toast{position:fixed;inset-inline:16px;bottom:96px;z-index:70;background:#1d2740;border:1px solid var(--gold);
-  color:#ffe6a8;padding:14px 16px;border-radius:16px;text-align:center;font-weight:800;font-size:15px;
-  opacity:0;transform:translateY(8px);transition:.18s;pointer-events:none}
-#toast.on{opacity:1;transform:none}
-.skel{background:linear-gradient(90deg,#141b2e 25%,#1b2338 37%,#141b2e 63%);background-size:400% 100%;
-  animation:sh 1.2s ease-in-out infinite;border-radius:14px;height:88px;margin:10px 0}
-@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
 
-/* ---------- تمريرة التصميم ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);margin:0 0 14px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
-.card h2{font-size:19px;margin:0 0 6px;line-height:1.35}
-.card .lead{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 14px}
-label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
-input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-family:inherit}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
-.btn{min-height:48px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card2);color:var(--text)}
-.btn.gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.btn.ghost{background:transparent}
-.btn.sm{min-height:38px;padding:0 12px;font-size:13.5px;border-radius:10px}
-.btn.wide{width:100%}
-.item{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
-.item .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.item .ttl{font-weight:700;font-size:15px;line-height:1.4}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{font-size:12.5px;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
-.chip.gold{color:var(--gold);border-color:rgba(255,207,90,.35)}
-.chip.ok{color:var(--ok);border-color:rgba(56,208,127,.35)}
-.chip.off{opacity:.75}
-.seg{display:flex;gap:8px;margin:8px 0 2px}
-.seg .btn{flex:1}
-.seg .btn.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.hint{color:var(--muted);font-size:13.5px;line-height:1.7}
-#code-list,#gift-list,#price-list,#hand-list,#level-list,#daily-box{min-height:120px}
-#level-list input,#daily-box input{margin-bottom:10px}
-/* هيكل تحميل بدل شاشة فاضية */
-#skeleton{display:grid;gap:14px;padding:16px;max-width:760px;margin:0 auto}
-.sk{height:118px;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,var(--card2) 50%,var(--card) 70%);background-size:200% 100%;animation:skp 1.1s ease-in-out infinite}
-@keyframes skp{0%{background-position:180% 0}100%{background-position:-20% 0}}
-@media (max-width:520px){.card{padding:14px}.item{padding:11px 12px}.btn{font-size:14.5px}.seg .btn{min-height:46px}}
+/* ===== توست ===== */
+#toast{position:fixed;inset-inline:14px;bottom:96px;z-index:70;background:linear-gradient(180deg,#243252,#1a2440);
+  border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;font-size:13px;font-weight:800;
+  color:#eef2ff;box-shadow:0 18px 40px -14px #000;display:none;max-width:520px;margin:0 auto;text-align:center}
+#toast.on{display:block;animation:up .22s ease both}
+.err{color:var(--bad)}
+.err.soft{color:#ffcf8a}
 
-/* ---------- تمريرة الصقل ---------- */
-:root{
-  --fs-xs:12.5px; --fs-sm:13.5px; --fs-md:15px; --fs-lg:17px; --fs-xl:21px; --fs-2xl:26px;
-  --sp-1:6px; --sp-2:10px; --sp-3:14px; --sp-4:18px; --sp-5:24px;
-  --font-ar:"SF Arabic","SF Pro Text",-apple-system,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
-  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
-}
-html,body{font-family:var(--font-ar);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.65}
-body{font-size:var(--fs-md)}
-h1{font-size:var(--fs-xl);line-height:1.3;margin:0}
-h2{font-size:var(--fs-lg);line-height:1.4}
-p,label,.hint,.lead{line-height:1.7}
-.mono{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:.2px}
-input[type=number]{font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
-.card{padding:var(--sp-4)}
-.card + .card{margin-top:var(--sp-3)}
-.card h2 + .lead{margin-top:var(--sp-1)}
-.item{padding:var(--sp-3)}
-.item .ttl{font-size:var(--fs-md)}
-.chip{font-size:var(--fs-xs);line-height:1.5}
-label{font-size:var(--fs-sm);margin:var(--sp-3) 0 var(--sp-1)}
-input,select,textarea{font-size:var(--fs-md);border-radius:12px;transition:border-color .15s ease,box-shadow .15s ease}
-input:hover,select:hover{border-color:#33415f}
-.btn{transition:background .15s ease,border-color .15s ease,transform .07s ease,opacity .15s ease}
-.btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.btn.gold:hover{background:#ffd97a}
-.btn.sm{min-height:40px}
-.tab{transition:background .15s ease,color .15s ease,border-color .15s ease;font-size:var(--fs-sm)}
-.seg .btn{font-size:var(--fs-md)}
-.note{line-height:1.7}
-.diff .line{padding:4px 0;line-height:1.6}
-#toast{transition:opacity .18s ease,transform .18s ease}
-input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18)}
-.err.soft{color:#e6b34d}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
-@media (max-width:430px){
-  :root{--pad:14px}
-  h1{font-size:19px}
-  .card{padding:var(--sp-3)}
-  .btn{min-height:46px}
-  .chips{gap:5px}
-  .tab{padding:9px 13px}
-}
-
-/* ---------- الشكل الجديد: أقسام ---------- */
-.home{padding:18px 16px 8px;max-width:1000px;margin:0 auto}
-.hero h1{font-size:24px;line-height:1.3;margin:0 0 6px}
-.hero p{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.7}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{display:flex;flex-direction:column;gap:6px;padding:16px 14px;border-radius:18px;background:var(--card);
-  border:1px solid var(--line);cursor:pointer;transition:transform .08s ease,border-color .15s ease,background .15s ease;min-height:104px;justify-content:center}
-.tile:active{transform:translateY(1px)}
-.tile:hover{border-color:#3a4a6b;background:var(--card2)}
-.tile .t{font-size:16px;font-weight:700;color:var(--text)}
-.tile .d{font-size:12.5px;color:var(--muted);line-height:1.5}
-.tile .ic{font-size:20px;line-height:1}
-.crumb{display:flex;align-items:center;gap:10px;padding:12px 16px 0;max-width:1000px;margin:0 auto}
-.crumb #crumb-title{font-size:15px;font-weight:700;color:var(--muted)}
-@media (min-width:700px){
-  .tiles{grid-template-columns:repeat(3,1fr);gap:14px}
-  .hero h1{font-size:28px}
-  .home{padding-top:24px}
-}
-@media (max-width:430px){.hero h1{font-size:20px}.tile{min-height:96px;padding:14px 12px}.tile .t{font-size:15px}}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="logo">م</div>
   <div>
-    <h1>لوحة تحكم مونستر وورلد</h1>
-    <div class="sub" id="sub">كل حاجة في اللعبة من الموبايل</div>
+    <h1>مونستر وورلد</h1>
+    <div class="sub" id="sub">لوحة التحكم</div>
   </div>
-  <div class="pill" id="status">بتحمّل…</div>
+  <button class="conn" id="conn-chip" type="button"><span class="dot"></span><span id="status">بتحمّل…</span></button>
 </div>
 
 <div class="home hidden" id="tabs">
   <div class="hero">
-    <h1>لوحة تحكم مونستر وورلد</h1>
-    <p>كل حاجة في اللعبة من الموبايل. اختاري القسم اللي عايزاه.</p>
+    <div class="artwrap"><svg class="art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="g-moon" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/>
+          <stop offset="55%" stop-color="#ffd166" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="g-hill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d2848"/><stop offset="100%" stop-color="#080d18"/>
+        </linearGradient>
+        <linearGradient id="g-tower" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b3760"/><stop offset="100%" stop-color="#0d1424"/>
+        </linearGradient>
+        <linearGradient id="g-eye" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe08a"/><stop offset="100%" stop-color="#f97316"/>
+        </linearGradient>
+        <filter id="b-glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="4"/>
+        </filter>
+      </defs>
+      <circle cx="330" cy="126" r="44" fill="url(#g-moon)" opacity=".9"/>
+      <circle cx="330" cy="126" r="14" fill="#fff8e2" opacity=".9"/>
+      <circle cx="330" cy="126" r="20" fill="none" stroke="#ffe6ad" stroke-opacity=".3" stroke-width="1"/>
+      <g fill="#ffffff" opacity=".55">
+        <circle cx="34" cy="28" r="1.3"/><circle cx="78" cy="52" r="1"/><circle cx="120" cy="22" r="1.6"/>
+        <circle cx="168" cy="46" r="1"/><circle cx="212" cy="24" r="1.2"/><circle cx="262" cy="60" r="1"/>
+        <circle cx="356" cy="96" r="1.2"/><circle cx="20" cy="76" r="1"/>
+      </g>
+      <path d="M0 168 L26 132 L44 152 L60 118 L82 150 L104 128 L124 160 L150 140 L176 168 Z" fill="url(#g-tower)" opacity=".85"/>
+      <g fill="#0b1120" stroke="#3a4a75" stroke-opacity=".5" stroke-width="1">
+        <rect x="18" y="118" width="16" height="52" rx="2"/>
+        <rect x="40" y="138" width="22" height="32" rx="2"/>
+        <rect x="96" y="126" width="14" height="44" rx="2"/>
+      </g>
+      <path d="M0 172 C60 150 120 168 190 160 C260 152 320 176 400 158 L400 220 L0 220 Z" fill="url(#g-hill)"/>
+      <g opacity=".9">
+        <ellipse cx="196" cy="150" rx="9" ry="7" fill="#0d1526" stroke="#3b4b78" stroke-width="1.2"/>
+        <path d="M188 145 L184 136 L191 142 Z" fill="#0d1526" stroke="#3b4b78" stroke-width="1"/>
+        <path d="M204 145 L208 136 L201 142 Z" fill="#0d1526" stroke="#3b4b78" stroke-width="1"/>
+        <ellipse cx="192" cy="150" rx="2.4" ry="2.8" fill="url(#g-eye)"/>
+        <ellipse cx="200" cy="150" rx="2.4" ry="2.8" fill="url(#g-eye)"/>
+        <ellipse cx="196" cy="150" rx="10" ry="8" fill="url(#g-eye)" opacity=".28" filter="url(#b-glow)"/>
+      </g>
+      <g opacity=".7">
+        <circle cx="60" cy="188" r="10" fill="none" stroke="#ffcb52" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <circle cx="60" cy="188" r="4" fill="#ffcb52" opacity=".5"/>
+      </g>
+    </svg></div>
+    <div class="hero-in">
+      <div class="kicker">MONSTER WORLD · CONTROL ROOM</div>
+      <h1>كل اللعبة في إيدك</h1>
+      <p>الصيانة، الهدايا، الأكواد، المتجر، النصوص، وأماكن الأزرار — من الموبايل ومن غير ما تفتح المشروع.</p>
+      <div class="stats" id="hero-stats"></div>
+    </div>
   </div>
   <div class="tiles" id="tiles"></div>
+  <div class="foot">
+    <span>آخر حفظ: <b id="last-save">—</b></span>
+    <span>·</span>
+    <a href="https://github.com/monsterworld-games/monster-world-config" target="_blank" rel="noopener">الملفات على جيت هاب</a>
+  </div>
 </div>
+
 
 <div id="skeleton" class="hidden"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 
@@ -370,10 +442,10 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
     <div class="sec" id="sec-codes">
       <div class="card">
         <h2>الأكواد</h2>
-        <p class="lead">اللي هنا شغال، واللي مش هنا مرفوض. كل كود مرة واحدة على كل تليفون.</p>
-        <div class="note">كود <b class="mono">M1000MK</b> لوحده اللي بيدي <b>1000 عملة</b>. لو شلتيه، اللي خدها بتتخصم منه.</div>
+        <p class="lead">اللي هنا شغال، واللي مش هنا مرفوض. كل كود بتحدد جايزته وعدد استخدامه من هنا، والتغيير بيوصل للاعبين بعد الحفظ.</p>
+        <div class="note">الأكواد القديمة (اللي جايزتها متبرمجة جوه اللعبة) بتنفع زي ما هي، وتقدر تحوّلها لكود متحكم فيه بجايزة تحددها انت. كود <b class="mono">M1000MK</b> بيخصم 1000 عملة من اللي خدها لو شلته.</div>
         <div id="code-list"></div>
-        <div class="row" style="margin-top:12px">
+        <div class="row hidden" style="margin-top:12px">
           <input type="text" id="code-new" placeholder="كود جديد" dir="ltr">
           <button class="btn gold" id="code-add" style="flex:0 0 auto">ضيفي</button>
         </div>
@@ -1865,6 +1937,438 @@ let NAV_FROM_POP = false;
     else { showSetup("مش عارف أقرأ من جيت هاب: " + esc(m)); setStatus("مشكلة اتصال", false); }
   });
 })();
+</script>
+<script>
+/* ================= Monster World panel v2 — طبقة التحسينات ================= */
+"use strict";
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const D = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+  const TOKEN_PAGE = "https://github.com/settings/tokens/new?scopes=public_repo&description=Monster%20World%20admin%20panel";
+  const LS_LAST = "mw_panel_last_save";
+  const LS_DRAFT = "mw_panel_draft_v1";
+
+  /* ---------- 1) شريط الحالة ---------- */
+  function chipState(ok) {
+    const chip = $("conn-chip");
+    if (chip) chip.className = "conn" + (ok === true ? " on" : ok === false ? " bad" : "");
+  }
+  const _setStatus = setStatus;
+  setStatus = function (t, ok) {
+    const s = $("status"); if (s) s.textContent = t;
+    chipState(ok);
+  };
+  const _showApp = showApp;
+  showApp = function () {
+    _showApp();
+    chipState(true);
+    if ($("sub")) $("sub").textContent = "كل حاجة في اللعبة · من الموبايل";
+    const l = localStorage.getItem(LS_LAST);
+    if ($("last-save")) $("last-save").textContent = l ? l : "لسه محصلش حفظ من الجهاز ده";
+    renderHeroStats();
+  };
+  const _showSetup = showSetup;
+  showSetup = function (msg) { _showSetup(msg); chipState(false); };
+
+  /* ---------- 2) الإحصائيات ---------- */
+  function uiRulesCount() {
+    let n = 0;
+    const ui = (S.work.config && S.work.config.ui) || {};
+    Object.keys(ui).forEach((k) => {
+      if (k === "mailbox") { if (ui[k] && (ui[k].pos || ui[k].size || ui[k].hidden != null)) n++; return; }
+      const b = ui[k] || {};
+      Object.keys(b).forEach((nd) => { if (b[nd] && Object.keys(b[nd]).length) n++; });
+    });
+    return n;
+  }
+  function renderHeroStats() {
+    const box = $("hero-stats"); if (!box) return;
+    const c = (S.work && S.work.config) || {};
+    const codes = ((S.work && S.work.codes && S.work.codes.codes) || []).length;
+    const gifts = ((S.work && S.work.gifts && S.work.gifts.gifts) || []).length;
+    const items = [
+      [c.locked ? "اللعبة مقفولة" : "اللعبة شغالة", c.locked ? "warn" : "good"],
+      [c.online_locked ? "الأونلاين مقفول" : "الأونلاين شغال", c.online_locked ? "warn" : ""],
+      ["باتش " + (c.patch_version == null ? 0 : c.patch_version), ""],
+      [codes + " كود", ""],
+      [gifts + " هدية", ""]
+    ];
+    box.innerHTML = items.map((i) => '<span class="stat ' + i[1] + '"><b>' + esc(i[0]) + "</b></span>").join("");
+  }
+  renderAll = (function (orig) {
+    return function () { orig(); renderHeroStats(); };
+  })(renderAll);
+
+  /* ---------- 3) البلاطات ---------- */
+  const ICON = {
+    main: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.8 2.8 0 0 1-4-4z"/><path d="M4 20l3-3"/></svg>',
+    gifts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M2 7h20v4H2z"/><path d="M12 7v14"/><path d="M12 7S10.5 3 8 3a2.5 2.5 0 0 0 0 4"/><path d="M12 7s1.5-4 4-4a2.5 2.5 0 0 1 0 4"/></svg>',
+    codes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 2 2-2 2 2 2-3 3-2-2-2 2"/></svg>',
+    shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>',
+    texts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3 1-5a8 8 0 1 1 16-6z"/></svg>',
+    drag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+    data: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    adv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>'
+  };
+  const T2 = [
+    ["main", "🛠", "الصيانة", "قفل اللعبة، العدّاد، والإعلان", "rgba(255,203,82,.22)", () => (S.work.config.locked ? "مقفولة" : "شغالة")],
+    ["gifts", "🎁", "الهدايا", "عملات أو عناصر للاعب أو للكل", "rgba(244,114,182,.22)", () => ((S.work.gifts.gifts || []).length + " هدية")],
+    ["codes", "🔑", "الأكواد", "أضف كود وحدد جايزته", "rgba(255,203,82,.22)", () => ((S.work.codes.codes || []).length + " كود")],
+    ["shop", "🛒", "المتجر", "الأسعار والإخفاء والأسماء", "rgba(34,211,238,.2)", () => (Object.keys(S.work.catalog.prices || {}).length + " سعر")],
+    ["texts", "💬", "النصوص", "غيّر كلام اللعبة", "rgba(139,92,246,.22)", () => (Object.keys(S.work.config.texts || {}).length + " نص")],
+    ["drag", "🎯", "الأماكن", "حرّك أي زر في أي شاشة", "rgba(52,211,153,.2)", () => (uiRulesCount() + " عنصر")],
+    ["data", "📊", "البيانات", "المراحل، المكافآت، مهارات اليد", "rgba(251,146,60,.2)", () => ""],
+    ["adv", "⚙️", "متقدم", "الملف كامل ونشر التحديثات", "rgba(148,163,184,.2)", () => ""]
+  ];
+  renderTiles = function () {
+    const box = $("tiles"); if (!box) return;
+    box.innerHTML = "";
+    T2.forEach((t) => {
+      let badge = "";
+      try { badge = t[5](); } catch (e) { badge = ""; }
+      const n = D("div", "tile");
+      n.style.setProperty("--tint", t[4]);
+      n.innerHTML = '<div class="ic">' + (ICON[t[0]] || "") + "</div>" + (badge ? '<div class="n">' + esc(badge) + "</div>" : "") +
+        '<div class="t">' + esc(t[2]) + '</div><div class="d">' + esc(t[3]) + "</div>";
+      n.onclick = () => openTab(t[0]);
+      box.appendChild(n);
+    });
+  };
+
+  /* ---------- 4) ورقة الاتصال والمفتاح ---------- */
+  function sheet(title, bodyHtml) {
+    const wrap = D("div", "sheet on");
+    const box = D("div", "box");
+    box.innerHTML = '<h2>' + title + "</h2>" + bodyHtml;
+    wrap.appendChild(box);
+    wrap.addEventListener("click", (e) => { if (e.target === wrap) wrap.remove(); });
+    document.body.appendChild(wrap);
+    return { wrap, box, close: () => wrap.remove() };
+  }
+  async function whoami(tok) {
+    const r = await fetch("https://api.github.com/user", { headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" } });
+    if (r.status === 401) throw new Error("TOKEN_BAD");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  }
+  function openConn() {
+    const tok = savedToken();
+    const s = sheet("الاتصال بجيت هاب", `
+      <p class="lead">اللوحة بتحفظ تغييراتك في ملفات اللعبة على جيت هاب. المفتاح ده زي كلمة سر لحسابك — بيتخزن على التليفون ده بس.</p>
+      <div id="conn-who" class="note">${tok ? "بنتأكد من المفتاح…" : "مفيش مفتاح محفوظ على الجهاز ده."}</div>
+      <label>المفتاح (يبدأ بـ ghp_)</label>
+      <input type="password" id="conn-key" placeholder="${tok ? "المفتاح محفوظ — سيبيه فاضي لو مش هتغيّريه" : "ghp_..."}" autocomplete="off" spellcheck="false" dir="ltr" value="">
+      <div class="row" style="margin-top:10px">
+        <button class="btn gold" id="conn-save">حفظ واختبار</button>
+        <button class="btn ghost" id="conn-forget">امسح المفتاح</button>
+      </div>
+      <div id="conn-msg" class="hint" style="margin-top:8px"></div>
+      <a class="btn ghost wide" href="${TOKEN_PAGE}" target="_blank" rel="noopener" style="margin-top:12px">اعملي مفتاح جديد (٣٠ يوم)</a>
+      <div class="note" style="margin-top:12px">
+        <b>خطوات المفتاح:</b><br>
+        ١) دوس على الزرار اللي فوق، وولو طلب تسجيل دخول سجّلي ورجعي لنفس الصفحة.<br>
+        ٢) اختاري <b>Expiration = 30 days</b> وتأكدي إن <b>public_repo</b> معلّم، وبعدين <b>Generate token</b>.<br>
+        ٣) انسخي المفتاح (بيظهر مرة واحدة) والصقيه فوق ودوسي «حفظ واختبار».
+      </div>`);
+    const msg = s.box.querySelector("#conn-msg");
+    const who = s.box.querySelector("#conn-who");
+    if (tok) {
+      whoami(tok).then((u) => { who.className = "good"; who.innerHTML = "المفتاح شغال ✓ — الحساب: <b>" + esc(u.login) + "</b>"; })
+        .catch((e) => { who.className = "note"; who.innerHTML = "<b>المفتاح منتهي أو مرفوض.</b> اعملي واحد جديد من الزرار اللي تحت، والصقيه فوق."; });
+    }
+    s.box.querySelector("#conn-save").onclick = async () => {
+      let v = s.box.querySelector("#conn-key").value.trim();
+      if (!v) v = savedToken();
+      if (!v) { msg.className = "hint err"; msg.textContent = "حطي المفتاح الأول."; return; }
+      if (!/^ghp_|^github_pat_/.test(v)) { msg.className = "hint err"; msg.textContent = "المفتاح بيبدأ بـ ghp_ — اتأكدي إنك نسختيه كله."; return; }
+      msg.className = "hint"; msg.innerHTML = '<span class="spin"></span> بنختبر المفتاح…';
+      try {
+        const u = await whoami(v);
+        saveToken(v); TOKEN = v;
+        msg.className = "good"; msg.innerHTML = "تمام ✓ المفتاح اتخزن — الحساب: <b>" + esc(u.login) + "</b>";
+        who.className = "good"; who.innerHTML = "متصل بحساب <b>" + esc(u.login) + "</b>";
+        setStatus("متصل", true);
+        setTimeout(() => { s.close(); if (!S.loaded) loadAll().then(() => restoreTab()).catch(() => {}); }, 700);
+      } catch (e) {
+        msg.className = "hint err";
+        msg.textContent = String(e.message) === "TOKEN_BAD" ? "جيت هاب رفض المفتاح. اتأكدي إن public_repo معلّم وإن المفتاح لسه صالح." : "مش عارف أوصل لجيت هاب: " + e.message;
+      }
+    };
+    s.box.querySelector("#conn-forget").onclick = () => {
+      forgetToken(); TOKEN = "";
+      msg.className = "hint"; msg.textContent = "المفتاح اتشال من التليفون. مش هتقدري تحفظي لحد ما تحطي واحد جديد.";
+      setStatus("محتاج مفتاح", false);
+    };
+  }
+  const chip = $("conn-chip");
+  if (chip) chip.onclick = openConn;
+
+  /* ---------- 5) الأكواد: بحث + معالج + تبديل سريع ---------- */
+  const TYPES = [
+    ["coins", "عملات", ""], ["skill", "مهارة", ""], ["skin", "سكن", ""],
+    ["levels", "فتح كل المراحل", ""], ["online", "فتح الأونلاين", ""],
+    ["god", "وضع الخلود", ""], ["all_skills", "كل المهارات", ""]
+  ];
+  let codeQuery = "";
+  function typeLabel(t) { const f = TYPES.filter((x) => x[0] === String(t))[0]; return f ? f[1] : String(t || "—"); }
+  function rewardText(c) {
+    if (!codeIsObj(c)) { const g = legacyGuess(codeText(c)); return "جايزته جوه اللعبة · " + (g ? g.label : ""); }
+    const t = String(c.type || "");
+    if (t === "coins") return num(c.amount) + " عملة";
+    if (t === "skill") return "مهارة · " + (c.id || "—");
+    if (t === "skin") return "سكن · " + (c.id || "—");
+    return typeLabel(t);
+  }
+  function setUses(c, u) {
+    if (!codeIsObj(c)) return;
+    c.uses = u; markDirty(); renderCodes();
+  }
+  renderCodes = function () {
+    const box = $("code-list"); if (!box) return;
+    box.innerHTML = "";
+    const arr = (S.work.codes.codes = S.work.codes.codes || []);
+    const q = codeQuery.trim().toUpperCase();
+    const shown = arr.map((c, i) => ({ c, i })).filter((x) => !q || codeText(x.c).toUpperCase().indexOf(q) !== -1);
+    const head = D("div", "search");
+    head.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>';
+    const si = D("input"); si.type = "search"; si.placeholder = "دوّري على كود…"; si.value = codeQuery;
+    si.oninput = () => { codeQuery = si.value; renderCodes(); };
+    head.appendChild(si);
+    box.appendChild(head);
+    const add = D("button", "btn gold wide", "＋ كود جديد");
+    add.style.margin = "2px 0 10px";
+    add.onclick = openCodeWizard;
+    box.appendChild(add);
+    if (!shown.length) box.appendChild(D("div", "hint", q ? "مفيش كود بالاسم ده." : "مفيش أكواد. دوسي «＋ كود جديد»."));
+    shown.forEach((x) => box.appendChild(codeCard2(x.c, x.i)));
+    const cnt = D("div", "hint", "المعروض: " + shown.length + " من " + arr.length);
+    cnt.style.marginTop = "6px";
+    box.appendChild(cnt);
+  };
+  function codeCard2(c, i) {
+    const arr = S.work.codes.codes;
+    const box = D("div", "item");
+    const head = D("div", "head");
+    const code = codeText(c);
+    head.appendChild(D("div", "ttl mono", esc(code)));
+    const act = D("div", "act");
+    const copy = D("button", "btn sm ghost", "نسخ");
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(code); copy.textContent = "✓"; setTimeout(() => (copy.textContent = "نسخ"), 1200); } catch (e) { copy.textContent = "—"; } };
+    const del = D("button", "btn sm danger", "مسح");
+    del.onclick = () => { arr.splice(i, 1); renderCodes(); markDirty(); toast("الكود اتشال من القايمة — لسه محتاج حفظ"); };
+    act.appendChild(copy); act.appendChild(del);
+    head.appendChild(act); box.appendChild(head);
+
+    const chips = D("div", "chips");
+    chips.appendChild(D("span", "chip ok", "شغال"));
+    chips.appendChild(D("span", "chip gold", esc(rewardText(c))));
+    if (codeIsObj(c)) {
+      const u = Number(c.uses);
+      const unlimited = u < 0;
+      const ub = D("span", "chip tap " + (unlimited ? "gold" : ""), unlimited ? "♾ مفتوح للكل" : (u === 1 ? "١ مرة لكل حساب" : u + " مرات"));
+      ub.title = "دوسي للتبديل بين مرة واحدة ومفتوح";
+      ub.onclick = () => {
+        setUses(c, unlimited ? 1 : -1);
+        toast(unlimited ? "بقى مرة واحدة لكل حساب — احفظ" : "بقى مفتوح من غير حد — احفظ");
+      };
+      chips.appendChild(ub);
+      if (c.label) chips.appendChild(D("span", "chip", esc(c.label)));
+    } else {
+      chips.appendChild(D("span", "chip off", "كود قديم"));
+    }
+    box.appendChild(chips);
+
+    const edit = D("button", "btn ghost sm", codeIsObj(c) ? "تعديل" : "تحويله لكود متحكم فيه");
+    edit.style.marginTop = "8px";
+    box.appendChild(edit);
+
+    if (!codeIsObj(c)) {
+      edit.onclick = () => {
+        const g = legacyGuess(code) || { type: "coins", amount: 100 };
+        arr[i] = { code: code, type: g.type, amount: num(g.amount), uses: 1, id: g.id || "" };
+        renderCodes(); markDirty(); toast("بقى كود متحكم فيه — عدّلي جايزته واحفظي");
+      };
+      return box;
+    }
+    const form = D("div", "hidden");
+    form.style.marginTop = "10px";
+    box.appendChild(form);
+    const fType = D("select");
+    fType.innerHTML = TYPES.map((t) => '<option value="' + t[0] + '">' + t[1] + "</option>").join("");
+    fType.value = String(c.type || "coins");
+    const fAmount = D("input"); fAmount.type = "number"; fAmount.min = "0"; fAmount.value = num(c.amount);
+    const fId = D("input"); fId.type = "text"; fId.dir = "ltr"; fId.value = c.id || ""; fId.placeholder = "معرّف المهارة أو السكن";
+    const fUses = D("select");
+    fUses.innerHTML = '<option value="1">مرة واحدة لكل حساب</option><option value="-1">مفتوح (من غير حد)</option><option value="n">عدد مرات</option>';
+    const uu = Number(c.uses);
+    fUses.value = uu < 0 ? "-1" : uu === 1 ? "1" : "n";
+    const fN = D("input"); fN.type = "number"; fN.min = "1"; fN.value = uu > 1 ? uu : 2;
+    const fLabel = D("input"); fLabel.type = "text"; fLabel.value = c.label || ""; fLabel.placeholder = "ملاحظة لنفسك (اختياري)";
+    const sync = () => {
+      fAmount.style.display = fType.value === "coins" ? "block" : "none";
+      fId.style.display = fType.value === "skill" || fType.value === "skin" ? "block" : "none";
+      fN.style.display = fUses.value === "n" ? "block" : "none";
+    };
+    const write = () => {
+      c.type = fType.value;
+      if (c.type === "coins") { c.amount = num(fAmount.value); fAmount.classList.toggle("bad", !!fAmount.value.trim() && intOf(fAmount.value) === null); }
+      if (c.type === "skill" || c.type === "skin") c.id = fId.value.trim();
+      c.uses = fUses.value === "-1" ? -1 : fUses.value === "n" ? Math.max(1, num(fN.value, 1)) : 1;
+      c.label = fLabel.value.trim();
+      sync(); markDirty(); renderHeroStats();
+    };
+    fType.onchange = write; fAmount.oninput = write; fId.oninput = write; fUses.onchange = write; fN.oninput = write; fLabel.oninput = write;
+    sync();
+    const addF = (label, input) => { form.appendChild(D("label", null, label)); form.appendChild(input); };
+    addF("الجايزة", fType); addF("عدد العملات", fAmount); addF("العنصر (id)", fId);
+    addF("عدد مرات الاستخدام", fUses); addF("العدد", fN); addF("ملاحظة", fLabel);
+    edit.onclick = () => { const h = form.classList.toggle("hidden"); edit.textContent = h ? "تعديل" : "إغلاق"; };
+    return box;
+  }
+  function openCodeWizard() {
+    const s = sheet("كود جديد", `
+      <p class="lead">اكتبي الكود، واختاري جايزته، وحددي إذا كان بيتستخدم مرة واحدة لكل حساب ولا مفتوح.</p>
+      <label>الكود</label>
+      <input type="text" id="w-code" dir="ltr" placeholder="MW2027" autocomplete="off" spellcheck="false">
+      <label>الجائزة</label>
+      <div class="seg" id="w-types" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${TYPES.map((t, i) => '<button class="btn' + (i === 0 ? " on" : "") + '" data-t="' + t[0] + '">' + t[1] + "</button>").join("")}</div>
+      <div id="w-amount-wrap"><label>عدد العملات</label><input type="number" id="w-amount" min="1" value="100"></div>
+      <div id="w-id-wrap" class="hidden"><label>معرّف العنصر (id)</label><input type="text" id="w-id" dir="ltr" placeholder="مثال: nova"></div>
+      <label>الاستخدام</label>
+      <div class="seg" id="w-uses">
+        <button class="btn on" data-u="1">مرة واحدة لكل حساب</button>
+        <button class="btn" data-u="-1">مفتوح (من غير حد)</button>
+      </div>
+      <div id="w-msg" class="hint" style="min-height:22px"></div>
+      <button class="btn gold wide" id="w-add">ضيفي الكود</button>`);
+    let type = "coins", uses = 1;
+    s.box.querySelectorAll("#w-types .btn").forEach((b) => {
+      b.onclick = () => {
+        type = b.dataset.t;
+        s.box.querySelectorAll("#w-types .btn").forEach((x) => x.classList.toggle("on", x === b));
+        s.box.querySelector("#w-amount-wrap").classList.toggle("hidden", type !== "coins");
+        s.box.querySelector("#w-id-wrap").classList.toggle("hidden", !(type === "skill" || type === "skin"));
+      };
+    });
+    s.box.querySelectorAll("#w-uses .btn").forEach((b) => {
+      b.onclick = () => { uses = Number(b.dataset.u); s.box.querySelectorAll("#w-uses .btn").forEach((x) => x.classList.toggle("on", x === b)); };
+    });
+    const msg = s.box.querySelector("#w-msg");
+    s.box.querySelector("#w-add").onclick = () => {
+      const raw = s.box.querySelector("#w-code").value.trim().toUpperCase().replace(/\s+/g, "");
+      if (!raw) { msg.className = "hint err"; msg.textContent = "اكتبي الكود الأول."; return; }
+      const arr = (S.work.codes.codes = S.work.codes.codes || []);
+      if (arr.some((c) => codeText(c).toUpperCase() === raw)) { msg.className = "hint err"; msg.textContent = "الكود ده موجود بالفعل."; return; }
+      const obj = { code: raw, type: type, uses: uses };
+      if (type === "coins") {
+        const a = num(s.box.querySelector("#w-amount").value, 0);
+        if (a <= 0) { msg.className = "hint err"; msg.textContent = "اكتبي عدد عملات أكبر من صفر."; return; }
+        obj.amount = a;
+      } else obj.amount = 0;
+      if (type === "skill" || type === "skin") {
+        const id = s.box.querySelector("#w-id").value.trim();
+        if (!id) { msg.className = "hint err"; msg.textContent = "اكتبي معرّف العنصر (id)."; return; }
+        obj.id = id;
+      }
+      arr.unshift(obj);
+      s.close(); renderCodes(); markDirty(); renderHeroStats();
+      toast("الكود اتضاف — دوسي حفظ");
+    };
+  }
+
+  /* ---------- 6) مسودة محلية ---------- */
+  const _markDirty = markDirty;
+  markDirty = function () {
+    _markDirty();
+    try {
+      if (S.loaded && changedFiles().length) localStorage.setItem(LS_DRAFT, JSON.stringify({ at: Date.now(), work: S.work }));
+      else localStorage.removeItem(LS_DRAFT);
+    } catch (e) {}
+  };
+  function offerDraft() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(LS_DRAFT) || "null"); } catch (e) {}
+    if (!d || !d.work || !S.loaded) return;
+    const same = JSON.stringify(d.work) === JSON.stringify(S.base);
+    if (same) { try { localStorage.removeItem(LS_DRAFT); } catch (e) {} return; }
+    const when = new Date(d.at);
+    const bar = D("div", "note");
+    bar.innerHTML = "<b>فيه تعديلات مش متحفظة</b> من " + esc(when.toLocaleString("ar-EG")) + " — أرجّعها؟";
+    const row = D("div", "row"); row.style.marginTop = "8px";
+    const yes = D("button", "btn gold sm", "رجّعيها");
+    const no = D("button", "btn ghost sm", "امسحيها");
+    yes.onclick = () => { S.work = d.work; renderAll(); bar.remove(); toast("التعديلات رجعت — راجعيها واحفظي"); };
+    no.onclick = () => { try { localStorage.removeItem(LS_DRAFT); } catch (e) {} bar.remove(); };
+    row.appendChild(yes); row.appendChild(no);
+    bar.appendChild(row);
+    const secs = $("sections");
+    if (secs) secs.insertBefore(bar, secs.firstChild);
+  }
+  const _restoreTab = restoreTab;
+  restoreTab = function () {
+    let t = "home";
+    try { t = localStorage.getItem(TAB_KEY) || "home"; } catch (e) {}
+    if (t !== "home" && !$("sec-" + t)) t = "home";
+    openTab(t);
+    offerDraft();
+  };
+  /* عناوين الأقسام تتبع النسخة الجديدة */
+  try {
+    TILES.forEach((t) => {
+      const m = T2.filter((x) => x[0] === t[0])[0];
+      if (m) { t[1] = m[1]; t[2] = m[2]; t[3] = m[3]; }
+    });
+  } catch (e) {}
+
+  /* ---------- 7) آخر حفظ ---------- */
+  const _waitLive = waitLive;
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      if ($("last-save")) {
+        const l = localStorage.getItem(LS_LAST);
+        $("last-save").textContent = l ? l : "لسه محصلش حفظ من الجهاز ده";
+      }
+      if (S.loaded) renderTiles();
+    }, 300);
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target && e.target.closest ? e.target.closest("#save") : null;
+    if (b) { /* بعد الحفظ بنسجل الوقت */ }
+  });
+  const _doSave = doSave;
+  doSave = async function () {
+    await _doSave();
+    try {
+      const c = S.lastCommit;
+      if (c) {
+        const t = new Date().toLocaleString("ar-EG", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+        localStorage.setItem(LS_LAST, t);
+        if ($("last-save")) $("last-save").textContent = t;
+        localStorage.removeItem(LS_DRAFT);
+      }
+    } catch (e) {}
+  };
+
+  /* ---------- 8) إقلاع مضمون حتى لو التحميل سبق التحسينات ---------- */
+  let booted = false, draftOffered = false;
+  function bootV2() {
+    if (booted || !S.loaded) return;
+    booted = true;
+    try { renderAll(); } catch (e) {}
+    try { renderTiles(); } catch (e) {}
+    try { renderHeroStats(); } catch (e) {}
+    try { if ($("sub")) $("sub").textContent = "كل حاجة في اللعبة · من الموبايل"; } catch (e) {}
+    try { if (!draftOffered) { draftOffered = true; offerDraft(); } } catch (e) {}
+  }
+  [0, 120, 600, 1500].forEach((ms) => setTimeout(bootV2, ms));
+
+  /* ---------- 9) شبكة أمان للأخطاء ---------- */
+  window.addEventListener("error", function (ev) {
+    try { if (typeof toast === "function") toast("حصل خطأ بسيط في الصفحة — جرّبي تحديثها لو حاجة مش شغالة"); } catch (e) {}
+    try { console.error("panel error:", ev.message); } catch (e) {}
+  });
+})();
+
 </script>
 </body>
 </html>
