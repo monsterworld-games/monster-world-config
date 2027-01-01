@@ -833,11 +833,24 @@ function giftAdditions() {
   return work.filter(g => baseIds.indexOf(giftKey(g)) === -1);
 }
 
+const isPlain = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+function deepMerge(fresh, work, base) {
+  if (!(isPlain(fresh) && isPlain(work) && isPlain(base))) return clone(work);
+  const out = clone(fresh);
+  const keys = Object.keys(work).concat(Object.keys(base).filter(k => !(k in work)));
+  keys.forEach((k) => {
+    const wv = work[k], bv = base[k];
+    if (wv === undefined) { delete out[k]; return; }
+    if (JSON.stringify(wv) === JSON.stringify(bv)) return;
+    out[k] = (isPlain(wv) && isPlain(bv) && isPlain(out[k])) ? deepMerge(out[k], wv, bv) : clone(wv);
+  });
+  return out;
+}
 function mergeInto(fresh, work, base) {
   const obj = clone(fresh || {});
   for (const k of topDiff(base, work)) {
-    if (work[k] === undefined) delete obj[k];
-    else obj[k] = clone(work[k]);
+    if (work[k] === undefined) { delete obj[k]; continue; }
+    obj[k] = (isPlain(work[k]) && isPlain(obj[k])) ? deepMerge(obj[k], work[k], isPlain(base[k]) ? base[k] : {}) : clone(work[k]);
   }
   return obj;
 }
