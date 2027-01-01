@@ -2407,6 +2407,7 @@ let NAV_FROM_POP = false;
   renderShop = function () {
     _renderShop();
     try { enhancePrices(); } catch (e) {}
+    try { enhanceNames(); } catch (e) {}
     try { const si = $("shop-item"); if (si) si.setAttribute("list", idList()); } catch (e) {}
   };
   function openPriceSheet() {
@@ -2430,6 +2431,50 @@ let NAV_FROM_POP = false;
       toast("سعر " + id + " بقى " + p + " عملة — دوس حفظ");
     };
   }
+  function enhanceNames() {
+    const list = $("name-list"); if (!list) return;
+    const c = S.work.catalog; const keys = Object.keys(c.names || {});
+    const items = [].slice.call(list.querySelectorAll(".item"));
+    items.forEach((item, idx) => {
+      const key = keys[idx]; if (key === undefined) return;
+      const ttl = item.querySelector(".ttl"); if (!ttl || ttl.dataset.edit) return;
+      ttl.dataset.edit = "1";
+      const inp = D("input"); inp.type = "text"; inp.dir = "ltr"; inp.value = key;
+      inp.setAttribute("list", idList()); inp.style.marginBottom = "6px"; inp.style.fontSize = "14px";
+      inp.onchange = () => {
+        const nk = inp.value.trim();
+        if (!nk || nk === key) { inp.value = key; return; }
+        if (Object.prototype.hasOwnProperty.call(c.names, nk)) { toast("الاسم ده موجود بالفعل"); inp.value = key; return; }
+        c.names[nk] = c.names[key]; delete c.names[key];
+        markDirty(); renderShop();
+      };
+      ttl.parentNode.replaceChild(inp, ttl);
+    });
+  }
+  function openNameSheet() {
+    const c = S.work.catalog; c.names = c.names || {};
+    const groups = [["السكنات", SKIN_IDS], ["المهارات", SKILLS], ["العجلات", WHEEL_IDS], ["مهارات اليد", HAND_IDS]];
+    const s = sheet("اسم جديد للعنصر", `
+      <p class="lead">العنصر هيتعرض في المتجر بالاسم اللي هتكتبه هنا.</p>
+      <label>العنصر</label>
+      <select id="nm-id">${groups.map((g) => '<optgroup label="' + g[0] + '">' + g[1].map((x) => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("") + "</optgroup>").join("")}</select>
+      <label>الاسم اللي يظهر في المتجر</label>
+      <input type="text" id="nm-name" placeholder="مثال: سكن الأسطورة">
+      <div id="nm-msg" class="hint" style="min-height:22px"></div>
+      <button class="btn gold wide" id="nm-add">احفظ الاسم</button>`);
+    const msg = s.box.querySelector("#nm-msg");
+    s.box.querySelector("#nm-add").onclick = () => {
+      const id = s.box.querySelector("#nm-id").value;
+      const nm = s.box.querySelector("#nm-name").value.trim();
+      if (!nm) { msg.className = "hint err"; msg.textContent = "اكتبي الاسم."; return; }
+      c.names[id] = nm;
+      s.close(); renderShop(); markDirty();
+      toast("اسم " + id + " بقى «" + nm + "» — دوس حفظ");
+    };
+  }
+  const nameBtn = $("name-add");
+  if (nameBtn) nameBtn.onclick = openNameSheet;
+
   const priceBtn = $("price-add");
   if (priceBtn) priceBtn.onclick = openPriceSheet;
 
