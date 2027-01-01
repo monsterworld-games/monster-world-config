@@ -2558,6 +2558,35 @@ let NAV_FROM_POP = false;
     ICON.skills = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg>';
   } catch (e) {}
 
+  /* ---------- 4ج) دليل سريع ---------- */
+  function openGuide() {
+    const rows = [
+      ["الصيانة", "تقفل اللعبة على الكل، بميعاد أو فورًا، مع رسالة للاعب."],
+      ["الهدايا", "عملات أو سكنات أو مهارات للاعب واحد بكوده أو للكل. اللاعب بياخدها أول ما يفتح اللعبة."],
+      ["الأكواد", "تضيف كود وتحدد جايزته (عملات/مهارة/سكن/فتح مراحل…) ومرة واحدة أو مفتوح."],
+      ["المتجر", "أسعار أي عنصر، إخفاء وإظهار، وأسماء تانية."],
+      ["النصوص", "تغيّر كلام اللعبة اللي ظاهر للاعب."],
+      ["الأماكن", "تحرّك أي زر أو عنصر في أي شاشة بالسحب."],
+      ["البيانات", "أسماء المراحل، مكافآت اليومي، مهارات اليد."],
+      ["مهارات السكنات", "أي سكن ياخد أنهي مهارة (بيتفعّل مع تحديث اللعبة الجاي)."],
+      ["متقدم", "الملف كامل + نشر تحديث للعبة (باتش)."]
+    ];
+    const s = sheet("دليل سريع", `
+      <p class="lead">كل حاجة في اللعبة بتتعدل من هنا. أي تعديل مش بيوصل للاعبين غير لما تدوس «حفظ» وتأكد.</p>
+      ${rows.map((r) => '<div class="item" style="margin:7px 0;padding:11px"><div class="ttl" style="font-size:13.5px">' + esc(r[0]) + '</div><div class="hint" style="margin-top:2px">' + esc(r[1]) + "</div></div>").join("")}
+      <div class="note" style="margin-top:12px"><b>المفتاح:</b> لو الحفظ وقف، دوس على شريط الحالة فوق، واعمل مفتاح جديد (public_repo، ٣٠ يوم) والصقه.</div>
+      <div class="hint" style="margin-top:10px">آخر حفظ من الجهاز ده: <b>${esc(localStorage.getItem("mw_panel_last_save") || "لسه")}</b></div>
+      <a class="btn ghost wide" href="https://github.com/monsterworld-games/monster-world-config" target="_blank" rel="noopener" style="margin-top:12px">الملفات على جيت هاب</a>`);
+  }
+  function addGuideButton() {
+    const top = document.querySelector(".top"); if (!top || $("guide-btn")) return;
+    const b = D("button", "conn"); b.id = "guide-btn"; b.type = "button";
+    b.style.padding = "7px 10px";
+    b.innerHTML = '<span style="font-size:15px;font-weight:900">؟</span>';
+    b.onclick = openGuide;
+    top.insertBefore(b, top.querySelector(".conn"));
+  }
+
   /* ---------- 6ج) فحص سريع ---------- */
   async function runHealth() {
     const box = $("health-list"); if (!box) return;
@@ -2819,6 +2848,7 @@ let NAV_FROM_POP = false;
   try { addSkinSkillsSection(); } catch (e) {}
   try { addCoinPresets(); } catch (e) {}
   try { addHealthCard(); } catch (e) {}
+  try { addGuideButton(); } catch (e) {}
 
   /* ---------- 9) شبكة أمان للأخطاء ---------- */
   window.addEventListener("error", function (ev) {
