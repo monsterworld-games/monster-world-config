@@ -2371,6 +2371,68 @@ let NAV_FROM_POP = false;
     } catch (e) {}
   };
 
+  /* ---------- 5ب) المتجر: اختيار العنصر من قايمة ---------- */
+  const SKIN_IDS = ["default", "kaioken", "جوكر", "darken"];
+  const WHEEL_IDS = ["wheel_legend", "wheel_skins"];
+  const HAND_IDS = ["dive_strike", "charged_punch", "slide_punch"];
+  function idList() {
+    if (!$("mw-ids")) {
+      const dl = D("datalist"); dl.id = "mw-ids";
+      dl.innerHTML = SKIN_IDS.concat(SKILLS, WHEEL_IDS, HAND_IDS).map((x) => '<option value="' + esc(x) + '"></option>').join("");
+      document.body.appendChild(dl);
+    }
+    return "mw-ids";
+  }
+  function enhancePrices() {
+    const list = $("price-list"); if (!list) return;
+    const c = S.work.catalog; const keys = Object.keys(c.prices || {});
+    const items = [].slice.call(list.querySelectorAll(".item"));
+    items.forEach((item, idx) => {
+      const key = keys[idx]; if (key === undefined) return;
+      const ttl = item.querySelector(".ttl"); if (!ttl || ttl.dataset.edit) return;
+      ttl.dataset.edit = "1";
+      const inp = D("input"); inp.type = "text"; inp.dir = "ltr"; inp.value = key;
+      inp.setAttribute("list", idList()); inp.style.marginBottom = "6px"; inp.style.fontSize = "14px";
+      inp.onchange = () => {
+        const nk = inp.value.trim();
+        if (!nk || nk === key) { inp.value = key; return; }
+        if (Object.prototype.hasOwnProperty.call(c.prices, nk)) { toast("العنصر ده ليه سعر بالفعل"); inp.value = key; return; }
+        c.prices[nk] = c.prices[key]; delete c.prices[key];
+        markDirty(); renderShop();
+      };
+      ttl.parentNode.replaceChild(inp, ttl);
+    });
+  }
+  const _renderShop = renderShop;
+  renderShop = function () {
+    _renderShop();
+    try { enhancePrices(); } catch (e) {}
+    try { const si = $("shop-item"); if (si) si.setAttribute("list", idList()); } catch (e) {}
+  };
+  function openPriceSheet() {
+    const c = S.work.catalog; c.prices = c.prices || {};
+    const groups = [["السكنات", SKIN_IDS], ["المهارات", SKILLS], ["العجلات", WHEEL_IDS], ["مهارات اليد", HAND_IDS]];
+    const s = sheet("سعر جديد", `
+      <p class="lead">اختار العنصر من القايمة واكتب سعره. السعر ده بيغلب السعر الأصلي في اللعبة.</p>
+      <label>العنصر</label>
+      <select id="pr-id">${groups.map((g) => '<optgroup label="' + g[0] + '">' + g[1].map((x) => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("") + "</optgroup>").join("")}</select>
+      <label>السعر بالعملات</label>
+      <input type="number" id="pr-price" min="0" value="100">
+      <div id="pr-msg" class="hint" style="min-height:22px"></div>
+      <button class="btn gold wide" id="pr-add">ضيف السعر</button>`);
+    const msg = s.box.querySelector("#pr-msg");
+    s.box.querySelector("#pr-add").onclick = () => {
+      const id = s.box.querySelector("#pr-id").value;
+      const p = num(s.box.querySelector("#pr-price").value, -1);
+      if (p < 0) { msg.className = "hint err"; msg.textContent = "اكتبي سعر صحيح."; return; }
+      c.prices[id] = p;
+      s.close(); renderShop(); markDirty();
+      toast("سعر " + id + " بقى " + p + " عملة — دوس حفظ");
+    };
+  }
+  const priceBtn = $("price-add");
+  if (priceBtn) priceBtn.onclick = openPriceSheet;
+
   /* ---------- 6ب) مهارات السكنات ---------- */
   const SKINS = [
     ["default", "السكن الافتراضي", "من غير مهارة"],
