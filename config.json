@@ -8,9 +8,9 @@
  "announcement": "",
  "maintenance_at": "",
  "maintenance_note": "",
- "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_6.pck",
- "patch_version": 6,
- "patch_sha256": "3621bf47aeea6d4825165344d1f763851ee02e6b89828f9cb5e4269d576ef2e0",
+ "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_8.pck",
+ "patch_version": 8,
+ "patch_sha256": "fc175b07b8fbd65292554a4ed660021f334925ca1ccc4350694d004e11fae69c",
  "texts": {},
  "ui": {}
 }
