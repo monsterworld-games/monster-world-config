@@ -337,19 +337,19 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
 <div class="wrap">
 
   <div class="card" id="setup-card">
-    <h2>ابدأي من هنا</h2>
+    <h2>ابدأ من هنا</h2>
     <p class="hint">المفتاح ده بيسمح للصفحة تحفظ تغييراتك في اللعبة على جيت هاب، وهو زي كلمة سر لحسابك هناك — بيتحفظ على تليفونك بس، ومش بيتبعت لأي مكان تاني.</p>
     <div class="note">
       <b>٣ خطوات وخلاص:</b><br>
-      ١) دوسي على الزرار اللي تحت. لو مش مسجّلة دخول في جيت هاب، سجّلي الأول وهترجعي لنفس الصفحة لوحدها.<br>
-      ٢) في الصفحة اللي هتفتح: اختاري <b>Expiration = 30 days</b>، وتأكدي إن <b>public_repo</b> معلّم، وبعدين دوسي <b>Generate token</b>.<br>
-      ٣) انسخي المفتاح اللي هيظهر (بيظهر مرة واحدة بس) والصقيه في الخانة تحت، وبعدين دوسي «حفظ وابدأي».
+      ١) دوس على الزرار اللي تحت. لو مش مسجّلة دخول في جيت هاب، سجّل الأول وهترجعي لنفس الصفحة لوحدها.<br>
+      ٢) في الصفحة اللي هتفتح: اختار <b>Expiration = 30 days</b>، وتأكد إن <b>public_repo</b> معلّم، وبعدين دوس <b>Generate token</b>.<br>
+      ٣) انسخي المفتاح اللي هيظهر (بيظهر مرة واحدة بس) والصقيه في الخانة تحت، وبعدين دوس «حفظ وابدأ».
     </div>
-    <p class="hint">تقدري في أي وقت تمسحي المفتاح من جيت هاب وتعملي واحد جديد — اللعبة نفسها مش هتتأثر.</p>
-    <a class="btn gold wide" id="key-link" href="#" target="_blank" rel="noopener" style="margin-top:8px">افتحي صفحة المفتاح في جيت هاب</a>
+    <p class="hint">تقدري في أي وقت تامسح المفتاح من جيت هاب وتعملي واحد جديد — اللعبة نفسها مش هتتأثر.</p>
+    <a class="btn gold wide" id="key-link" href="#" target="_blank" rel="noopener" style="margin-top:8px">افتح صفحة المفتاح في جيت هاب</a>
     <label>المفتاح (يبدأ بـ ghp_)</label>
     <input type="password" id="setup-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
-    <button class="btn gold wide" id="setup-save" style="margin-top:12px">حفظ وابدأي</button>
+    <button class="btn gold wide" id="setup-save" style="margin-top:12px">حفظ وابدأ</button>
     <div id="setup-msg" class="hint" style="margin-top:8px"></div>
   </div>
 
@@ -368,7 +368,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         <label>ميعاد الصيانة (بتوقيت مصر)</label>
         <input type="datetime-local" id="in-maint-at">
         <div class="row" style="margin-top:10px">
-          <button class="btn ghost sm" id="maint-clear">امسحي الميعاد</button>
+          <button class="btn ghost sm" id="maint-clear">اامسح الميعاد</button>
           <button class="btn ghost sm" id="maint-2min">بعد دقيقتين</button>
         </div>
         <label>كلام يظهر للاعب</label>
@@ -407,7 +407,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
       <div class="card">
         <h2>مفتاح الحفظ</h2>
         <p class="lead">ده اللي بيخلي اللوحة تحفظ. محفوظ على التليفون ده بس.</p>
-        <button class="btn danger wide" id="key-forget">امسحي المفتاح من التليفون</button>
+        <button class="btn danger wide" id="key-forget">اامسح المفتاح من التليفون</button>
         <label>مفتاح جديد</label>
         <input type="password" id="new-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
         <button class="btn gold wide" id="key-change" style="margin-top:10px">تغيير المفتاح</button>
@@ -418,8 +418,8 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
 
     <div class="sec" id="sec-gifts">
       <div class="card">
-        <h2>ابعتي هدية</h2>
-        <p class="lead">اختاري الأول لمين، وبعدين إيه اللي بياخده. اللاعب بيشوفها في صندوق الرسايل أول ما يفتح اللعبة — مش فورًا.</p>
+        <h2>ابعت هدية</h2>
+        <p class="lead">اختار الأول لمين، وبعدين إيه اللي بياخده. اللاعب بيشوفها في صندوق الرسايل أول ما يفتح اللعبة — مش فورًا.</p>
         <div class="seg" id="gift-mode">
           <button class="btn on" data-mode="one">للاعب واحد</button>
           <button class="btn" data-mode="all">لكل اللاعبين</button>
@@ -447,11 +447,11 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
           <input type="text" id="g-exp" dir="ltr" placeholder="2027-01-10">
         </div>
         <div id="g-err" class="hint" style="color:var(--bad);min-height:22px"></div>
-        <button class="btn gold wide" id="g-add">ضيفي الهدية للقايمة</button>
+        <button class="btn gold wide" id="g-add">ضيف الهدية للقايمة</button>
       </div>
       <div class="card">
         <h2>الهدايا اللي هتتبعت</h2>
-        <p class="lead">دي اللي هتتحفظ لما تدوسي حفظ. مسح أي واحدة هنا بيشيلها من الملف.</p>
+        <p class="lead">دي اللي هتتحفظ لما تدوس حفظ. مسح أي واحدة هنا بيشيلها من الملف.</p>
         <div id="gift-list" style="min-height:140px"></div>
       </div>
     </div>
@@ -464,7 +464,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         <div id="code-list"></div>
         <div class="row hidden" style="margin-top:12px">
           <input type="text" id="code-new" placeholder="كود جديد" dir="ltr">
-          <button class="btn gold" id="code-add" style="flex:0 0 auto">ضيفي</button>
+          <button class="btn gold" id="code-add" style="flex:0 0 auto">ضيف</button>
         </div>
         <div class="hint" id="code-note"></div>
       </div>
@@ -475,7 +475,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         <h2>أسعار المتجر</h2>
         <p class="lead">اسم العنصر زي ما هو في اللعبة، وجنبه سعره بالعملات.</p>
         <div id="price-list"></div>
-        <button class="btn wide" id="price-add">+ ضيفي سعر</button>
+        <button class="btn wide" id="price-add">+ ضيف سعر</button>
       </div>
       <div class="card">
         <h2>إظهار وإخفاء العناصر</h2>
@@ -484,30 +484,30 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         <div class="row" style="margin-top:12px">
           <input type="text" id="shop-item" placeholder="اسم العنصر" dir="ltr">
           <button class="btn sm" id="shop-hide" style="flex:0 0 auto">خبّيه</button>
-          <button class="btn sm ghost" id="shop-show" style="flex:0 0 auto">رجّعيه</button>
+          <button class="btn sm ghost" id="shop-show" style="flex:0 0 auto">رجّعه</button>
         </div>
       </div>
       <div class="card">
         <h2>أسماء تانية للعناصر</h2>
         <p class="lead">تغيير اسم العنصر اللي بيظهر في المتجر.</p>
         <div id="name-list"></div>
-        <button class="btn wide" id="name-add">+ ضيفي اسم</button>
+        <button class="btn wide" id="name-add">+ ضيف اسم</button>
       </div>
     </div>
 
     <div class="sec" id="sec-texts">
       <div class="card">
         <h2>النصوص</h2>
-        <p class="lead">اكتبي النص القديم زي ما هو ظاهر في اللعبة، وجنبه الجديد.</p>
+        <p class="lead">اكتب النص القديم زي ما هو ظاهر في اللعبة، وجنبه الجديد.</p>
         <div id="text-list"></div>
-        <button class="btn wide" id="text-add">+ ضيفي نص</button>
+        <button class="btn wide" id="text-add">+ ضيف نص</button>
       </div>
     </div>
 
     <div class="sec" id="sec-drag">
       <div class="card" id="scr-pick">
         <h2>الأماكن</h2>
-        <p class="lead">اختاري الشاشة اللي عايزة تظبطي عناصرها.</p>
+        <p class="lead">اختار الشاشة اللي عايز تظبط عناصرها.</p>
         <div id="scr-list"></div>
         <div class="note" id="scr-line">دلوقتي اللعبة بتقرأ مكان «زر صندوق الرسايل» بس. باقي العناصر هتبقى شغالة بعد تحديث اللعبة الجاي.</div>
       </div>
@@ -519,7 +519,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         <div id="scr-elems"></div>
         <select id="drag-target" class="hidden"></select>
         <div class="row" style="margin-top:10px">
-          <button class="btn ghost sm" id="drag-reset">رجّعيه لمكانه</button>
+          <button class="btn ghost sm" id="drag-reset">رجّعه لمكانه</button>
           <button class="btn ghost sm" id="drag-hide">خبّيه</button>
         </div>
         <div class="frameWrap" id="frame" style="margin-top:14px">
@@ -531,7 +531,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
           <div class="v">من فوق: <b id="ro-y">—</b></div>
           <div class="v">المقاس: <b id="ro-s">—</b></div>
         </div>
-        <div class="note" id="drag-note">اسحبي المربع الذهبي. التغيير بيتسجل على طول وتقدري تحفظيه من تحت.</div>
+        <div class="note" id="drag-note">اسحب المربع الذهبي. التغيير بيتسجل على طول وتقدري تحفظيه من تحت.</div>
       </div>
 
       <div class="card">
@@ -545,7 +545,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
           <div><label>العرض</label><input type="number" id="node-w" placeholder="128"></div>
           <div><label>الطول</label><input type="number" id="node-h" placeholder="128"></div>
         </div>
-        <button class="btn wide" id="node-add" style="margin-top:12px">ضيفيه للقايمة</button>
+        <button class="btn wide" id="node-add" style="margin-top:12px">ضيفه للقايمة</button>
       </div>
     </div>
 
@@ -572,22 +572,22 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
     <div class="sec" id="sec-adv">
       <div class="card">
         <h2>الإعدادات كاملة</h2>
-        <p class="lead">ده ملف اللعبة كامل. عدّلي براحتك — اللوحة مش هتحفظ لو الصيغة غلط.</p>
+        <p class="lead">ده ملف اللعبة كامل. عدّل براحتك — اللوحة مش هتحفظ لو الصيغة غلط.</p>
         <textarea id="adv-json" spellcheck="false"></textarea>
         <div class="row" style="margin-top:12px">
-          <button class="btn" id="adv-check">راجعي الصيغة</button>
-          <button class="btn ghost" id="adv-reset">رجّعي نسخة السيرفر</button>
+          <button class="btn" id="adv-check">راجع الصيغة</button>
+          <button class="btn ghost" id="adv-reset">رجّع نسخة السيرفر</button>
         </div>
         <div id="adv-msg" class="hint" style="margin-top:8px"></div>
       </div>
       <div class="card">
         <h2>رفع تحديث للعبة (باتش)</h2>
         <p class="lead">أي تغيير جوه اللعبة (كود، شاشة، صورة، سعر، مكان زر) بيتعمل بباتش، واللاعب بياخده أول ما يفتح اللعبة — من غير نسخة جديدة من المتجر.</p>
-        <div class="note">الباتش مش بيغيّر اسم التطبيق ولا الأيقونة ولا الأذونات ولا مكتبة Epic — دي محتاجة نسخة جديدة من المتجر. وخلّي الباتش صغير قد ما تقدري، كل لاعب بينزّله على النت بتاعه.</div>
+        <div class="note">الباتش مش بيغيّر اسم التطبيق ولا الأيقونة ولا الأذونات ولا مكتبة Epic — دي محتاج نسخة جديدة من المتجر. وخلّي الباتش صغير قد ما تقدري، كل لاعب بينزّله على النت بتاعه.</div>
         <div id="patch-now" class="hint" style="margin-bottom:12px"></div>
         <div id="patch-live" class="hint" style="margin-bottom:12px"></div>
         <input type="file" id="patch-file" accept=".pck" class="hidden">
-        <button class="btn wide" id="patch-pick">اختاري ملف التحديث (.pck)</button>
+        <button class="btn wide" id="patch-pick">اختار ملف التحديث (.pck)</button>
         <div id="patch-info" class="hidden" style="margin-top:12px">
           <div class="item" style="margin:0">
             <div class="head"><div class="ttl" id="patch-name">—</div></div>
@@ -606,14 +606,14 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         <h2>الملفات</h2>
         <p class="lead">الهدايا والأكواد والأسعار في ملفات منفصلة، وبتتحفظ مع بعض في نفس الضغطة.</p>
         <div id="files-info" class="hint"></div>
-        <button class="btn ghost wide" id="reload-all" style="margin-top:12px">اقرأي كل حاجة من جديد</button>
+        <button class="btn ghost wide" id="reload-all" style="margin-top:12px">اقرأ كل حاجة من جديد</button>
       </div>
 
       <div class="card">
         <h2>نسخة احتياطية على تليفونك</h2>
-        <p class="lead">قبل أي تغيير كبير، نزّلي نسخة من الأربع ملفات اللي على السيرفر دلوقتي. لو حصل حاجة، تقدري ترجعي منها.</p>
+        <p class="lead">قبل أي تغيير كبير، نزّل نسخة من الأربع ملفات اللي على السيرفر دلوقتي. لو حصل حاجة، تقدري ترجعي منها.</p>
         <div id="backup-info" class="hint"></div>
-        <button class="btn gold wide" id="backup-go" style="margin-top:12px">نزّلي النسخة الاحتياطية</button>
+        <button class="btn gold wide" id="backup-go" style="margin-top:12px">نزّل النسخة الاحتياطية</button>
         <div class="hint" id="backup-msg" style="margin-top:8px"></div>
       </div>
     </div>
@@ -872,14 +872,14 @@ function explainMaint() {
   const parts = [];
   const atMs = at ? Date.parse(at.replace(" ", "T")) : 0;
   if (atMs && atMs < Date.now() && !c.locked) {
-    parts.push("الميعاد ده عدّى واللعبة مش مقفولة — يعني مفيش صيانة بتحصل، والعدّاد مش بيظهر للاعبين. امسحيه لو مش عايزاه.");
+    parts.push("الميعاد ده عدّى واللعبة مش مقفولة — يعني مفيش صيانة بتحصل، والعدّاد مش بيظهر للاعبين. اامسحه لو مش عايزاه.");
   }
   if (c.locked) parts.push("النتيجة: أي لاعب يفتح اللعبة دلوقتي بيشوف شاشة الصيانة، واللي جوه مرحلة بيرجع للشاشة الرئيسية.");
   else parts.push("النتيجة: اللعبة مفتوحة للاعبين، ومفيش شاشة صيانة.");
   const past = atMs && atMs < Date.now();
   if (at && !(past && !c.locked)) {
     parts.push(`في <b>${esc(at)}</b> بتوقيت مصر اللعبة بتتقفل لوحدها: العدّاد يظهر على كل الشاشات، وأول ما الوقت يوصل اللاعب بيرجع للرئيسية ويشوف شاشة الصيانة.`);
-    parts.push("عشان تفتحيها تاني: امسحي الميعاد واقفلي «اللعبة مقفولة دلوقتي».");
+    parts.push("عشان تفتحيها تاني: اامسح الميعاد واقفل «اللعبة مقفولة دلوقتي».");
   } else if (!at && !c.locked) parts.push("لو حددتي ميعاد، اللعبة هتقفل لوحدها في الوقت ده، والعدّاد هيظهر على كل الشاشات قبلها.");
   $("maint-explain").innerHTML = parts.join("<br>");
 }
@@ -920,7 +920,7 @@ function renderGifts() {
   const arr = (S.work.gifts.gifts = S.work.gifts.gifts || []);
   if (!arr.length) {
     const h = el("div", "hint");
-    h.innerHTML = "مفيش هدايا لسه. اكتبي كود اللاعب (أو اختاري «لكل اللاعبين»)، حدّدي العملات، وبعدين دوسي <b>«ضيفي الهدية للقايمة»</b> فوق — وبعدها <b>حفظ</b>.";
+    h.innerHTML = "مفيش هدايا لسه. اكتب كود اللاعب (أو اختار «لكل اللاعبين»)، حدّد العملات، وبعدين دوس <b>«ضيف الهدية للقايمة»</b> فوق — وبعدها <b>حفظ</b>.";
     box.appendChild(h);
     return;
   }
@@ -972,7 +972,7 @@ $("g-add").onclick = () => {
   if (coinsRaw && intOf(coinsRaw) < 0) { err.textContent = "العملات لازم تكون صفر أو أكتر."; return; }
   if (coins > 1000000000) { err.textContent = "الرقم كبير أوي — أقصى حد مليار عملة."; return; }
   if (exp && !/^\d{4}-\d{2}-\d{2}$/.test(exp)) { err.textContent = "تاريخ الانتهاء بالشكل ده: 2026-12-31"; return; }
-  if (!coins && !skins.length && !skills.length) { err.textContent = "الهدية من غير حاجة. حدّدي عملات أو سكن أو مهارة."; return; }
+  if (!coins && !skins.length && !skills.length) { err.textContent = "الهدية من غير حاجة. حدّد عملات أو سكن أو مهارة."; return; }
   const g = { id: "gift-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5) };
   if (giftMode() === "all") g.to = "*";
   else { g.to_code = code; if (name) g.to_name = name; }
@@ -990,7 +990,7 @@ $("g-add").onclick = () => {
   $("g-coins").classList.remove("bad");
   renderGifts(); markDirty();
   if (unknown) { err.className = "err soft"; err.textContent = "الهدية اتضافت، بس الكود ده مش في قايمة الأكواد — اللاعب مش هيستلمها قبل ما الكود يبقى في القايمة."; }
-  else toast("الهدية اتضافت — دوسي حفظ");
+  else toast("الهدية اتضافت — دوس حفظ");
 };
 
 /* ---------- رسم: الأكواد (محرر) ---------- */
@@ -1014,7 +1014,7 @@ function legacyGuess(code) {
 function renderCodes() {
   const box = $("code-list"); box.innerHTML = "";
   const arr = (S.work.codes.codes = S.work.codes.codes || []);
-  if (!arr.length) box.appendChild(el("div", "hint", "مفيش أكواد شغالة. دوسي «ضيفي» تحت."));
+  if (!arr.length) box.appendChild(el("div", "hint", "مفيش أكواد شغالة. دوس «ضيف» تحت."));
   arr.forEach((c, i) => box.appendChild(codeCard(c, i)));
 }
 function codeCard(c, i) {
@@ -1315,7 +1315,7 @@ function renderElemRows() {
       sel.value = t.key;
       $("drag-note").textContent = t.movable === false
         ? "ده جوه حاوية — مش بيتحرك بالسحب لأن الحاوية هي اللي بتحدد مكانه، بس تقدر تخفيه."
-        : "اسحبي المربع الذهبي. التغيير بيتسجل على طول وتقدري تحفظيه من تحت.";
+        : "اسحب المربع الذهبي. التغيير بيتسجل على طول وتقدري تحفظيه من تحت.";
       renderElemRows(); drawFrame();
     };
     box.appendChild(item);
@@ -1366,7 +1366,7 @@ function drawFrame() {
   $("ro-y").textContent = Math.round(r.y);
   $("ro-s").textContent = Math.round(r.w) + "×" + Math.round(r.h);
   $("drag-note").innerHTML = cur.key === "mailbox"
-    ? "ده زر البريد في الشاشة الرئيسية. اسحبيه لأي مكان، والأرقام بتتحدّث معاك."
+    ? "ده زر البريد في الشاشة الرئيسية. اسحبه لأي مكان، والأرقام بتتحدّث معاك."
     : "العنصر ده في الشاشة «" + esc(cur.screen) + "». السحب بيحدد مكانه على الشاشة كلها.";
 }
 function attachDrag(box, t, sc) {
@@ -1489,10 +1489,10 @@ function renderAll() {
 /* ---------- تابات ---------- */
 const TILES = [
   ["main", "🛠", "الصيانة", "قفل اللعبة، العدّاد، والرسالة"],
-  ["gifts", "🎁", "الهدايا", "ابعتي عملات أو عناصر للاعبين"],
+  ["gifts", "🎁", "الهدايا", "ابعت عملات أو عناصر للاعبين"],
   ["codes", "🔑", "الأكواد", "أكواد اللعبة وجايزتها"],
   ["shop", "🛒", "المتجر", "أسعار العناصر"],
-  ["texts", "💬", "النصوص", "بدّلي كلام اللعبة"],
+  ["texts", "💬", "النصوص", "بدّل كلام اللعبة"],
   ["drag", "🎯", "الأماكن", "حرّكي أزرار الشاشة"],
   ["data", "📊", "البيانات", "أسماء المراحل والمكافآت"],
   ["adv", "⚙", "إعدادات إضافية", "التحديث، الملفات، والمفتاح"]
@@ -1553,7 +1553,7 @@ async function tryKey(key, msgBox, inputBox) {
     TOKEN = "";
     const m = String(err.message || err);
     $(msgBox).innerHTML = m === "TOKEN_BAD"
-      ? "المفتاح مش مقبول. اتأكدي إنك نسختيه كله، وإن <b>public_repo</b> معلّم عليه وقت الإنشاء."
+      ? "المفتاح مش مقبول. اتأكد إنك نسختيه كله، وإن <b>public_repo</b> معلّم عليه وقت الإنشاء."
       : "مشكلة: " + esc(m);
   }
 }
@@ -1567,8 +1567,8 @@ $("setup-save").onclick = () => tryKey($("setup-key").value.trim(), "setup-msg",
 $("key-change").onclick = () => tryKey($("new-key").value.trim(), "key-msg", "new-key");
 $("key-forget").onclick = () => {
   forgetToken(); TOKEN = "";
-  showSetup("المفتاح اتشال من التليفون. حطي واحد جديد في الخانة اللي فوق.");
-  setStatus("محتاجة مفتاح", false);
+  showSetup("المفتاح اتشال من التليفون. حط واحد جديد في الخانة اللي فوق.");
+  setStatus("محتاج مفتاح", false);
 };
 
 /* ---------- تنبيه صغير ---------- */
@@ -1613,7 +1613,7 @@ $("code-add").onclick = () => {
   const note = $("code-note");
   note.textContent = ""; note.className = "hint";
   const v = $("code-new").value.trim().toUpperCase().replace(/\s+/g, "");
-  if (!v) { note.textContent = "اكتبي الكود الأول."; return; }
+  if (!v) { note.textContent = "اكتب الكود الأول."; return; }
   if (!/^[A-Z0-9_-]+$/.test(v)) { note.textContent = "الكود بحروف إنجليزي وأرقام بس — من غير مسافات ولا رموز."; return; }
   S.work.codes.codes = S.work.codes.codes || [];
   if (S.work.codes.codes.some(c => codeText(c).toUpperCase() === v)) { note.textContent = "الكود «" + v + "» موجود بالفعل في القايمة."; return; }
@@ -1655,7 +1655,7 @@ $("drag-hide").onclick = () => {
 if ($("node-add")) $("node-add").onclick = () => {
   const sc = $("node-screen").value.trim() || "Control";
   const nd = $("node-name").value.trim();
-  if (!nd) { $("drag-note").textContent = "اكتبي اسم العنصر الأول."; return; }
+  if (!nd) { $("drag-note").textContent = "اكتب اسم العنصر الأول."; return; }
   const ui = uiObj(); ui[sc] = ui[sc] || {};
   const w = num($("node-w").value, 128) || 128, h = num($("node-h").value, 128) || 128;
   ui[sc][nd] = ui[sc][nd] || {};
@@ -1687,7 +1687,7 @@ $("adv-check").onclick = () => {
     const critical = ["texts", "ui", "patch_version", "patch_url", "patch_sha256", "locked", "maintenance_at"].filter(k => dropped.indexOf(k) !== -1);
     if (critical.length && ADV_CONFIRM !== "yes") {
       ADV_CONFIRM = "yes";
-      $("adv-msg").innerHTML = '<span style="color:var(--bad)">النسخة دي هتشيل من اللعبة: ' + esc(critical.join(" · ")) + '</span><br><span class="hint">لو ده مقصود، دوسي «راجعي التنسيق» تاني.</span>';
+      $("adv-msg").innerHTML = '<span style="color:var(--bad)">النسخة دي هتشيل من اللعبة: ' + esc(critical.join(" · ")) + '</span><br><span class="hint">لو ده مقصود، دوس «راجع التنسيق» تاني.</span>';
       return;
     }
     ADV_CONFIRM = "";
@@ -1783,7 +1783,7 @@ async function refreshPatchLive() {
     LIVE_PATCH_V = liveV;
     renderPatchNow(fresh);
     if (liveV !== mineV) {
-      box.innerHTML += '<span style="color:var(--gold)">على السيرفر فيه نسخة أحدث (' + liveV + "). اضغطي «اقرأي كل حاجة من جديد» قبل ما تنشري باتش، عشان الرقم ما يتكررش.</span><br>";
+      box.innerHTML += '<span style="color:var(--gold)">على السيرفر فيه نسخة أحدث (' + liveV + "). اضغط «اقرأ كل حاجة من جديد» قبل ما تنشري باتش، عشان الرقم ما يتكررش.</span><br>";
     }
     if (fresh.patch_url) {
       try {
@@ -1809,7 +1809,7 @@ $("patch-file").onchange = async (e) => {
   const buf = await f.arrayBuffer();
   const head = new Uint8Array(buf.slice(0, 4));
   const magic = String.fromCharCode(head[0], head[1], head[2], head[3]);
-  if (magic !== "GDPC") { $("patch-msg").innerHTML = '<span style="color:var(--bad)">الملف مش باتش جودوت سليم. اختاري الملف اللي بينتج من جودوت بصيغة pck.</span>'; return; }
+  if (magic !== "GDPC") { $("patch-msg").innerHTML = '<span style="color:var(--bad)">الملف مش باتش جودوت سليم. اختار الملف اللي بينتج من جودوت بصغة pck.</span>'; return; }
   PATCH_BUF = buf; PATCH_BYTES = f.size; PATCH_NAME = f.name;
   PATCH_HASH = await sha256hex(buf);
   $("patch-name").textContent = f.name;
@@ -1842,7 +1842,7 @@ $("patch-go").onclick = async () => {
     const live = await waitPatchLive(v, url, PATCH_BYTES);
     $("patch-msg").innerHTML = live
       ? '<div class="good"><b>الباتش بقى جاهز.</b> النسخة ' + v + ' موجودة على النت، وأي لاعب يفتح اللعبة هياخدها أوتوماتيك. البصمة: <span class="mono">' + PATCH_HASH.slice(0, 16) + '…</span></div>'
-      : '<div class="note">الملف اترفع والإعدادات اتكتبت، بس النشر لسه. استني دقيقة وجرّبي «اقرأي كل حاجة من السيرفر من جديد».</div>';
+      : '<div class="note">الملف اترفع والإعدادات اتكتبت، بس النشر لسه. استني دقيقة وجرّب «اقرأ كل حاجة من السيرفر من جديد».</div>';
     setStatus(live ? "متصل · باتش جديد جاهز" : "متصل · مستني النشر", true);
   } catch (err) {
     const m = String(err.message || err);
@@ -1974,25 +1974,25 @@ async function doSave() {
       const note = $("live-note");
       if (note) note.innerHTML = live
         ? '<span style="color:var(--ok)"><b>بقى لايف ✓</b> — أي لاعب يفتح اللعبة دلوقتي هيشوفه، واللي جوه اللعبة بياخده في خلال دقيقة.</span>'
-        : '<span style="color:var(--bad)">الكوميت اتحفظ، بس الصفحة لسه بتتحدّث. استني دقيقة وجرّبي تاني، أو دوسي «اقرأي كل حاجة من السيرفر من جديد».</span>';
+        : '<span style="color:var(--bad)">الكوميت اتحفظ، بس الصفحة لسه بتتحدّث. استني دقيقة وجرّب تاني، أو دوس «اقرأ كل حاجة من السيرفر من جديد».</span>';
       setStatus(live ? "متصل · آخر حفظ لايف" : "متصل · مستني النشر", live);
       toast(live ? "التغيير بقى لايف ✓" : "اتحفظ، والنشر لسه");
     });
   } catch (err) {
     const m = String(err.message || err);
-    const msg = m === "TOKEN_BAD" ? "المفتاح مش مقبول أو انتهى. اعملي واحد جديد من الإعدادات والصقيه."
-      : m === "CONFLICT" ? "حد تاني عدّل الملف في نفس اللحظة. اقفلي الرسالة، اضغطي «اقرأي كل حاجة من السيرفر من جديد»، وبعدين احفظي تاني."
-      : m === "TIMEOUT" ? "جيت هاب مبيردّش. الشبكة واقفة — كل اللي كتبتيه لسه هنا. جرّبي تحفظي تاني بعد شوية."
-      : m === "NET" ? "الشبكة قطعت والحفظ وقف. كل اللي كتبتيه لسه هنا — جرّبي تاني."
+    const msg = m === "TOKEN_BAD" ? "المفتاح مش مقبول أو انتهى. اعمل واحد جديد من الإعدادات والصقيه."
+      : m === "CONFLICT" ? "حد تاني عدّل الملف في نفس اللحظة. اقفل الرسالة، اضغط «اقرأ كل حاجة من السيرفر من جديد»، وبعدين احفظ تاني."
+      : m === "TIMEOUT" ? "جيت هاب مبيردّش. الشبكة واقفة — كل اللي كتبتيه لسه هنا. جرّب تحفظي تاني بعد شوية."
+      : m === "NET" ? "الشبكة قطعت والحفظ وقف. كل اللي كتبتيه لسه هنا — جرّب تاني."
       : m;
     const landed = commits.map(c => c.file).join(" · ");
     $("sheet-title").textContent = m === "TOKEN_BAD" ? "المفتاح انتهى" : "مش اتحفظ";
     const keyBlock = m === "TOKEN_BAD"
-      ? '<div class="note"><b>المفتاح انتهى.</b> جيت هاب رفض المفتاح، والحفظ مش هيشتغل لحد ما تحطي واحد جديد. كل اللي كتبتيه لسه هنا زي ما هو.</div>' +
-        '<a class="btn gold wide" href="' + TOKEN_URL + '" target="_blank" rel="noopener" style="margin-top:10px;display:block;text-align:center;text-decoration:none">افتحي صفحة المفتاح في جيت هاب</a>' +
-        '<div class="hint" style="margin-top:8px">بعد ما تجيبي المفتاح: اقفلي الرسالة دي، افتحي قسم <b>متقدم</b> → <b>المفتاح على التليفون</b>، والصقيه هناك. وبعدين احفظي عادي.</div>'
+      ? '<div class="note"><b>المفتاح انتهى.</b> جيت هاب رفض المفتاح، والحفظ مش هيشتغل لحد ما تحط واحد جديد. كل اللي كتبتيه لسه هنا زي ما هو.</div>' +
+        '<a class="btn gold wide" href="' + TOKEN_URL + '" target="_blank" rel="noopener" style="margin-top:10px;display:block;text-align:center;text-decoration:none">افتح صفحة المفتاح في جيت هاب</a>' +
+        '<div class="hint" style="margin-top:8px">بعد ما تجيبي المفتاح: اقفل الرسالة دي، افتح قسم <b>متقدم</b> → <b>المفتاح على التليفون</b>، والصقيه هناك. وبعدين احفظ عادي.</div>'
       : '<div class="note">' + esc(msg) + "</div>" +
-        (landed ? '<div class="hint">اللي اتحفظ فعلاً: <span class="mono">' + esc(landed) + "</span> — الباقي لسه في الشاشة. دوسي حفظ تاني وكمّلي.</div>" : "");
+        (landed ? '<div class="hint">اللي اتحفظ فعلاً: <span class="mono">' + esc(landed) + "</span> — الباقي لسه في الشاشة. دوس حفظ تاني وكمّل.</div>" : "");
     $("sheet-body").innerHTML = keyBlock;
     $("sheet-ok").classList.add("hidden");
     $("sheet-cancel").textContent = "تمام";
@@ -2014,7 +2014,7 @@ $("save").onclick = () => {
 $("sheet-cancel").onclick = () => $("sheet").classList.remove("on");
 let SHEET_OPENED_AT = 0;
 $("sheet-ok").onclick = () => {
-  if (Date.now() - SHEET_OPENED_AT < 700) { toast("راجعي اللي هيتغير الأول"); return; }
+  if (Date.now() - SHEET_OPENED_AT < 700) { toast("راجع اللي هيتغير الأول"); return; }
   $("sheet-ok").classList.add("hidden");
   doSave();
 };
@@ -2036,13 +2036,13 @@ let NAV_FROM_POP = false;
 /* ---------- بداية ---------- */
 (function init() {
   const t = savedToken();
-  if (!t) { showSetup(); setStatus("محتاجة مفتاح", false); return; }
+  if (!t) { showSetup(); setStatus("محتاج مفتاح", false); return; }
   TOKEN = t;
   $("skeleton").classList.remove("hidden");
   loadAll().then(() => restoreTab()).catch((err) => {
     const m = String(err.message || err);
     TOKEN = "";
-    if (m === "TOKEN_BAD") { forgetToken(); showSetup("المفتاح اللي على التليفون انتهى أو اتلغى. اعملي واحد جديد من الزرار اللي فوق."); setStatus("المفتاح انتهى", false); }
+    if (m === "TOKEN_BAD") { forgetToken(); showSetup("المفتاح اللي على التليفون انتهى أو اتلغى. اعمل واحد جديد من الزرار اللي فوق."); setStatus("المفتاح انتهى", false); }
     else { showSetup("مش عارف أقرأ من جيت هاب: " + esc(m)); setStatus("مشكلة اتصال", false); }
   });
 })();
@@ -2175,31 +2175,31 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
       <p class="lead">اللوحة بتحفظ تغييراتك في ملفات اللعبة على جيت هاب. المفتاح ده زي كلمة سر لحسابك — بيتخزن على التليفون ده بس.</p>
       <div id="conn-who" class="note">${tok ? "بنتأكد من المفتاح…" : "مفيش مفتاح محفوظ على الجهاز ده."}</div>
       <label>المفتاح (يبدأ بـ ghp_)</label>
-      <input type="password" id="conn-key" placeholder="${tok ? "المفتاح محفوظ — سيبيه فاضي لو مش هتغيّريه" : "ghp_..."}" autocomplete="off" spellcheck="false" dir="ltr" value="">
+      <input type="password" id="conn-key" placeholder="${tok ? "المفتاح محفوظ — سيبيه فاضي لو مش هتغيّره" : "ghp_..."}" autocomplete="off" spellcheck="false" dir="ltr" value="">
       <div class="row" style="margin-top:10px">
         <button class="btn gold" id="conn-save">حفظ واختبار</button>
         <button class="btn ghost" id="conn-forget">امسح المفتاح</button>
       </div>
       <div id="conn-msg" class="hint" style="margin-top:8px"></div>
-      <a class="btn ghost wide" href="${TOKEN_PAGE}" target="_blank" rel="noopener" style="margin-top:12px">اعملي مفتاح جديد (٣٠ يوم)</a>
+      <a class="btn ghost wide" href="${TOKEN_PAGE}" target="_blank" rel="noopener" style="margin-top:12px">اعمل مفتاح جديد (٣٠ يوم)</a>
       <div class="note" style="margin-top:12px">
         <b>خطوات المفتاح:</b><br>
-        ١) دوس على الزرار اللي فوق، وولو طلب تسجيل دخول سجّلي ورجعي لنفس الصفحة.<br>
-        ٢) اختاري <b>Expiration = 30 days</b> وتأكدي إن <b>public_repo</b> معلّم، وبعدين <b>Generate token</b>.<br>
-        ٣) انسخي المفتاح (بيظهر مرة واحدة) والصقيه فوق ودوسي «حفظ واختبار».
+        ١) دوس على الزرار اللي فوق، وولو طلب تسجيل دخول سجّل ورجعي لنفس الصفحة.<br>
+        ٢) اختار <b>Expiration = 30 days</b> وتأكد إن <b>public_repo</b> معلّم، وبعدين <b>Generate token</b>.<br>
+        ٣) انسخي المفتاح (بيظهر مرة واحدة) والصقيه فوق ودوس «حفظ واختبار».
       </div>`);
     try { addPasteButtons(); } catch (e) {}
     const msg = s.box.querySelector("#conn-msg");
     const who = s.box.querySelector("#conn-who");
     if (tok) {
       whoami(tok).then((u) => { who.className = "good"; who.innerHTML = "المفتاح شغال ✓ — الحساب: <b>" + esc(u.login) + "</b>"; })
-        .catch((e) => { who.className = "note"; who.innerHTML = "<b>المفتاح منتهي أو مرفوض.</b> اعملي واحد جديد من الزرار اللي تحت، والصقيه فوق."; });
+        .catch((e) => { who.className = "note"; who.innerHTML = "<b>المفتاح منتهي أو مرفوض.</b> اعمل واحد جديد من الزرار اللي تحت، والصقيه فوق."; });
     }
     s.box.querySelector("#conn-save").onclick = async () => {
       let v = s.box.querySelector("#conn-key").value.trim();
       if (!v) v = savedToken();
-      if (!v) { msg.className = "hint err"; msg.textContent = "حطي المفتاح الأول."; return; }
-      if (!/^ghp_|^github_pat_/.test(v)) { msg.className = "hint err"; msg.textContent = "المفتاح بيبدأ بـ ghp_ — اتأكدي إنك نسختيه كله."; return; }
+      if (!v) { msg.className = "hint err"; msg.textContent = "حط المفتاح الأول."; return; }
+      if (!/^ghp_|^github_pat_/.test(v)) { msg.className = "hint err"; msg.textContent = "المفتاح بيبدأ بـ ghp_ — اتأكد إنك نسختيه كله."; return; }
       msg.className = "hint"; msg.innerHTML = '<span class="spin"></span> بنختبر المفتاح…';
       try {
         const u = await whoami(v);
@@ -2210,12 +2210,12 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
         setTimeout(() => { s.close(); if (!S.loaded) loadAll().then(() => restoreTab()).catch(() => {}); }, 700);
       } catch (e) {
         msg.className = "hint err";
-        msg.textContent = String(e.message) === "TOKEN_BAD" ? "جيت هاب رفض المفتاح. اتأكدي إن public_repo معلّم وإن المفتاح لسه صالح." : "مش عارف أوصل لجيت هاب: " + e.message;
+        msg.textContent = String(e.message) === "TOKEN_BAD" ? "جيت هاب رفض المفتاح. اتأكد إن public_repo معلّم وإن المفتاح لسه صالح." : "مش عارف أوصل لجيت هاب: " + e.message;
       }
     };
     s.box.querySelector("#conn-forget").onclick = () => {
       forgetToken(); TOKEN = "";
-      msg.className = "hint"; msg.textContent = "المفتاح اتشال من التليفون. مش هتقدري تحفظي لحد ما تحطي واحد جديد.";
+      msg.className = "hint"; msg.textContent = "المفتاح اتشال من التليفون. مش هتقدري تحفظي لحد ما تحط واحد جديد.";
       setStatus("محتاج مفتاح", false);
     };
   }
@@ -2254,7 +2254,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
     });
     const head = D("div", "search");
     head.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>';
-    const si = D("input"); si.type = "search"; si.placeholder = "دوّري على كود…"; si.value = codeQuery;
+    const si = D("input"); si.type = "search"; si.placeholder = "دوّر على كود…"; si.value = codeQuery;
     si.oninput = () => { codeQuery = si.value; renderCodes(); };
     head.appendChild(si);
     box.appendChild(head);
@@ -2274,7 +2274,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
     if (controlled) filt.appendChild(mkF("متحكم فيها", "__obj", controlled));
     if (legacy) filt.appendChild(mkF("قديمة", "__legacy", legacy));
     box.appendChild(filt);
-    if (!shown.length) box.appendChild(D("div", "hint", q ? "مفيش كود بالاسم ده." : "مفيش أكواد. دوسي «＋ كود جديد»."));
+    if (!shown.length) box.appendChild(D("div", "hint", q ? "مفيش كود بالاسم ده." : "مفيش أكواد. دوس «＋ كود جديد»."));
     shown.forEach((x) => box.appendChild(codeCard2(x.c, x.i)));
     const cnt = D("div", "hint", "المعروض: " + shown.length + " من " + arr.length);
     cnt.style.marginTop = "6px";
@@ -2301,7 +2301,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
       const u = Number(c.uses);
       const unlimited = u < 0;
       const ub = D("span", "chip tap " + (unlimited ? "gold" : ""), unlimited ? "♾ مفتوح للكل" : (u === 1 ? "١ مرة لكل حساب" : u + " مرات"));
-      ub.title = "دوسي للتبديل بين مرة واحدة ومفتوح";
+      ub.title = "دوس للتبديل بين مرة واحدة ومفتوح";
       ub.onclick = () => {
         setUses(c, unlimited ? 1 : -1);
         toast(unlimited ? "بقى مرة واحدة لكل حساب — احفظ" : "بقى مفتوح من غير حد — احفظ");
@@ -2321,7 +2321,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
       edit.onclick = () => {
         const g = legacyGuess(code) || { type: "coins", amount: 100 };
         arr[i] = { code: code, type: g.type, amount: num(g.amount), uses: 1, id: g.id || "" };
-        renderCodes(); markDirty(); toast("بقى كود متحكم فيه — عدّلي جايزته واحفظي");
+        renderCodes(); markDirty(); toast("بقى كود متحكم فيه — عدّل جايزته واحفظ");
       };
       return box;
     }
@@ -2370,7 +2370,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
   }
   function openCodeWizard() {
     const s = sheet("كود جديد", `
-      <p class="lead">اكتبي الكود، واختاري جايزته، وحددي إذا كان بيتستخدم مرة واحدة لكل حساب ولا مفتوح.</p>
+      <p class="lead">اكتب الكود، واختار جايزته، وحددي إذا كان بيتستخدم مرة واحدة لكل حساب ولا مفتوح.</p>
       <label>الكود</label>
       <input type="text" id="w-code" dir="ltr" placeholder="MW2027" autocomplete="off" spellcheck="false">
       <label>الجائزة</label>
@@ -2383,7 +2383,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
         <button class="btn" data-u="-1">مفتوح (من غير حد)</button>
       </div>
       <div id="w-msg" class="hint" style="min-height:22px"></div>
-      <button class="btn gold wide" id="w-add">ضيفي الكود</button>`);
+      <button class="btn gold wide" id="w-add">ضيف الكود</button>`);
     let type = "coins", uses = 1;
     s.box.querySelectorAll("#w-types .btn").forEach((b) => {
       b.onclick = () => {
@@ -2399,23 +2399,23 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
     const msg = s.box.querySelector("#w-msg");
     s.box.querySelector("#w-add").onclick = () => {
       const raw = s.box.querySelector("#w-code").value.trim().toUpperCase().replace(/\s+/g, "");
-      if (!raw) { msg.className = "hint err"; msg.textContent = "اكتبي الكود الأول."; return; }
+      if (!raw) { msg.className = "hint err"; msg.textContent = "اكتب الكود الأول."; return; }
       const arr = (S.work.codes.codes = S.work.codes.codes || []);
       if (arr.some((c) => codeText(c).toUpperCase() === raw)) { msg.className = "hint err"; msg.textContent = "الكود ده موجود بالفعل."; return; }
       const obj = { code: raw, type: type, uses: uses };
       if (type === "coins") {
         const a = num(s.box.querySelector("#w-amount").value, 0);
-        if (a <= 0) { msg.className = "hint err"; msg.textContent = "اكتبي عدد عملات أكبر من صفر."; return; }
+        if (a <= 0) { msg.className = "hint err"; msg.textContent = "اكتب عدد عملات أكبر من صفر."; return; }
         obj.amount = a;
       } else obj.amount = 0;
       if (type === "skill" || type === "skin") {
         const id = s.box.querySelector("#w-id").value.trim();
-        if (!id) { msg.className = "hint err"; msg.textContent = "اكتبي معرّف العنصر (id)."; return; }
+        if (!id) { msg.className = "hint err"; msg.textContent = "اكتب معرّف العنصر (id)."; return; }
         obj.id = id;
       }
       arr.unshift(obj);
       s.close(); renderCodes(); markDirty(); renderHeroStats();
-      toast("الكود اتضاف — دوسي حفظ");
+      toast("الكود اتضاف — دوس حفظ");
     };
   }
 
@@ -2443,9 +2443,9 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
     bar.id = "draft-bar";
     bar.innerHTML = "<b>فيه تعديلات مش متحفظة</b> من " + esc(when.toLocaleString("ar-EG")) + " — أرجّعها؟";
     const row = D("div", "row"); row.style.marginTop = "8px";
-    const yes = D("button", "btn gold sm", "رجّعيها");
-    const no = D("button", "btn ghost sm", "امسحيها");
-    yes.onclick = () => { S.work = d.work; renderAll(); bar.remove(); toast("التعديلات رجعت — راجعيها واحفظي"); };
+    const yes = D("button", "btn gold sm", "رجّعها");
+    const no = D("button", "btn ghost sm", "اامسحها");
+    yes.onclick = () => { S.work = d.work; renderAll(); bar.remove(); toast("التعديلات رجعت — راجعها واحفظ"); };
     no.onclick = () => { try { localStorage.removeItem(LS_DRAFT); } catch (e) {} bar.remove(); };
     row.appendChild(yes); row.appendChild(no);
     bar.appendChild(row);
@@ -2551,7 +2551,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
     s.box.querySelector("#pr-add").onclick = () => {
       const id = s.box.querySelector("#pr-id").value;
       const p = num(s.box.querySelector("#pr-price").value, -1);
-      if (p < 0) { msg.className = "hint err"; msg.textContent = "اكتبي سعر صحيح."; return; }
+      if (p < 0) { msg.className = "hint err"; msg.textContent = "اكتب سعر صحيح."; return; }
       c.prices[id] = p;
       s.close(); renderShop(); markDirty();
       toast("سعر " + id + " بقى " + p + " عملة — دوس حفظ");
@@ -2592,7 +2592,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
     s.box.querySelector("#nm-add").onclick = () => {
       const id = s.box.querySelector("#nm-id").value;
       const nm = s.box.querySelector("#nm-name").value.trim();
-      if (!nm) { msg.className = "hint err"; msg.textContent = "اكتبي الاسم."; return; }
+      if (!nm) { msg.className = "hint err"; msg.textContent = "اكتب الاسم."; return; }
       c.names[id] = nm;
       s.close(); renderShop(); markDirty();
       toast("اسم " + id + " بقى «" + nm + "» — دوس حفظ");
@@ -2917,7 +2917,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
       const act = D("div", "act");
       if (r.d) act.appendChild(D("span", "chip off", "فيه رقم بيتغير"));
       else if (Object.prototype.hasOwnProperty.call(mine, r.k)) act.appendChild(D("span", "chip ok", "متعدّل"));
-      else if (!r.c) act.appendChild(D("span", "chip", "اتأكدي من النص"));
+      else if (!r.c) act.appendChild(D("span", "chip", "اتأكد من النص"));
       head.appendChild(act);
       it.appendChild(head);
       if (r.e) it.appendChild(D("div", "hint mono", esc(r.e)));
@@ -2934,13 +2934,13 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
         inp.placeholder = "النص الجديد اللي يظهر بدل ده";
         ed.appendChild(inp);
         const row = D("div", "row"); row.style.marginTop = "8px";
-        const ok = D("button", "btn gold sm", "أضيفي");
+        const ok = D("button", "btn gold sm", "أضيف");
         ok.onclick = () => {
           const v = inp.value.trim();
-          if (!v) { toast("اكتبي النص الجديد الأول."); return; }
+          if (!v) { toast("اكتب النص الجديد الأول."); return; }
           textsMap(true)[r.k] = v;
           txOpen = ""; renderTexts(); markDirty();
-          toast("اتضاف — دوسي حفظ عشان يوصل للعبة.");
+          toast("اتضاف — دوس حفظ عشان يوصل للعبة.");
         };
         const cancel = D("button", "btn ghost sm", "إلغاء");
         cancel.onclick = () => { txOpen = ""; renderTextPicker(); };
@@ -2949,17 +2949,17 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
         box.appendChild(ed);
       }
     });
-    if (rows.length > 60) box.appendChild(D("div", "hint", "فيه " + (rows.length - 60) + " كمان — استخدمي البحث أو اختاري قسم."));
+    if (rows.length > 60) box.appendChild(D("div", "hint", "فيه " + (rows.length - 60) + " كمان — استخدم البحث أو اختار قسم."));
   }
   function addTextsPicker() {
     const sec = $("sec-texts"); if (!sec || $("texts-pick-card")) return;
     const card = D("div", "card");
     card.id = "texts-pick-card";
-    card.innerHTML = '<h2>اختاري نص من اللعبة</h2>' +
-      '<p class="lead">دي النصوص اللي ظاهرة على شاشة اللعبة دلوقتي. دوسي على واحد، اكتبي اللي عايزاه بدله.</p>' +
-      '<div class="note">المفتاح لازم يكون نفس النص اللي على الشاشة بالحرف الواحد — اللعبة بتطابق بعد الترجمة، فلو النص ظاهر إنجليزي اكتبي الإنجليزي، ولو عربي اكتبي العربي. أي نص مكتوب بالشكل الغلط مش هيشتغل.' +
-      '<br>الأسطر اللي عليها «اتأكدي من النص» معناها إن النسخة اللي وصلتني مفيهاش الترجمة العربية للسطر ده، فحطيته بالإنجليزي — راجعيه على الشاشة الأول.</div>' +
-      '<input type="search" id="tx-q" placeholder="دوّري على نص…">' +
+    card.innerHTML = '<h2>اختار نص من اللعبة</h2>' +
+      '<p class="lead">دي النصوص اللي ظاهرة على شاشة اللعبة دلوقتي. دوس على واحد، اكتب اللي عايزاه بدله.</p>' +
+      '<div class="note">المفتاح لازم يكون نفس النص اللي على الشاشة بالحرف الواحد — اللعبة بتطابق بعد الترجمة، فلو النص ظاهر إنجليزي اكتب الإنجليزي، ولو عربي اكتب العربي. أي نص مكتوب بالشكل الغلط مش هيشتغل.' +
+      '<br>الأسطر اللي عليها «اتأكد من النص» معناها إن النسخة اللي وصلتني مفيهاش الترجمة العربية للسطر ده، فحطته بالإنجليزي — راجعه على الشاشة الأول.</div>' +
+      '<input type="search" id="tx-q" placeholder="دوّر على نص…">' +
       '<div class="chips" id="tx-groups" style="margin:10px 0"></div>' +
       '<div id="tx-list"></div>';
     sec.insertBefore(card, sec.firstChild);
@@ -3018,13 +3018,13 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
     const card = D("div", "card");
     card.id = "badges-card";
     card.innerHTML = '<h2>شارات اللاعبين</h2>' +
-      '<p class="lead">اكتبي كود اللاعب والنص اللي يظهر جنبه في شارة — زي «مميز» أو «VIP».</p>' +
-      '<div class="note">اللعبة بتخزّن الشارة وبتقراها، بس لسه مفيش شاشة جواها بتعرضها — يعني الشارة مش هتظهر للاعب غير بعد تحديث صغير يضيف عرضها. سجّليها من دلوقتي وتبقى جاهزة.</div>' +
+      '<p class="lead">اكتب كود اللاعب والنص اللي يظهر جنبه في شارة — زي «مميز» أو «VIP».</p>' +
+      '<div class="note">اللعبة بتخزّن الشارة وبتقراها، بس لسه مفيش شاشة جواها بتعرضها — يعني الشارة مش هتظهر للاعب غير بعد تحديث صغير يضيف عرضها. سجّلها من دلوقتي وتبقى جاهزة.</div>' +
       '<div id="badge-list"></div>' +
       '<label>كود اللاعب</label><input type="text" id="badge-code" dir="ltr" placeholder="MW-XXXX-XXXX" autocomplete="off" spellcheck="false">' +
       '<label>نص الشارة</label><input type="text" id="badge-label" placeholder="مثال: مميز" maxlength="24">' +
       '<div id="badge-msg" class="hint" style="min-height:20px"></div>' +
-      '<button class="btn gold wide" id="badge-add">ضيفي الشارة</button>';
+      '<button class="btn gold wide" id="badge-add">ضيف الشارة</button>';
     sec.appendChild(card);
     const codeInp = card.querySelector("#badge-code");
     const labelInp = card.querySelector("#badge-label");
@@ -3038,12 +3038,12 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
       const label = labelInp.value.trim();
       const m = card.querySelector("#badge-msg");
       if (!BADGE_RE.test(code)) { m.className = "hint err"; m.textContent = "الكود لازم يكون بالشكل MW-XXXX-XXXX."; return; }
-      if (!label) { m.className = "hint err"; m.textContent = "اكتبي نص الشارة — النص الفاضي معناه مفيش شارة."; return; }
+      if (!label) { m.className = "hint err"; m.textContent = "اكتب نص الشارة — النص الفاضي معناه مفيش شارة."; return; }
       const b = badgesObj(true);
       if (b[code] && !confirm("اللاعب ده ليه شارة بالفعل. أغيرها؟")) return;
       b[code] = label;
       codeInp.value = ""; labelInp.value = "";
-      m.className = "good"; m.textContent = "اتضافت ✓ — دوسي حفظ عشان توصل للعبة.";
+      m.className = "good"; m.textContent = "اتضافت ✓ — دوس حفظ عشان توصل للعبة.";
       renderBadges(); markDirty();
     };
     renderBadges();
@@ -3117,7 +3117,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
         '<h2>' + (hasTok ? "المفتاح محتاج تجديد" : "اربط اللوحة بحساب جيت هاب") + "</h2>" +
         '<p class="lead">' + (hasTok
           ? "المفتاح اللي على التليفون انتهى، فالحفظ واقف. اعمل مفتاح جديد والصقه — دقيقة واحدة."
-          : "اللوحة بتحفظ تغييراتك في ملفات اللعبة على جيت هاب. محتاجة مفتاح مرة واحدة بس، وبيتخزن على التليفون ده.") + "</p>" +
+          : "اللوحة بتحفظ تغييراتك في ملفات اللعبة على جيت هاب. محتاج مفتاح مرة واحدة بس، وبيتخزن على التليفون ده.") + "</p>" +
       "</div>";
     card.insertBefore(hero, card.firstChild);
     const h2 = card.querySelector("h2:not(.setup-hero h2)");
@@ -3163,7 +3163,7 @@ const MW_TEXTS = [{"k":"إعدادات","e":"Settings","g":"القائمة ال�
 
   /* ---------- 9) شبكة أمان للأخطاء ---------- */
   window.addEventListener("error", function (ev) {
-    try { if (typeof toast === "function") toast("حصل خطأ بسيط في الصفحة — جرّبي تحديثها لو حاجة مش شغالة"); } catch (e) {}
+    try { if (typeof toast === "function") toast("حصل خطأ بسيط في الصفحة — جرّب تحديثها لو حاجة مش شغالة"); } catch (e) {}
     try { console.error("panel error:", ev.message); } catch (e) {}
   });
 })();
