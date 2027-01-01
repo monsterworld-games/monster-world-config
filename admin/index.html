@@ -2152,7 +2152,11 @@ let NAV_FROM_POP = false;
     box.innerHTML = "";
     const arr = (S.work.codes.codes = S.work.codes.codes || []);
     const q = codeQuery.trim().toUpperCase();
-    const shown = arr.map((c, i) => ({ c, i })).filter((x) => !q || codeText(x.c).toUpperCase().indexOf(q) !== -1);
+    const shown = arr.map((c, i) => ({ c, i })).filter((x) => {
+      if (q === "__obj") return codeIsObj(x.c);
+      if (q === "__legacy") return !codeIsObj(x.c);
+      return !q || codeText(x.c).toUpperCase().indexOf(q) !== -1;
+    });
     const head = D("div", "search");
     head.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>';
     const si = D("input"); si.type = "search"; si.placeholder = "دوّري على كود…"; si.value = codeQuery;
@@ -2160,9 +2164,21 @@ let NAV_FROM_POP = false;
     head.appendChild(si);
     box.appendChild(head);
     const add = D("button", "btn gold wide", "＋ كود جديد");
-    add.style.margin = "2px 0 10px";
+    add.style.margin = "2px 0 8px";
     add.onclick = openCodeWizard;
     box.appendChild(add);
+    const controlled = arr.filter((c) => codeIsObj(c)).length;
+    const legacy = arr.length - controlled;
+    const filt = D("div", "chips"); filt.style.margin = "0 0 8px";
+    const mkF = (label, val, n) => {
+      const c = D("span", "chip tap " + (codeQuery === val ? "gold" : ""), label + " (" + n + ")");
+      c.onclick = () => { codeQuery = codeQuery === val ? "" : val; renderCodes(); };
+      return c;
+    };
+    filt.appendChild(mkF("الكل", "", arr.length));
+    if (controlled) filt.appendChild(mkF("متحكم فيها", "__obj", controlled));
+    if (legacy) filt.appendChild(mkF("قديمة", "__legacy", legacy));
+    box.appendChild(filt);
     if (!shown.length) box.appendChild(D("div", "hint", q ? "مفيش كود بالاسم ده." : "مفيش أكواد. دوسي «＋ كود جديد»."));
     shown.forEach((x) => box.appendChild(codeCard2(x.c, x.i)));
     const cnt = D("div", "hint", "المعروض: " + shown.length + " من " + arr.length);
@@ -2217,6 +2233,9 @@ let NAV_FROM_POP = false;
     const form = D("div", "hidden");
     form.style.marginTop = "10px";
     box.appendChild(form);
+    let built = false;
+    const buildForm = () => {
+    built = true;
     const fType = D("select");
     fType.innerHTML = TYPES.map((t) => '<option value="' + t[0] + '">' + t[1] + "</option>").join("");
     fType.value = String(c.type || "coins");
@@ -2246,7 +2265,12 @@ let NAV_FROM_POP = false;
     const addF = (label, input) => { form.appendChild(D("label", null, label)); form.appendChild(input); };
     addF("الجايزة", fType); addF("عدد العملات", fAmount); addF("العنصر (id)", fId);
     addF("عدد مرات الاستخدام", fUses); addF("العدد", fN); addF("ملاحظة", fLabel);
-    edit.onclick = () => { const h = form.classList.toggle("hidden"); edit.textContent = h ? "تعديل" : "إغلاق"; };
+    };
+    edit.onclick = () => {
+      if (!built) buildForm();
+      const h = form.classList.toggle("hidden");
+      edit.textContent = h ? "تعديل" : "إغلاق";
+    };
     return box;
   }
   function openCodeWizard() {
