@@ -416,38 +416,33 @@ input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18
     </div>
 
     <div class="sec" id="sec-drag">
-      <div class="card">
-        <h2>حرّكي أي حاجة في الشاشة</h2>
-        <p class="lead">اختاري العنصر، وبعدين اسحبيه على الشاشة اللي تحت. الأرقام بتتحدّث لوحدها.</p>
-        <label>العنصر</label>
-        <select id="drag-target"></select>
+      <div class="card" id="scr-pick">
+        <h2>الأماكن</h2>
+        <p class="lead">اختاري الشاشة اللي عايزة تظبطي عناصرها.</p>
+        <div id="scr-list"></div>
+        <div class="note" id="scr-line">دلوقتي اللعبة بتقرأ مكان «زر صندوق الرسايل» بس. باقي العناصر هتبقى شغالة بعد تحديث اللعبة الجاي.</div>
+      </div>
+      <div class="card hidden" id="scr-edit">
+        <div class="row" style="margin-bottom:10px;align-items:center">
+          <button class="btn ghost sm" id="scr-back">‹ الشاشات</button>
+          <b id="scr-title" style="font-size:16px"></b>
+        </div>
+        <div id="scr-elems"></div>
+        <select id="drag-target" class="hidden"></select>
         <div class="row" style="margin-top:10px">
           <button class="btn ghost sm" id="drag-reset">رجّعيه لمكانه</button>
           <button class="btn ghost sm" id="drag-hide">خبّيه</button>
         </div>
         <div class="frameWrap" id="frame" style="margin-top:14px">
           <div class="grid"></div>
-          <div class="tag">الشاشة الرئيسية · <span dir="ltr">2400×1080</span></div>
+          <div class="tag"><span id="frame-tag">الشاشة</span> · <span dir="ltr">2400×1080</span></div>
         </div>
         <div class="readout">
           <div class="v">من الشمال: <b id="ro-x">—</b></div>
           <div class="v">من فوق: <b id="ro-y">—</b></div>
           <div class="v">المقاس: <b id="ro-s">—</b></div>
         </div>
-        <div class="note" id="drag-note">اسحبي المربع الذهبي بإيدك. أول ما تسيبي، التغيير بيتسجل وتقدري تحفظيه من تحت.</div>
-      </div>
-      <div class="card">
-        <h2>عنصر تاني مش في القايمة</h2>
-        <p class="lead">لو عايزة تحرّكي عنصر تاني، اكتبي اسمه مرة واحدة وبعدها هتلاقيه في القايمة فوق.</p>
-        <label>اسم الشاشة</label>
-        <input type="text" id="node-screen" placeholder="Control" dir="ltr">
-        <label>اسم العنصر في اللعبة</label>
-        <input type="text" id="node-name" placeholder="RemoteMailboxHolder" dir="ltr">
-        <div class="row" style="margin-top:10px">
-          <div><label>العرض</label><input type="number" id="node-w" placeholder="128"></div>
-          <div><label>الطول</label><input type="number" id="node-h" placeholder="128"></div>
-        </div>
-        <button class="btn wide" id="node-add" style="margin-top:12px">ضيفيه للقايمة</button>
+        <div class="note" id="drag-note">اسحبي المربع الذهبي. التغيير بيتسجل على طول وتقدري تحفظيه من تحت.</div>
       </div>
     </div>
 
@@ -725,6 +720,7 @@ function mergeInto(fresh, work, base) {
 }
 const stringify = (o) => JSON.stringify(o, null, 1) + "\n";
 function markDirty() {
+  if ($("scr-list") && $("scr-pick") && !$("scr-pick").classList.contains("hidden")) renderScreens();
   const ch = changedFiles();
   const total = ch.reduce((a, c) => a + c.keys.length, 0);
   $("dirty").textContent = total ? `${total} ${total === 1 ? "تغيير" : "تغييرات"} مستنية الحفظ` : "مفيش تغييرات";
@@ -1066,19 +1062,6 @@ function renderTexts() {
 }
 
 /* ---------- محرر السحب ---------- */
-function uiObj() { return (S.work.config.ui = S.work.config.ui || {}); }
-function dragTargets() {
-  const out = [{ key: "mailbox", label: "زر البريد (الشاشة الرئيسية)", screen: null, node: null }];
-  const ui = uiObj();
-  Object.keys(ui).forEach((sc) => {
-    if (sc === "mailbox") return;
-    const nodes = ui[sc] || {};
-    Object.keys(nodes).forEach((nd) => {
-      out.push({ key: "node|" + sc + "|" + nd, label: (sc === "*" ? "كل الشاشات" : sc) + " · " + nd, screen: sc, node: nd });
-    });
-  });
-  return out;
-}
 function targetRect(t) {
   const ui = uiObj();
   if (t.key === "mailbox") {
@@ -1106,6 +1089,102 @@ function setTargetPos(t, x, y) {
   ui[t.screen][t.node].gpos = [cx, cy];
   delete ui[t.screen][t.node].pos;
 }
+function uiObj() { return (S.work.config.ui = S.work.config.ui || {}); }
+const SCREENS = [{"id": "control", "ar": "الشاشة الرئيسية", "file": "control.tscn", "elements": [{"name": "Menu", "ar": "القائمة", "movable": true, "why": ""}, {"name": "VBox", "ar": "صندوق الأزرار", "movable": true, "why": ""}, {"name": "Play", "ar": "زر اللعب", "movable": false, "why": "داخل حاوية"}, {"name": "Shop", "ar": "زر المتجر", "movable": false, "why": "داخل حاوية"}, {"name": "Setting", "ar": "زر الإعدادات", "movable": false, "why": "داخل حاوية"}, {"name": "Quit", "ar": "زر الخروج", "movable": false, "why": "داخل حاوية"}, {"name": "Shade", "ar": "الطبقة الغامقة", "movable": true, "why": ""}, {"name": "VideoFrame", "ar": "إطار الفيديو", "movable": true, "why": ""}, {"name": "profile_button", "ar": "زر الملف الشخصي", "movable": true, "why": ""}, {"name": "daily_button", "ar": "زر التقويم اليومي", "movable": true, "why": ""}, {"name": "mailbox", "ar": "زر صندوق الرسايل", "movable": true, "why": ""}, {"name": "play_friends", "ar": "زر العب مع صحابك", "movable": true, "why": ""}, {"name": "coin_label", "ar": "عدّاد العملات", "movable": true, "why": ""}]}, {"id": "level_select_menu", "ar": "اختيار المرحلة", "file": "level_select_menu.tscn", "elements": [{"name": "Title", "ar": "العنوان", "movable": true, "why": ""}, {"name": "TextureRect", "ar": "الخلفية", "movable": true, "why": ""}, {"name": "ExitBtn", "ar": "زر الخروج", "movable": true, "why": ""}, {"name": "GridContainer", "ar": "شبكة المراحل", "movable": true, "why": ""}, {"name": "LevelBtn1", "ar": "زر المرحلة ١", "movable": false, "why": "داخل حاوية"}, {"name": "LevelBtn2", "ar": "زر المرحلة ٢", "movable": false, "why": "داخل حاوية"}, {"name": "LevelBtn3", "ar": "زر المرحلة ٣", "movable": false, "why": "داخل حاوية"}, {"name": "LevelBtn4", "ar": "زر المرحلة ٤", "movable": false, "why": "داخل حاوية"}, {"name": "LevelBtn5", "ar": "زر المرحلة ٥", "movable": false, "why": "داخل حاوية"}, {"name": "LockIcon", "ar": "أيقونة القفل", "movable": true, "why": ""}]}, {"id": "shop_menu", "ar": "المتجر", "file": "shop_menu.tscn", "elements": [{"name": "Dim", "ar": "التعتيم", "movable": true, "why": ""}, {"name": "Background", "ar": "الخلفية", "movable": true, "why": ""}, {"name": "ItemsArea", "ar": "منطقة العناصر", "movable": true, "why": ""}, {"name": "Rows", "ar": "صفوف العناصر", "movable": true, "why": ""}, {"name": "CoinLabel", "ar": "عدّاد العملات", "movable": true, "why": ""}, {"name": "CloseButton", "ar": "زر الإغلاق", "movable": true, "why": ""}]}, {"id": "setting", "ar": "الإعدادات", "file": "setting.tscn", "elements": [{"name": "BackButton", "ar": "زر الرجوع", "movable": true, "why": ""}, {"name": "Title", "ar": "العنوان", "movable": true, "why": ""}, {"name": "Header", "ar": "الترويسة", "movable": true, "why": ""}, {"name": "Background", "ar": "الخلفية", "movable": true, "why": ""}, {"name": "Body", "ar": "جسم الصفحة", "movable": true, "why": ""}, {"name": "VBox", "ar": "صندوق الخيارات", "movable": true, "why": ""}, {"name": "AudioCard", "ar": "كارت الصوت", "movable": false, "why": "داخل حاوية"}, {"name": "SocialCard", "ar": "كارت المتابعة", "movable": false, "why": "داخل حاوية"}, {"name": "YouTube", "ar": "زر يوتيوب", "movable": false, "why": "داخل حاوية"}]}, {"id": "pause", "ar": "قائمة الإيقاف", "file": "Pause Mineu.tscn", "elements": [{"name": "Backdrop", "ar": "التعتيم", "movable": true, "why": ""}, {"name": "Center", "ar": "المركز", "movable": true, "why": ""}, {"name": "Cards", "ar": "الكروت", "movable": true, "why": ""}, {"name": "Panel", "ar": "اللوحة", "movable": true, "why": ""}, {"name": "Title", "ar": "العنوان", "movable": false, "why": "داخل حاوية"}, {"name": "Back", "ar": "زر الرجوع", "movable": false, "why": "داخل حاوية"}, {"name": "Restart", "ar": "زر الإعادة", "movable": false, "why": "داخل حاوية"}, {"name": "Exit", "ar": "زر الخروج", "movable": false, "why": "داخل حاوية"}, {"name": "SettingsPanel", "ar": "لوحة الإعدادات", "movable": true, "why": ""}]}, {"id": "level_shop_overlay", "ar": "متجر داخل المرحلة", "file": "level_shop_overlay.tscn", "elements": [{"name": "Dim", "ar": "التعتيم", "movable": true, "why": ""}, {"name": "Panel", "ar": "اللوحة", "movable": true, "why": ""}, {"name": "Rows", "ar": "الصفوف", "movable": true, "why": ""}, {"name": "TitleLabel", "ar": "العنوان", "movable": true, "why": ""}, {"name": "CoinLabel", "ar": "عدّاد العملات", "movable": true, "why": ""}, {"name": "SkipButton", "ar": "زر التخطي", "movable": true, "why": ""}]}, {"id": "pregame_shop", "ar": "متجر قبل اللعب", "file": "pregame_shop.tscn", "elements": [{"name": "BackdropColor", "ar": "لون الخلفية", "movable": true, "why": ""}, {"name": "Backdrop", "ar": "الخلفية", "movable": true, "why": ""}, {"name": "ShopRoot", "ar": "جذر المتجر", "movable": true, "why": ""}, {"name": "Panel", "ar": "اللوحة", "movable": true, "why": ""}, {"name": "Rows", "ar": "الصفوف", "movable": true, "why": ""}, {"name": "CoinLabel", "ar": "عدّاد العملات", "movable": true, "why": ""}, {"name": "SkipButton", "ar": "زر التخطي", "movable": true, "why": ""}]}, {"id": "dialogue_screen", "ar": "شاشة الحوار", "file": "dialogue_screen.tscn", "elements": [{"name": "Panel", "ar": "اللوحة", "movable": true, "why": ""}, {"name": "TextLabel", "ar": "نص الحوار", "movable": true, "why": ""}, {"name": "ChoiceContainer", "ar": "خيارات الرد", "movable": true, "why": ""}, {"name": "Button1", "ar": "اختيار ١", "movable": false, "why": "داخل حاوية"}, {"name": "Button2", "ar": "اختيار ٢", "movable": false, "why": "داخل حاوية"}, {"name": "Button3", "ar": "اختيار ٣", "movable": false, "why": "داخل حاوية"}]}, {"id": "coodtxt", "ar": "شاشة الأكواد", "file": "coodtxt.tscn", "elements": [{"name": "Frame", "ar": "الإطار", "movable": true, "why": ""}, {"name": "Header", "ar": "العنوان", "movable": true, "why": ""}, {"name": "LineEdit", "ar": "خانة الكود", "movable": true, "why": ""}, {"name": "submit_button", "ar": "زر الإرسال", "movable": true, "why": ""}, {"name": "Button_Delete", "ar": "زر المسح", "movable": true, "why": ""}, {"name": "FeedbackLabel", "ar": "رسالة النتيجة", "movable": true, "why": ""}, {"name": "BackButton", "ar": "زر الرجوع", "movable": true, "why": ""}]}, {"id": "hud", "ar": "شريط اللعب", "file": "hud.tscn", "elements": [{"name": "CoinLabel", "ar": "عدّاد العملات", "movable": true, "why": ""}]}];
+const CODE_ELEMS = [{"name": "mailbox", "ar": "زر صندوق الرسايل"}, {"name": "gift_details", "ar": "تفاصيل الهدية"}, {"name": "daily_calendar", "ar": "التقويم اليومي"}, {"name": "revive_screen", "ar": "شاشة الإحياء"}, {"name": "reward_shop", "ar": "متجر مكافآت الإعلانات"}, {"name": "ad_wheel", "ar": "عجلة الإعلانات"}, {"name": "mail_badge", "ar": "شارة البريد"}, {"name": "ad_banner", "ar": "بانر الإعلان"}, {"name": "maintenance_bar", "ar": "شريط الصيانة"}, {"name": "lock_update_screen", "ar": "شاشة القفل والتحديث"}, {"name": "online_menu", "ar": "منيو الأونلاين والأصدقاء"}];
+function screenRows() {
+  const ui = uiObj();
+  const rows = [{ id: "mailbox", ar: "زر صندوق الرسايل", els: [{ name: "mailbox", ar: "زر صندوق الرسايل", movable: true }] }];
+  SCREENS.forEach(x => rows.push({ id: x.id, ar: x.ar, els: x.elements }));
+  rows.push({ id: "*", ar: "عناصر بتتولد من الكود", els: CODE_ELEMS.map(e => ({ name: e.name, ar: e.ar, movable: true })) });
+  Object.keys(ui).forEach(k => {
+    if (k === "mailbox" || k === "*") return;
+    if (rows.some(r => r.id === k)) return;
+    rows.push({ id: k, ar: k, els: Object.keys(ui[k] || {}).map(n => ({ name: n, ar: n, movable: true })) });
+  });
+  return rows;
+}
+function dragTargets() {
+  const id = S.screen || "mailbox";
+  const row = screenRows().filter(r => r.id === id)[0];
+  if (!row) return [{ key: "mailbox", label: "زر صندوق الرسايل", screen: null, node: null, movable: true }];
+  const ui = uiObj();
+  const out = row.els.map(e => ({
+    key: id === "mailbox" ? "mailbox" : "node|" + id + "|" + e.name,
+    label: e.ar || e.name, name: e.name, ar: e.ar || e.name, movable: e.movable !== false, why: e.why || "",
+    screen: id === "mailbox" ? null : id, node: id === "mailbox" ? null : e.name
+  }));
+  if (id !== "mailbox") {
+    const bucket = ui[id] || {};
+    Object.keys(bucket).forEach(n => {
+      if (row.els.some(e => e.name === n)) return;
+      out.push({ key: "node|" + id + "|" + n, label: n, name: n, ar: n, movable: true, why: "", screen: id, node: n });
+    });
+  }
+  return out;
+}
+function renderScreens() {
+  const box = $("scr-list");
+  if (!box) return;
+  box.innerHTML = "";
+  const ui = uiObj();
+  screenRows().forEach(r => {
+    const item = el("div", "item");
+    const head = el("div", "head");
+    head.appendChild(el("div", "ttl", esc(r.ar)));
+    const act = el("div", "act");
+    let moved = 0;
+    if (r.id === "mailbox") { if (ui.mailbox) moved = 1; }
+    else { moved = Object.keys(ui[r.id] || {}).length; }
+    act.appendChild(el("span", "chip " + (moved ? "gold" : "off"), moved ? moved + " متظبط" : "لسه زي ما هو"));
+    head.appendChild(act);
+    item.appendChild(head);
+    item.style.cursor = "pointer";
+    item.onclick = () => openScreen(r.id);
+    box.appendChild(item);
+  });
+}
+function openScreen(id) {
+  S.screen = id;
+  const row = screenRows().filter(r => r.id === id)[0];
+  $("scr-pick").classList.add("hidden");
+  $("scr-edit").classList.remove("hidden");
+  $("scr-title").textContent = row ? row.ar : id;
+  $("frame-tag").textContent = row ? row.ar : id;
+  renderDrag(); renderElemRows(); window.scrollTo(0, 0);
+}
+function scrBack() {
+  $("scr-edit").classList.add("hidden");
+  $("scr-pick").classList.remove("hidden");
+  S.screen = null;
+  renderScreens();
+}
+function renderElemRows() {
+  const box = $("scr-elems");
+  if (!box) return;
+  box.innerHTML = "";
+  const sel = $("drag-target");
+  dragTargets().forEach(t => {
+    const item = el("div", "item");
+    const head = el("div", "head");
+    head.appendChild(el("div", "ttl", esc(t.ar || t.label)));
+    const act = el("div", "act");
+    if (t.movable === false) act.appendChild(el("span", "chip off", "داخل حاوية"));
+    else if (t.key === sel.value) act.appendChild(el("span", "chip gold", "مختار"));
+    head.appendChild(act);
+    item.appendChild(head);
+    item.style.cursor = "pointer";
+    if (t.key === sel.value) item.style.borderColor = "var(--gold)";
+    item.onclick = () => {
+      sel.value = t.key;
+      $("drag-note").textContent = t.movable === false
+        ? "ده جوه حاوية — مش بيتحرك بالسحب لأن الحاوية هي اللي بتحدد مكانه، بس تقدر تخفيه."
+        : "اسحبي المربع الذهبي. التغيير بيتسجل على طول وتقدري تحفظيه من تحت.";
+      renderElemRows(); drawFrame();
+    };
+    box.appendChild(item);
+  });
+}
 function currentTarget() {
   const sel = $("drag-target");
   const list = dragTargets();
@@ -1113,6 +1192,7 @@ function currentTarget() {
 }
 function renderDrag() {
   const sel = $("drag-target");
+  if (!sel) return;
   const list = dragTargets();
   const keep = sel.value;
   sel.innerHTML = "";
@@ -1265,7 +1345,7 @@ function renderData() {
 }
 
 function renderAll() {
-  renderMain(); renderGifts(); renderCodes(); renderShop(); renderTexts(); renderDrag(); renderData(); renderAdv();
+  renderMain(); renderGifts(); renderCodes(); renderShop(); renderTexts(); renderDrag(); renderScreens(); renderElemRows(); renderData(); renderAdv();
   markDirty();
 }
 
@@ -1417,7 +1497,8 @@ $("text-add").onclick = () => {
 };
 
 /* ---------- السحب ---------- */
-$("drag-target").onchange = () => drawFrame();
+$("drag-target").onchange = () => { renderElemRows(); drawFrame(); };
+$("scr-back").onclick = () => scrBack();
 $("drag-reset").onclick = () => {
   const t = currentTarget();
   const ui = uiObj();
@@ -1429,8 +1510,8 @@ $("drag-hide").onclick = () => {
   const t = currentTarget(); const ui = uiObj();
   const r = targetRect(t);
   if (t.key === "mailbox") { ui.mailbox = ui.mailbox || {}; ui.mailbox.hidden = !r.hidden; }
-  else { ui[t.screen][t.node].visible = r.hidden; }
-  toast("تم رجوع العنصر لمكانه");
+  else { ui[t.screen] = ui[t.screen] || {}; ui[t.screen][t.node] = ui[t.screen][t.node] || {}; ui[t.screen][t.node].visible = r.hidden; }
+  toast(r.hidden ? "تم إخفاء العنصر" : "تم إرجاعه");
   markDirty(); renderDrag();
 };
 $("node-add").onclick = () => {
