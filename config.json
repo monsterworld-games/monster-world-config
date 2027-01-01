@@ -12,9 +12,9 @@
   "maintenance_notice": true,
   "maintenance_lead_minutes": 2,
   "net_debug": false,
-  "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_16.pck",
-  "patch_version": 16,
-  "patch_sha256": "5808f0b7eff45f0582cb6fa7618b4acac9bef6505523ff9ae6a9d764e2592dbc",
+  "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_17.pck",
+  "patch_version": 17,
+  "patch_sha256": "a13219c9751df51ed0d299651ae9ddc82bdef1d31cda65c715c87e5ae35fb4ad",
   "texts": {},
   "ui": {}
 }
