@@ -807,6 +807,17 @@ function mergeGifts(freshObj, workObj, baseObj) {
   }
   const res = clone(freshObj);
   res.gifts = out;
+  ["reserved", "badges"].forEach((k) => {
+    const w = workObj[k], b = baseObj[k];
+    const okW = w && typeof w === "object" && !Array.isArray(w);
+    const okB = b && typeof b === "object" && !Array.isArray(b);
+    if (!okW && !okB) return;
+    const W = okW ? w : {}, B = okB ? b : {};
+    const outMap = (res[k] && typeof res[k] === "object" && !Array.isArray(res[k])) ? clone(res[k]) : {};
+    Object.keys(W).forEach((key) => { if (String(W[key]) !== String(B[key])) outMap[key] = String(W[key]); });
+    Object.keys(B).forEach((key) => { if (!(key in W)) delete outMap[key]; });
+    res[k] = outMap;
+  });
   return res;
 }
 function giftRemovals() {
@@ -2852,6 +2863,83 @@ let NAV_FROM_POP = false;
     renderReserved();
   }
 
+  /* ---------- 7د) شارات اللاعبين (كود اللاعب ← نص قصير) ---------- */
+  const BADGE_RE = /^MW-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+  function badgesObj(create) {
+    if (!S.loaded || !S.work || !S.work.gifts || typeof S.work.gifts !== "object") return {};
+    const cur = S.work.gifts.badges;
+    const ok = cur && typeof cur === "object" && !Array.isArray(cur);
+    if (!create) return ok ? cur : {};
+    if (!ok) S.work.gifts.badges = {};
+    return S.work.gifts.badges;
+  }
+  function renderBadges() {
+    const box = $("badge-list"); if (!box) return;
+    box.innerHTML = "";
+    const b = badgesObj();
+    const keys = Object.keys(b);
+    if (!keys.length) box.appendChild(D("div", "hint", "مفيش شارات لحد دلوقتي."));
+    keys.forEach((code) => {
+      const it = D("div", "item");
+      const head = D("div", "head");
+      head.appendChild(D("div", "ttl mono", esc(code)));
+      const act = D("div", "act");
+      const ed = D("button", "btn sm ghost", "تعديل");
+      const del = D("button", "btn sm danger", "مسح");
+      act.appendChild(ed); act.appendChild(del); head.appendChild(act);
+      it.appendChild(head);
+      const val = D("div", "chips");
+      val.appendChild(D("span", "chip gold", esc(String(b[code] || "—"))));
+      it.appendChild(val);
+      box.appendChild(it);
+      ed.onclick = () => {
+        const inp = D("input"); inp.type = "text"; inp.value = String(b[code] || "");
+        inp.placeholder = "نص الشارة"; inp.maxLength = 24;
+        it.replaceChild(inp, val); try { inp.focus(); } catch (e) {}
+        let done = false;
+        const commit = () => { if (done) return; done = true; b[code] = String(inp.value || "").trim(); renderBadges(); markDirty(); };
+        inp.onblur = commit;
+        inp.onkeydown = (e) => { if (e.key === "Enter") inp.blur(); };
+      };
+      del.onclick = () => { delete b[code]; renderBadges(); markDirty(); };
+    });
+  }
+  function addBadgesCard() {
+    const sec = $("sec-gifts"); if (!sec || $("badges-card")) return;
+    const card = D("div", "card");
+    card.id = "badges-card";
+    card.innerHTML = '<h2>شارات اللاعبين</h2>' +
+      '<p class="lead">اكتبي كود اللاعب والنص اللي يظهر جنبه في شارة — زي «مميز» أو «VIP».</p>' +
+      '<div class="note">اللعبة بتخزّن الشارة وبتقراها، بس لسه مفيش شاشة جواها بتعرضها — يعني الشارة مش هتظهر للاعب غير بعد تحديث صغير يضيف عرضها. سجّليها من دلوقتي وتبقى جاهزة.</div>' +
+      '<div id="badge-list"></div>' +
+      '<label>كود اللاعب</label><input type="text" id="badge-code" dir="ltr" placeholder="MW-XXXX-XXXX" autocomplete="off" spellcheck="false">' +
+      '<label>نص الشارة</label><input type="text" id="badge-label" placeholder="مثال: مميز" maxlength="24">' +
+      '<div id="badge-msg" class="hint" style="min-height:20px"></div>' +
+      '<button class="btn gold wide" id="badge-add">ضيفي الشارة</button>';
+    sec.appendChild(card);
+    const codeInp = card.querySelector("#badge-code");
+    const labelInp = card.querySelector("#badge-label");
+    codeInp.oninput = () => {
+      const pos = codeInp.selectionStart;
+      codeInp.value = codeInp.value.toUpperCase();
+      try { codeInp.setSelectionRange(pos, pos); } catch (e) {}
+    };
+    card.querySelector("#badge-add").onclick = () => {
+      const code = codeInp.value.trim().toUpperCase();
+      const label = labelInp.value.trim();
+      const m = card.querySelector("#badge-msg");
+      if (!BADGE_RE.test(code)) { m.className = "hint err"; m.textContent = "الكود لازم يكون بالشكل MW-XXXX-XXXX."; return; }
+      if (!label) { m.className = "hint err"; m.textContent = "اكتبي نص الشارة — النص الفاضي معناه مفيش شارة."; return; }
+      const b = badgesObj(true);
+      if (b[code] && !confirm("اللاعب ده ليه شارة بالفعل. أغيرها؟")) return;
+      b[code] = label;
+      codeInp.value = ""; labelInp.value = "";
+      m.className = "good"; m.textContent = "اتضافت ✓ — دوسي حفظ عشان توصل للعبة.";
+      renderBadges(); markDirty();
+    };
+    renderBadges();
+  }
+
   /* ---------- 8) إقلاع مضمون حتى لو التحميل سبق التحسينات ---------- */
   let booted = false, draftOffered = false;
   function bootV2() {
@@ -2864,6 +2952,7 @@ let NAV_FROM_POP = false;
     setTimeout(() => { try { if ($("sub")) $("sub").textContent = "لوحة التحكم · جيت هاب"; } catch (e) {} }, 900);
     try { if (!draftOffered) { draftOffered = true; offerDraft(); } } catch (e) {}
     try { addReservedCard(); } catch (e) {}
+    try { addBadgesCard(); } catch (e) {}
     try { addSkinSkillsSection(); } catch (e) {}
     try { renderSkinSkills(); } catch (e) {}
     try { loadActivity(); } catch (e) {}
