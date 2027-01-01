@@ -1,12 +1,6 @@
 {
  "version": 1,
  "codes": [
-  {
-   "code": "ZZTEST9",
-   "type": "coins",
-   "uses": 1,
-   "amount": 100
-  },
   "M1000MK",
   "MRG909",
   "MRHAk",
