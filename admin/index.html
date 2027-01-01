@@ -2205,7 +2205,7 @@ let NAV_FROM_POP = false;
   let codeQuery = "";
   function typeLabel(t) { const f = TYPES.filter((x) => x[0] === String(t))[0]; return f ? f[1] : String(t || "—"); }
   function rewardText(c) {
-    if (!codeIsObj(c)) { const g = legacyGuess(codeText(c)); return "جايزته جوه اللعبة · " + (g ? g.label : ""); }
+    if (!codeIsObj(c)) return "جايزته جوه اللعبة";
     const t = String(c.type || "");
     if (t === "coins") return num(c.amount) + " عملة";
     if (t === "skill") return "مهارة · " + (c.id || "—");
