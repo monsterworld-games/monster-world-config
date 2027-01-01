@@ -1963,6 +1963,8 @@ let NAV_FROM_POP = false;
   const TOKEN_PAGE = "https://github.com/settings/tokens/new?scopes=public_repo&description=Monster%20World%20admin%20panel";
   const LS_LAST = "mw_panel_last_save";
   const LS_DRAFT = "mw_panel_draft_v1";
+  let pendingDraft = null;
+  try { pendingDraft = JSON.parse(localStorage.getItem(LS_DRAFT) || "null"); } catch (e) { pendingDraft = null; }
 
   /* ---------- 1) شريط الحالة ---------- */
   function chipState(ok) {
@@ -2299,17 +2301,21 @@ let NAV_FROM_POP = false;
   }
 
   /* ---------- 6) مسودة محلية ---------- */
+  let draftChecked = false;
   const _markDirty = markDirty;
   markDirty = function () {
     _markDirty();
     try {
-      if (S.loaded && changedFiles().length) localStorage.setItem(LS_DRAFT, JSON.stringify({ at: Date.now(), work: S.work }));
-      else localStorage.removeItem(LS_DRAFT);
+      if (!S.loaded) return;
+      if (changedFiles().length) localStorage.setItem(LS_DRAFT, JSON.stringify({ at: Date.now(), work: S.work }));
+      else if (draftChecked) localStorage.removeItem(LS_DRAFT);
     } catch (e) {}
   };
   function offerDraft() {
-    let d = null;
-    try { d = JSON.parse(localStorage.getItem(LS_DRAFT) || "null"); } catch (e) {}
+    if (draftChecked) return;
+    draftChecked = true;
+    let d = pendingDraft;
+    if (!d) { try { d = JSON.parse(localStorage.getItem(LS_DRAFT) || "null"); } catch (e) {} }
     if (!d || !d.work || !S.loaded) return;
     const same = JSON.stringify(d.work) === JSON.stringify(S.base);
     if (same) { try { localStorage.removeItem(LS_DRAFT); } catch (e) {} return; }
