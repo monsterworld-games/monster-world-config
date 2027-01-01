@@ -115,7 +115,7 @@ a{color:#8fb6ff}
 /* ===== كروت ===== */
 .card{position:relative;background:var(--card);border:1px solid rgba(255,255,255,.075);
   border-radius:var(--r);padding:var(--pad);margin:0 0 12px;box-shadow:var(--glow);
-  backdrop-filter:blur(6px);animation:fadeUp .28s ease both}
+  backdrop-filter:blur(6px)}
 .card::before{content:"";position:absolute;inset-inline:14px;top:0;height:1px;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -198,7 +198,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .sheet .box{background:linear-gradient(180deg,#141d33,#0c1322);border:1px solid rgba(255,255,255,.1);
   border-radius:26px 26px 0 0;width:100%;max-width:780px;max-height:90vh;overflow:auto;
-  padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:up .26s cubic-bezier(.2,.8,.2,1) both;
+  padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:up .26s cubic-bezier(.2,.8,.2,1);
   box-shadow:0 -20px 60px -20px #000}
 @keyframes up{from{transform:translateY(22px);opacity:.6}to{transform:none;opacity:1}}
 .sheet .box::before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:rgba(255,255,255,.2);margin:2px auto 12px}
@@ -234,7 +234,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
 #toast{position:fixed;inset-inline:14px;bottom:96px;z-index:70;background:linear-gradient(180deg,#243252,#1a2440);
   border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;font-size:13px;font-weight:800;
   color:#eef2ff;box-shadow:0 18px 40px -14px #000;display:none;max-width:520px;margin:0 auto;text-align:center}
-#toast.on{display:block;animation:up .22s ease both}
+#toast.on{display:block;animation:up .22s ease}
 .err{color:var(--bad)}
 .err.soft{color:#ffcf8a}
 
