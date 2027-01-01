@@ -103,6 +103,7 @@ a{color:#8fb6ff}
   .hero h1{font-size:30px}.hero-in{padding:26px 24px}
   .home{padding-top:20px}
 }
+@media (max-width:360px){.kicker{letter-spacing:1.4px;font-size:9.5px}}
 @media (max-width:430px){.hero h1{font-size:21px}.tile{min-height:108px;padding:12px 11px 11px}.tile .t{font-size:14px}}
 .foot{margin:16px 2px 8px;font-size:11.5px;color:var(--muted);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 
@@ -271,9 +272,9 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
           <feGaussianBlur stdDeviation="4"/>
         </filter>
       </defs>
-      <circle cx="330" cy="126" r="44" fill="url(#g-moon)" opacity=".9"/>
-      <circle cx="330" cy="126" r="14" fill="#fff8e2" opacity=".9"/>
-      <circle cx="330" cy="126" r="20" fill="none" stroke="#ffe6ad" stroke-opacity=".3" stroke-width="1"/>
+      <circle cx="248" cy="178" r="40" fill="url(#g-moon)" opacity=".85"/>
+      <circle cx="248" cy="178" r="13" fill="#fff8e2" opacity=".85"/>
+      <circle cx="248" cy="178" r="19" fill="none" stroke="#ffe6ad" stroke-opacity=".28" stroke-width="1"/>
       <g fill="#ffffff" opacity=".55">
         <circle cx="34" cy="28" r="1.3"/><circle cx="78" cy="52" r="1"/><circle cx="120" cy="22" r="1.6"/>
         <circle cx="168" cy="46" r="1"/><circle cx="212" cy="24" r="1.2"/><circle cx="262" cy="60" r="1"/>
@@ -307,6 +308,11 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
     </div>
   </div>
   <div class="tiles" id="tiles"></div>
+  <div class="card" style="margin-top:14px">
+    <h2>آخر التغييرات</h2>
+    <p class="lead">كل حفظ بيتسجل على جيت هاب — دي آخر ٦ تغييرات.</p>
+    <div id="activity"></div>
+  </div>
   <div class="foot">
     <span>آخر حفظ: <b id="last-save">—</b></span>
     <span>·</span>
@@ -2348,6 +2354,74 @@ let NAV_FROM_POP = false;
     } catch (e) {}
   };
 
+  /* ---------- 7ب) سجل آخر التغييرات ---------- */
+  async function loadActivity() {
+    const box = $("activity"); if (!box) return;
+    box.innerHTML = '<div class="hint"><span class="spin"></span> بجيب آخر التغييرات…</div>';
+    try {
+      const r = await fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/commits?per_page=6", {
+        headers: { Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json" }, cache: "no-store"
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const arr = await r.json();
+      if (!arr.length) { box.innerHTML = '<div class="hint">مفيش تغييرات مسجلة.</div>'; return; }
+      box.innerHTML = arr.map((c) => {
+        const msg = String(c.commit && c.commit.message || "").split("\n")[0];
+        const when = new Date(c.commit.author.date).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        return '<div class="item" style="margin:7px 0;padding:11px"><div class="ttl" style="font-size:13px;white-space:normal">' + esc(msg) +
+          '</div><div class="chips"><span class="chip">' + esc(when) + '</span><span class="chip mono">' + esc(String(c.sha).slice(0, 7)) + "</span></div></div>";
+      }).join("");
+    } catch (e) {
+      box.innerHTML = '<div class="hint">مش قادر أجيب سجل التغييرات دلوقتي — يمكن المفتاح محتاج تجديد.</div>';
+    }
+  }
+
+  /* ---------- 7ج) الأسماء المحجوزة (اسم اللاعب ← كوده) ---------- */
+  function reservedObj() { S.work.gifts = S.work.gifts || {}; S.work.gifts.reserved = S.work.gifts.reserved || {}; return S.work.gifts.reserved; }
+  function renderReserved() {
+    const box = $("reserved-list"); if (!box) return;
+    box.innerHTML = "";
+    const res = reservedObj();
+    const keys = Object.keys(res);
+    if (!keys.length) box.appendChild(D("div", "hint", "مفيش أسماء محجوزة. الحجز بيخلي هدية الاسم توصل لصاحب الكود الصح بس."));
+    keys.forEach((name) => {
+      const it = D("div", "item");
+      const head = D("div", "head");
+      head.appendChild(D("div", "ttl", esc(name)));
+      const act = D("div", "act");
+      const del = D("button", "btn sm danger", "مسح");
+      del.onclick = () => { delete res[name]; renderReserved(); markDirty(); };
+      act.appendChild(del); head.appendChild(act); box.appendChild(head);
+      box.appendChild(D("div", "mono", esc(String(res[name]))));
+    });
+  }
+  function addReservedCard() {
+    const sec = $("sec-gifts"); if (!sec || $("reserved-card")) return;
+    const card = D("div", "card");
+    card.id = "reserved-card";
+    card.innerHTML = '<h2>أسماء محجوزة</h2><p class="lead">اربط اسم اللاعب بكوده، فأي هدية بالاسم تروح له هو بس — مش لأي حد يكتب نفس الاسم.</p>' +
+      '<div id="reserved-list"></div>' +
+      '<label>اسم اللاعب</label><input type="text" id="res-name" placeholder="مثال: أحمد">' +
+      '<label>كوده</label><input type="text" id="res-code" dir="ltr" placeholder="MW-XXXX-XXXX">' +
+      '<div id="res-msg" class="hint" style="min-height:20px"></div>' +
+      '<button class="btn gold wide" id="res-add">احجز الاسم</button>';
+    sec.appendChild(card);
+    card.querySelector("#res-add").onclick = () => {
+      const nm = card.querySelector("#res-name").value.trim();
+      const cd = card.querySelector("#res-code").value.trim().toUpperCase();
+      const m = card.querySelector("#res-msg");
+      if (!nm) { m.className = "hint err"; m.textContent = "اكتب اسم اللاعب."; return; }
+      if (!/^MW-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(cd)) { m.className = "hint err"; m.textContent = "الكود شكله MW-XXXX-XXXX."; return; }
+      const res = reservedObj();
+      if (res[nm] && !confirm("الاسم ده محجوز بالفعل لكود تاني. أغيّره؟")) return;
+      res[nm] = cd;
+      card.querySelector("#res-name").value = ""; card.querySelector("#res-code").value = "";
+      m.className = "good"; m.textContent = "اتحجز ✓ — دوس حفظ عشان يوصل للعبة.";
+      renderReserved(); markDirty();
+    };
+    renderReserved();
+  }
+
   /* ---------- 8) إقلاع مضمون حتى لو التحميل سبق التحسينات ---------- */
   let booted = false, draftOffered = false;
   function bootV2() {
@@ -2358,6 +2432,8 @@ let NAV_FROM_POP = false;
     try { renderHeroStats(); } catch (e) {}
     try { if ($("sub")) $("sub").textContent = "كل حاجة في اللعبة · من الموبايل"; } catch (e) {}
     try { if (!draftOffered) { draftOffered = true; offerDraft(); } } catch (e) {}
+    try { addReservedCard(); } catch (e) {}
+    try { loadActivity(); } catch (e) {}
   }
   [0, 120, 600, 1500].forEach((ms) => setTimeout(bootV2, ms));
 
