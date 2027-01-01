@@ -607,6 +607,14 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         <div id="files-info" class="hint"></div>
         <button class="btn ghost wide" id="reload-all" style="margin-top:12px">اقرأي كل حاجة من جديد</button>
       </div>
+
+      <div class="card">
+        <h2>نسخة احتياطية على تليفونك</h2>
+        <p class="lead">قبل أي تغيير كبير، نزّلي نسخة من الأربع ملفات اللي على السيرفر دلوقتي. لو حصل حاجة، تقدري ترجعي منها.</p>
+        <div id="backup-info" class="hint"></div>
+        <button class="btn gold wide" id="backup-go" style="margin-top:12px">نزّلي النسخة الاحتياطية</button>
+        <div class="hint" id="backup-msg" style="margin-top:8px"></div>
+      </div>
     </div>
 
   </div>
@@ -1370,6 +1378,7 @@ function attachDrag(box, t, sc) {
 function renderAdv() {
   $("adv-json").value = stringify(S.work.config);
   renderPatchNow();
+  if (typeof backupSummary === "function") backupSummary();
   $("files-info").innerHTML = "config.json · gifts.json · codes.json · catalog.json · patches/<br>آخر حفظ: " +
     (S.lastCommit ? '<span class="mono">' + esc(S.lastCommit) + "</span>" : "لسه محصلش في الجلسة دي");
 }
@@ -1665,6 +1674,35 @@ $("adv-check").onclick = () => {
 };
 $("adv-reset").onclick = () => { S.work.config = clone(S.base.config); renderAll(); $("adv-msg").textContent = "رجعت لنسخة السيرفر."; };
 $("reload-all").onclick = async () => { try { await loadAll(); } catch (e) { alert("مشكلة في القراءة: " + e.message); } };
+
+function backupSummary() {
+  const box = $("backup-info"); if (!box) return;
+  if (!S.loaded) { box.textContent = ""; return; }
+  const c = S.base.config || {}, g = S.base.gifts || {}, co = S.base.codes || {}, ca = S.base.catalog || {};
+  const codes = Array.isArray(co.codes) ? co.codes.length : 0;
+  const gifts = Array.isArray(g.gifts) ? g.gifts.length : 0;
+  const prices = Object.keys(ca.prices || {}).length;
+  const ver = (c.patch_version != null ? c.patch_version : "—");
+  box.innerHTML = "هتتنزل: <b>" + codes + "</b> كود · <b>" + gifts + "</b> هدية · <b>" + prices +
+    "</b> سعر · نسخة اللعبة <b class=\"mono\">" + esc(String(ver)) + "</b>";
+}
+const backupBtn = $("backup-go");
+if (backupBtn) backupBtn.onclick = () => {
+  try {
+    if (!S.loaded) { $("backup-msg").textContent = "لسه مفيش بيانات متحمّلة."; return; }
+    const d = new Date();
+    const pad = (n) => (n < 10 ? "0" + n : "" + n);
+    const stamp = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "_" + pad(d.getHours()) + pad(d.getMinutes());
+    const payload = { saved_at: d.toISOString(), config: S.base.config, gifts: S.base.gifts, codes: S.base.codes, catalog: S.base.catalog };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "monster-world-backup-" + stamp + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+    $("backup-msg").textContent = "نزلت على تليفونك باسم monster-world-backup-" + stamp + ".json — سيبها في الملفات.";
+  } catch (e) { $("backup-msg").textContent = "مش عارف أعمل النسخة: " + e.message; }
+};
 
 
 /* ---------- الباتش ---------- */
