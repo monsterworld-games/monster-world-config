@@ -19,5 +19,10 @@
  "ui": {},
  "maintenance_notice_show": true,
  "maintenance_done_show": true,
- "maintenance_done_text": "هلا"
+ "maintenance_done_text": "هلا",
+ "data": {
+  "skin_skills": {
+   "default": "punch_frost"
+  }
+ }
 }
