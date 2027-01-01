@@ -1,0 +1,414 @@
+{
+ "version": 1,
+ "types": [
+  "coins",
+  "levels",
+  "immortal",
+  "skills_all",
+  "online",
+  "skin",
+  "skill"
+ ],
+ "codes": [
+  {
+   "code": "M1000MK",
+   "type": "coins",
+   "amount": 1000,
+   "id": "",
+   "label": "+1000 عملة",
+   "once": false
+  },
+  {
+   "code": "MRG909",
+   "type": "levels",
+   "amount": 0,
+   "id": "",
+   "label": "فتح كل المراحل",
+   "once": false
+  },
+  {
+   "code": "MRHAk",
+   "type": "immortal",
+   "amount": 0,
+   "id": "",
+   "label": "وضع الخلود",
+   "once": false
+  },
+  {
+   "code": "MRSKILLS",
+   "type": "skills_all",
+   "amount": 0,
+   "id": "",
+   "label": "كل المهارات + مهارات اليد",
+   "once": false
+  },
+  {
+   "code": "MRONLINE",
+   "type": "online",
+   "amount": 0,
+   "id": "",
+   "label": "فتح الأونلاين",
+   "once": false
+  },
+  {
+   "code": "RX78GP",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "KY09LZ",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "MN45WQ",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "PL99HT",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "VF22XA",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "BK88JD",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "QW11ER",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "ZS33DF",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "YU66IO",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "HJ77KL",
+   "type": "coins",
+   "amount": 10,
+   "id": "",
+   "label": "+10 عملات (مرة واحدة)",
+   "once": true
+  },
+  {
+   "code": "جوكر",
+   "type": "skin",
+   "amount": 0,
+   "id": "جوكر",
+   "label": "سكن جوكر (حزمة كاملة)",
+   "once": false
+  },
+  {
+   "code": "darken",
+   "type": "skin",
+   "amount": 0,
+   "id": "darken",
+   "label": "سكن darken (حزمة كاملة)",
+   "once": false
+  },
+  {
+   "code": "kaioken",
+   "type": "skin",
+   "amount": 0,
+   "id": "kaioken",
+   "label": "سكن kaioken (حزمة كاملة)",
+   "once": false
+  },
+  {
+   "code": "sk_red_vanish",
+   "type": "skill",
+   "amount": 0,
+   "id": "red_vanish",
+   "label": "مهارة red_vanish",
+   "once": false
+  },
+  {
+   "code": "sk_time_stop",
+   "type": "skill",
+   "amount": 0,
+   "id": "time_stop",
+   "label": "مهارة time_stop",
+   "once": false
+  },
+  {
+   "code": "sk_monochrome",
+   "type": "skill",
+   "amount": 0,
+   "id": "monochrome",
+   "label": "مهارة monochrome",
+   "once": false
+  },
+  {
+   "code": "sk_shadow_clones",
+   "type": "skill",
+   "amount": 0,
+   "id": "shadow_clones",
+   "label": "مهارة shadow_clones",
+   "once": false
+  },
+  {
+   "code": "sk_blaze",
+   "type": "skill",
+   "amount": 0,
+   "id": "blaze",
+   "label": "مهارة blaze",
+   "once": false
+  },
+  {
+   "code": "sk_void_rift",
+   "type": "skill",
+   "amount": 0,
+   "id": "void_rift",
+   "label": "مهارة void_rift",
+   "once": false
+  },
+  {
+   "code": "sk_slow_mo",
+   "type": "skill",
+   "amount": 0,
+   "id": "slow_mo",
+   "label": "مهارة slow_mo",
+   "once": false
+  },
+  {
+   "code": "sk_rewind",
+   "type": "skill",
+   "amount": 0,
+   "id": "rewind",
+   "label": "مهارة rewind",
+   "once": false
+  },
+  {
+   "code": "sk_phantom_strike",
+   "type": "skill",
+   "amount": 0,
+   "id": "phantom_strike",
+   "label": "مهارة phantom_strike",
+   "once": false
+  },
+  {
+   "code": "sk_frost_glide",
+   "type": "skill",
+   "amount": 0,
+   "id": "frost_glide",
+   "label": "مهارة frost_glide",
+   "once": false
+  },
+  {
+   "code": "sk_thunder_god",
+   "type": "skill",
+   "amount": 0,
+   "id": "thunder_god",
+   "label": "مهارة thunder_god",
+   "once": false
+  },
+  {
+   "code": "sk_time_domain",
+   "type": "skill",
+   "amount": 0,
+   "id": "time_domain",
+   "label": "مهارة time_domain",
+   "once": false
+  },
+  {
+   "code": "sk_instant_transmission",
+   "type": "skill",
+   "amount": 0,
+   "id": "instant_transmission",
+   "label": "مهارة instant_transmission",
+   "once": false
+  },
+  {
+   "code": "sk_comet",
+   "type": "skill",
+   "amount": 0,
+   "id": "comet",
+   "label": "مهارة comet",
+   "once": false
+  },
+  {
+   "code": "sk_beam",
+   "type": "skill",
+   "amount": 0,
+   "id": "beam",
+   "label": "مهارة beam",
+   "once": false
+  },
+  {
+   "code": "sk_spread",
+   "type": "skill",
+   "amount": 0,
+   "id": "spread",
+   "label": "مهارة spread",
+   "once": false
+  },
+  {
+   "code": "sk_wave",
+   "type": "skill",
+   "amount": 0,
+   "id": "wave",
+   "label": "مهارة wave",
+   "once": false
+  },
+  {
+   "code": "sk_giant",
+   "type": "skill",
+   "amount": 0,
+   "id": "giant",
+   "label": "مهارة giant",
+   "once": false
+  },
+  {
+   "code": "sk_twin",
+   "type": "skill",
+   "amount": 0,
+   "id": "twin",
+   "label": "مهارة twin",
+   "once": false
+  },
+  {
+   "code": "sk_homing",
+   "type": "skill",
+   "amount": 0,
+   "id": "homing",
+   "label": "مهارة homing",
+   "once": false
+  },
+  {
+   "code": "sk_dark_clone",
+   "type": "skill",
+   "amount": 0,
+   "id": "dark_clone",
+   "label": "مهارة dark_clone",
+   "once": false
+  },
+  {
+   "code": "sk_black_hole",
+   "type": "skill",
+   "amount": 0,
+   "id": "black_hole",
+   "label": "مهارة black_hole",
+   "once": false
+  },
+  {
+   "code": "sk_meteor_rain",
+   "type": "skill",
+   "amount": 0,
+   "id": "meteor_rain",
+   "label": "مهارة meteor_rain",
+   "once": false
+  },
+  {
+   "code": "sk_dragon_fist",
+   "type": "skill",
+   "amount": 0,
+   "id": "dragon_fist",
+   "label": "مهارة dragon_fist",
+   "once": false
+  },
+  {
+   "code": "sk_spirit_bomb",
+   "type": "skill",
+   "amount": 0,
+   "id": "spirit_bomb",
+   "label": "مهارة spirit_bomb",
+   "once": false
+  },
+  {
+   "code": "sk_boomerang",
+   "type": "skill",
+   "amount": 0,
+   "id": "boomerang",
+   "label": "مهارة boomerang",
+   "once": false
+  },
+  {
+   "code": "sk_nova",
+   "type": "skill",
+   "amount": 0,
+   "id": "nova",
+   "label": "مهارة nova",
+   "once": false
+  },
+  {
+   "code": "sk_pillar",
+   "type": "skill",
+   "amount": 0,
+   "id": "pillar",
+   "label": "مهارة pillar",
+   "once": false
+  },
+  {
+   "code": "sk_fire",
+   "type": "skill",
+   "amount": 0,
+   "id": "punch_fire",
+   "label": "مهارة punch_fire",
+   "once": false
+  },
+  {
+   "code": "sk_frost",
+   "type": "skill",
+   "amount": 0,
+   "id": "punch_frost",
+   "label": "مهارة punch_frost",
+   "once": false
+  },
+  {
+   "code": "sk_shadow",
+   "type": "skill",
+   "amount": 0,
+   "id": "punch_shadow",
+   "label": "مهارة punch_shadow",
+   "once": false
+  },
+  {
+   "code": "sk_gold",
+   "type": "skill",
+   "amount": 0,
+   "id": "punch_gold",
+   "label": "مهارة punch_gold",
+   "once": false
+  }
+ ]
+}
