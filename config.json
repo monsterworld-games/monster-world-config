@@ -12,5 +12,10 @@
  "patch_version": 6,
  "patch_sha256": "3621bf47aeea6d4825165344d1f763851ee02e6b89828f9cb5e4269d576ef2e0",
  "texts": {},
- "ui": {}
+ "ui": {},
+ "data": {
+  "skin_skills": {
+   "جوكر": "dragon_fist"
+  }
+ }
 }
