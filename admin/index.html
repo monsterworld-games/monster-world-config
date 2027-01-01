@@ -2863,6 +2863,16 @@ let NAV_FROM_POP = false;
   const _showSetup2 = showSetup;
   showSetup = function (msg) { _showSetup2(msg); try { decorateSetup(msg); } catch (e) {} };
 
+  /* تاريخ انتهاء الهدية كاختيار تاريخ */
+  function upgradeExpiry() {
+    const inp = $("g-exp"); if (!inp || inp.dataset.date) return;
+    inp.dataset.date = "1";
+    inp.type = "date";
+    inp.placeholder = "";
+    inp.removeAttribute("dir");
+    if (!inp.value) inp.value = "";
+  }
+
   /* اختصارات عدد العملات في نموذج الهدية */
   function addCoinPresets() {
     const inp = $("g-coins"); if (!inp || $("coin-presets")) return;
@@ -2879,6 +2889,7 @@ let NAV_FROM_POP = false;
   try { addReservedCard(); } catch (e) {}
   try { addSkinSkillsSection(); } catch (e) {}
   try { addCoinPresets(); } catch (e) {}
+  try { upgradeExpiry(); } catch (e) {}
   try { addHealthCard(); } catch (e) {}
   try { addGuideButton(); } catch (e) {}
 
