@@ -585,6 +585,7 @@ textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace
         <p class="lead">أي تغيير جوه اللعبة (كود، شاشة، صورة، سعر، مكان زر) بيتعمل بباتش، واللاعب بياخده أول ما يفتح اللعبة — من غير نسخة جديدة من المتجر.</p>
         <div class="note">الباتش مش بيغيّر اسم التطبيق ولا الأيقونة ولا الأذونات ولا مكتبة Epic — دي محتاجة نسخة جديدة من المتجر. وخلّي الباتش صغير قد ما تقدري، كل لاعب بينزّله على النت بتاعه.</div>
         <div id="patch-now" class="hint" style="margin-bottom:12px"></div>
+        <div id="patch-live" class="hint" style="margin-bottom:12px"></div>
         <input type="file" id="patch-file" accept=".pck" class="hidden">
         <button class="btn wide" id="patch-pick">اختاري ملف التحديث (.pck)</button>
         <div id="patch-info" class="hidden" style="margin-top:12px">
@@ -1746,6 +1747,9 @@ function renderPatchNow(cfg) {
     "<br>الباتش الجاي هيتنشر كنسخة <b>" + (v + 1) + "</b>.";
 }
 async function refreshPatchLive() {
+  const box = $("patch-live");
+  if (!box) return;
+  box.innerHTML = "";
   try {
     const r = await ghGet("config.json");
     if (!r) return;
@@ -1754,9 +1758,19 @@ async function refreshPatchLive() {
     const mineV = num((S.work.config || {}).patch_version, 0);
     LIVE_PATCH_V = liveV;
     renderPatchNow(fresh);
-    const box = $("patch-now");
-    if (box && liveV !== mineV) {
-      box.innerHTML += '<br><span style="color:var(--gold)">على السيرفر فيه نسخة أحدث (' + liveV + "). اضغطي «اقرأي كل حاجة من جديد» تحت قبل ما تنشري باتش، عشان الرقم ما يتكررش.</span>";
+    if (liveV !== mineV) {
+      box.innerHTML += '<span style="color:var(--gold)">على السيرفر فيه نسخة أحدث (' + liveV + "). اضغطي «اقرأي كل حاجة من جديد» قبل ما تنشري باتش، عشان الرقم ما يتكررش.</span><br>";
+    }
+    if (fresh.patch_url) {
+      try {
+        const hr = await fetch(String(fresh.patch_url) + "?cb=" + Date.now(), { cache: "no-store" });
+        const sz = hr.headers.get("content-length");
+        box.innerHTML += hr.ok
+          ? '<span style="color:#34d399">ملف الباتش موجود على النت' + (sz ? " (" + Math.round(Number(sz) / 1024) + " كيلو)" : "") + " ✓</span>"
+          : '<span style="color:#fb7185">ملف الباتش اللي في الرابط مش موجود على النت (' + hr.status + ") — اللاعبين مش هياخدوا التحديث.</span>";
+      } catch (e) {
+        box.innerHTML += '<span style="color:#fb7185">مش عارف أوصل لملف الباتش على النت.</span>';
+      }
     }
   } catch (e) {}
 }
