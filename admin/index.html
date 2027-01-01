@@ -2513,6 +2513,59 @@ let NAV_FROM_POP = false;
     ICON.skills = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg>';
   } catch (e) {}
 
+  /* ---------- 6ج) فحص سريع ---------- */
+  async function runHealth() {
+    const box = $("health-list"); if (!box) return;
+    const rows = [];
+    const put = (ok, label, detail) => rows.push({ ok, label, detail });
+    box.innerHTML = '<div class="hint"><span class="spin"></span> بفحص…</div>';
+    // 1) المفتاح
+    try {
+      const u = await whoami(TOKEN);
+      put(true, "المفتاح", "شغال — " + u.login);
+    } catch (e) {
+      put(false, "المفتاح", String(e.message) === "TOKEN_BAD" ? "منتهي أو مرفوض — اعمل واحد جديد" : "مش قادر أتأكد: " + e.message);
+    }
+    // 2) الملفات
+    const counts = {};
+    for (const f of ["config", "gifts", "codes", "catalog"]) {
+      try {
+        const r = await ghGet(f + ".json");
+        const o = r ? JSON.parse(r.text || "{}") : {};
+        counts[f] = o;
+      } catch (e) { counts[f] = null; }
+    }
+    put(!!counts.config && !!counts.codes, "الملفات", counts.config && counts.codes ? "أربعة ملفات بتتقرا صح" : "فيه ملف مش بيتقرا");
+    // 3) الأكواد
+    try {
+      const arr = (counts.codes && counts.codes.codes) || [];
+      const seen = {}; let bad = 0;
+      arr.forEach((c) => { const k = codeText(c).trim().toUpperCase(); if (!k) { bad++; return; } if (seen[k]) bad++; else seen[k] = 1; });
+      put(bad === 0, "الأكواد", arr.length + " كود" + (bad ? " — فيهم " + bad + " مشكلة" : " — كلهم سليمين"));
+    } catch (e) { put(false, "الأكواد", "مش قادر أفحصهم"); }
+    // 4) الموقع الحي
+    try {
+      const r = await fetch(PAGES + "config.json?cb=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const live = await r.json();
+      const same = num(live.patch_version) === num(counts.config && counts.config.patch_version);
+      put(same, "الموقع الحي", same ? "شغال — باتش " + num(live.patch_version) : "الباتش الحي " + num(live.patch_version) + " والمحلي " + num(counts.config && counts.config.patch_version));
+    } catch (e) { put(false, "الموقع الحي", "مش بيرد دلوقتي (" + e.message + ")"); }
+    box.innerHTML = rows.map((r) =>
+      '<div class="item" style="margin:7px 0;padding:11px"><div class="head"><div class="ttl" style="font-size:13.5px">' +
+      esc(r.label) + '</div><div class="act"><span class="chip ' + (r.ok ? "ok" : "off") + '">' + (r.ok ? "سليم" : "محتاج نظرة") +
+      "</span></div></div><div class='hint' style='margin-top:2px'>" + esc(r.detail) + "</div></div>").join("");
+  }
+  function addHealthCard() {
+    const home = $("tabs"); if (!home || $("health-card")) return;
+    const card = D("div", "card"); card.id = "health-card";
+    card.innerHTML = '<h2>فحص سريع</h2><p class="lead">بنتأكد إن المفتاح شغال والملفات سليمة والموقع الحي بيقرا نفس الباتش.</p>' +
+      '<div id="health-list"></div><button class="btn ghost wide" id="health-run" style="margin-top:8px">افحص دلوقتي</button>';
+    const foot = home.querySelector(".foot");
+    if (foot) home.insertBefore(card, foot); else home.appendChild(card);
+    card.querySelector("#health-run").onclick = () => { runHealth(); };
+  }
+
   /* ---------- 7أ) تحقق قبل الحفظ ---------- */
   function validateWork() {
     const out = [];
@@ -2720,6 +2773,7 @@ let NAV_FROM_POP = false;
   try { addReservedCard(); } catch (e) {}
   try { addSkinSkillsSection(); } catch (e) {}
   try { addCoinPresets(); } catch (e) {}
+  try { addHealthCard(); } catch (e) {}
 
   /* ---------- 9) شبكة أمان للأخطاء ---------- */
   window.addEventListener("error", function (ev) {
