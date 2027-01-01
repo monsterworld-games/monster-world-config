@@ -1,14 +1,14 @@
 {
  "min_version": 1,
  "latest_version": 1,
- "locked": false,
+ "locked": true,
  "online_locked": false,
  "message": "ساعتين وهخلص",
  "update_url": "",
  "announcement": "الصيانه",
  "maintenance_at": "",
- "maintenance_note": "بنصلح اللعبه",
- "maintenance_minutes": 0,
+ "maintenance_note": "اللعبه هترجع بنحل جلتش جديد",
+ "maintenance_minutes": 60,
  "maintenance_notice": true,
  "maintenance_lead_minutes": 2,
  "net_debug": false,
@@ -16,5 +16,8 @@
  "patch_version": 20,
  "patch_sha256": "9666d02aa9573b4564605d6354d9d0413adbe40f97b6d454cf1a66e7b0b22dbc",
  "texts": {},
- "ui": {}
+ "ui": {},
+ "maintenance_notice_show": true,
+ "maintenance_done_show": true,
+ "maintenance_done_text": "هلا"
 }
