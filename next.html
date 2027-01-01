@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<!-- panel build 2027-01-01 hunt-fix -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>لوحة تحكم مونستر وورلد</title>
+<style>
+:root{
+  --bg:#0a0e1c; --bg2:#0e1424; --card:#141b2e; --card2:#1b2338; --line:#28324e;
+  --gold:#ffcf5a; --gold2:#f5a524; --ink:#1a1200;
+  --text:#eef1fb; --muted:#98a2c0; --ok:#38d07f; --bad:#ff6b6b; --blue:#6ea8ff;
+  --r:18px; --pad:16px; --tap:52px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.65}
+body{padding-bottom:104px;overscroll-behavior-y:contain}
+h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.2px}
+h2{font-size:18px;margin:0 0 12px;font-weight:800}
+p{margin:6px 0}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:30;background:rgba(10,14,28,.96);backdrop-filter:blur(8px);
+  padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:64px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(160deg,var(--gold),var(--gold2));
+  display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:21px;flex:0 0 auto}
+.top>div:nth-child(2){min-width:0;flex:1 1 auto}
+.top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{color:var(--muted);font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){
+  .top{padding:10px 12px;gap:8px;min-height:56px}
+  .logo{width:36px;height:36px;border-radius:12px;font-size:18px}
+  .top h1{font-size:15px}
+  .top .sub{font-size:11px}
+  .pill{font-size:11px;padding:5px 9px}
+}
+.pill{margin-inline-start:auto;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.pill.on{color:#06210f;background:var(--ok);border-color:var(--ok);font-weight:800}
+.pill.bad{color:#2a0000;background:var(--bad);border-color:var(--bad);font-weight:800}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;position:sticky;top:64px;z-index:25;
+  background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  color:var(--muted);font-size:14.5px;font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.tab.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.wrap{padding:16px;max-width:780px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);margin:0 0 12px}
+.card>.lead{color:var(--muted);font-size:13.5px;margin:-4px 0 14px}
+.hint{color:var(--muted);font-size:13.5px}
+.note{background:#241a08;border:1px solid #6a4a12;color:#ffd79a;border-radius:14px;padding:12px 14px;font-size:13.5px;margin:12px 0}
+.good{background:#0d2a1c;border:1px solid #1e6b45;color:#a9f0c9;border-radius:14px;padding:12px 14px;font-size:13.5px;margin:12px 0}
+label{display:block;font-size:13.5px;color:var(--muted);margin:14px 0 7px;font-weight:700}
+input,textarea,select{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);
+  border-radius:14px;padding:14px;font-size:16px;font-family:inherit;min-height:var(--tap);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;line-height:1.6}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:16px;
+  padding:14px 18px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;background:var(--card2);
+  color:var(--text);min-height:var(--tap);text-decoration:none}
+.btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--ink)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.btn.sm{padding:9px 14px;font-size:13.5px;border-radius:12px;min-height:40px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45}
+.btn.danger{background:#2a1114;border:1px solid #6b2027;color:#ff9c9c}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card2);
+  border:1px solid var(--line);border-radius:16px;padding:14px;min-height:var(--tap)}
+.switch b{font-size:15.5px;font-weight:800}
+.tgl{width:62px;height:36px;border-radius:999px;background:#39406a;position:relative;flex:0 0 auto;transition:.18s;border:none;cursor:pointer}
+.tgl::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:30px;height:30px;border-radius:50%;background:#fff;transition:.18s}
+.tgl.on{background:var(--ok)}
+.tgl.on::after{inset-inline-start:29px}
+.sec{display:none}
+.sec.on{display:block}
+.item{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.item .head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.item .head .ttl{font-weight:800;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .head .act{margin-inline-start:auto;display:flex;gap:8px;flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#0f1729;
+  border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.chip.ok{color:#a9f0c9;border-color:#1e6b45;background:#0d2a1c}
+.chip.off{color:#ffb4b4;border-color:#6b2027;background:#2a1114}
+.chip.gold{color:#ffd79a;border-color:#6a4a12;background:#241a08}
+.mono{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(10,14,28,.97);backdrop-filter:blur(8px);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.bar .in{max-width:780px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.bar .cnt{font-size:13px;color:var(--gold);flex:1;font-weight:700}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(3,6,14,.75);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .box{background:var(--card);border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-width:780px;
+  max-height:88vh;overflow:auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.diff{font-size:14px;margin:10px 0;padding:12px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.diff .k{color:var(--gold);font-weight:800;font-size:13.5px;margin-bottom:6px}
+.diff .line{margin-top:6px}
+.diff .old{color:var(--bad);text-decoration:line-through;margin-inline-end:8px}
+.diff .new{color:var(--ok);font-weight:800}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+/* محرر السحب */
+.frameWrap{position:relative;width:100%;aspect-ratio:2400/1080;background:
+  radial-gradient(circle at 30% 20%,#131c31,#0b1120 70%);border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
+.frameWrap .grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);background-size:8.333% 8.333%}
+.frameWrap .tag{position:absolute;top:8px;inset-inline-start:10px;font-size:11.5px;color:var(--muted);background:rgba(0,0,0,.35);padding:3px 8px;border-radius:8px}
+.el{position:absolute;border:2px solid var(--gold);background:rgba(255,207,90,.16);border-radius:10px;
+  display:grid;place-items:center;font-size:12px;font-weight:800;color:#ffe6a8;cursor:grab;touch-action:none;user-select:none;
+  padding:2px;text-align:center;line-height:1.15;overflow:hidden}
+.el:active{cursor:grabbing}
+.el.sel{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.readout{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.readout .v{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted)}
+.readout .v b{color:var(--text);font-weight:800}
+#toast{position:fixed;inset-inline:16px;bottom:96px;z-index:70;background:#1d2740;border:1px solid var(--gold);
+  color:#ffe6a8;padding:14px 16px;border-radius:16px;text-align:center;font-weight:800;font-size:15px;
+  opacity:0;transform:translateY(8px);transition:.18s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+.skel{background:linear-gradient(90deg,#141b2e 25%,#1b2338 37%,#141b2e 63%);background-size:400% 100%;
+  animation:sh 1.2s ease-in-out infinite;border-radius:14px;height:88px;margin:10px 0}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+
+/* ---------- تمريرة التصميم ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);margin:0 0 14px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
+.card h2{font-size:19px;margin:0 0 6px;line-height:1.35}
+.card .lead{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 14px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card2);color:var(--text)}
+.btn.gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:38px;padding:0 12px;font-size:13.5px;border-radius:10px}
+.btn.wide{width:100%}
+.item{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.item .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item .ttl{font-weight:700;font-size:15px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12.5px;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.chip.gold{color:var(--gold);border-color:rgba(255,207,90,.35)}
+.chip.ok{color:var(--ok);border-color:rgba(56,208,127,.35)}
+.chip.off{opacity:.75}
+.seg{display:flex;gap:8px;margin:8px 0 2px}
+.seg .btn{flex:1}
+.seg .btn.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.hint{color:var(--muted);font-size:13.5px;line-height:1.7}
+#code-list,#gift-list,#price-list,#hand-list,#level-list,#daily-box{min-height:120px}
+#level-list input,#daily-box input{margin-bottom:10px}
+/* هيكل تحميل بدل شاشة فاضية */
+#skeleton{display:grid;gap:14px;padding:16px;max-width:760px;margin:0 auto}
+.sk{height:118px;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,var(--card2) 50%,var(--card) 70%);background-size:200% 100%;animation:skp 1.1s ease-in-out infinite}
+@keyframes skp{0%{background-position:180% 0}100%{background-position:-20% 0}}
+@media (max-width:520px){.card{padding:14px}.item{padding:11px 12px}.btn{font-size:14.5px}.seg .btn{min-height:46px}}
+
+/* ---------- تمريرة الصقل ---------- */
+:root{
+  --fs-xs:12.5px; --fs-sm:13.5px; --fs-md:15px; --fs-lg:17px; --fs-xl:21px; --fs-2xl:26px;
+  --sp-1:6px; --sp-2:10px; --sp-3:14px; --sp-4:18px; --sp-5:24px;
+  --font-ar:"SF Arabic","SF Pro Text",-apple-system,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+html,body{font-family:var(--font-ar);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.65}
+body{font-size:var(--fs-md)}
+h1{font-size:var(--fs-xl);line-height:1.3;margin:0}
+h2{font-size:var(--fs-lg);line-height:1.4}
+p,label,.hint,.lead{line-height:1.7}
+.mono{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+input[type=number]{font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.card{padding:var(--sp-4)}
+.card + .card{margin-top:var(--sp-3)}
+.card h2 + .lead{margin-top:var(--sp-1)}
+.item{padding:var(--sp-3)}
+.item .ttl{font-size:var(--fs-md)}
+.chip{font-size:var(--fs-xs);line-height:1.5}
+label{font-size:var(--fs-sm);margin:var(--sp-3) 0 var(--sp-1)}
+input,select,textarea{font-size:var(--fs-md);border-radius:12px;transition:border-color .15s ease,box-shadow .15s ease}
+input:hover,select:hover{border-color:#33415f}
+.btn{transition:background .15s ease,border-color .15s ease,transform .07s ease,opacity .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.gold:hover{background:#ffd97a}
+.btn.sm{min-height:40px}
+.tab{transition:background .15s ease,color .15s ease,border-color .15s ease;font-size:var(--fs-sm)}
+.seg .btn{font-size:var(--fs-md)}
+.note{line-height:1.7}
+.diff .line{padding:4px 0;line-height:1.6}
+#toast{transition:opacity .18s ease,transform .18s ease}
+input.bad{border-color:#e0554f!important;box-shadow:0 0 0 2px rgba(224,85,79,.18)}
+.err.soft{color:#e6b34d}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+@media (max-width:430px){
+  :root{--pad:14px}
+  h1{font-size:19px}
+  .card{padding:var(--sp-3)}
+  .btn{min-height:46px}
+  .chips{gap:5px}
+  .tab{padding:9px 13px}
+}
+
+/* ---------- الشكل الجديد: أقسام ---------- */
+.home{padding:18px 16px 8px;max-width:1000px;margin:0 auto}
+.hero h1{font-size:24px;line-height:1.3;margin:0 0 6px}
+.hero p{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.7}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:16px 14px;border-radius:18px;background:var(--card);
+  border:1px solid var(--line);cursor:pointer;transition:transform .08s ease,border-color .15s ease,background .15s ease;min-height:104px;justify-content:center}
+.tile:active{transform:translateY(1px)}
+.tile:hover{border-color:#3a4a6b;background:var(--card2)}
+.tile .t{font-size:16px;font-weight:700;color:var(--text)}
+.tile .d{font-size:12.5px;color:var(--muted);line-height:1.5}
+.tile .ic{font-size:20px;line-height:1}
+.crumb{display:flex;align-items:center;gap:10px;padding:12px 16px 0;max-width:1000px;margin:0 auto}
+.crumb #crumb-title{font-size:15px;font-weight:700;color:var(--muted)}
+@media (min-width:700px){
+  .tiles{grid-template-columns:repeat(3,1fr);gap:14px}
+  .hero h1{font-size:28px}
+  .home{padding-top:24px}
+}
+@media (max-width:430px){.hero h1{font-size:20px}.tile{min-height:96px;padding:14px 12px}.tile .t{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">م</div>
+  <div>
+    <h1>لوحة تحكم مونستر وورلد</h1>
+    <div class="sub" id="sub">كل حاجة في اللعبة من الموبايل</div>
+  </div>
+  <div class="pill" id="status">بتحمّل…</div>
+</div>
+
+<div class="home hidden" id="tabs">
+  <div class="hero">
+    <h1>لوحة تحكم مونستر وورلد</h1>
+    <p>كل حاجة في اللعبة من الموبايل. اختاري القسم اللي عايزاه.</p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</div>
+
+<div id="skeleton" class="hidden"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+
+<div class="wrap">
+
+  <div class="card" id="setup-card">
+    <h2>ابدأي من هنا</h2>
+    <p class="hint">المفتاح ده بيسمح للصفحة تحفظ تغييراتك في اللعبة على جيت هاب، وهو زي كلمة سر لحسابك هناك — بيتحفظ على تليفونك بس، ومش بيتبعت لأي مكان تاني.</p>
+    <div class="note">
+      <b>٣ خطوات وخلاص:</b><br>
+      ١) دوسي على الزرار اللي تحت. لو مش مسجّلة دخول في جيت هاب، سجّلي الأول وهترجعي لنفس الصفحة لوحدها.<br>
+      ٢) في الصفحة اللي هتفتح: اختاري <b>Expiration = 30 days</b>، وتأكدي إن <b>public_repo</b> معلّم، وبعدين دوسي <b>Generate token</b>.<br>
+      ٣) انسخي المفتاح اللي هيظهر (بيظهر مرة واحدة بس) والصقيه في الخانة تحت، وبعدين دوسي «حفظ وابدأي».
+    </div>
+    <p class="hint">تقدري في أي وقت تمسحي المفتاح من جيت هاب وتعملي واحد جديد — اللعبة نفسها مش هتتأثر.</p>
+    <a class="btn gold wide" id="key-link" href="#" target="_blank" rel="noopener" style="margin-top:8px">افتحي صفحة المفتاح في جيت هاب</a>
+    <label>المفتاح (يبدأ بـ ghp_)</label>
+    <input type="password" id="setup-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
+    <button class="btn gold wide" id="setup-save" style="margin-top:12px">حفظ وابدأي</button>
+    <div id="setup-msg" class="hint" style="margin-top:8px"></div>
+  </div>
+
+    <div class="crumb hidden" id="crumb">
+    <button class="btn sm ghost" id="back">‹ الأقسام</button>
+    <span id="crumb-title"></span>
+  </div>
+
+<div id="sections" class="hidden">
+
+    <div class="sec on" id="sec-main">
+      <div class="card">
+        <h2>الصيانة</h2>
+        <p class="lead">بتقفل اللعبة على كل اللاعبين وتطلّع اللي جوه المراحل للشاشة الرئيسية.</p>
+        <button class="btn gold wide" id="btn-locked">فعّل الصيانة</button>
+        <label>ميعاد الصيانة (بتوقيت مصر)</label>
+        <input type="datetime-local" id="in-maint-at">
+        <div class="row" style="margin-top:10px">
+          <button class="btn ghost sm" id="maint-clear">امسحي الميعاد</button>
+          <button class="btn ghost sm" id="maint-2min">بعد دقيقتين</button>
+        </div>
+        <label>كلام يظهر للاعب</label>
+        <input type="text" id="in-maint-note" placeholder="مثال: هرجعها في أقرب وقت">
+        <div class="note" id="maint-explain"></div>
+      </div>
+
+      <div class="card">
+        <h2>إعلان ورسالة</h2>
+        <p class="lead">الإعلان شريط فوق الشاشة الرئيسية. الرسالة تظهر مع شاشة الصيانة أو التحديث.</p>
+        <label>الإعلان</label>
+        <input type="text" id="in-announce" placeholder="مثال: خصم ٥٠٪ النهاردة">
+        <label>الرسالة</label>
+        <input type="text" id="in-message" placeholder="مثال: بنصلّح حاجة صغيرة ونرجع">
+      </div>
+
+      <button class="btn ghost wide" id="more-main" style="margin-bottom:14px">إعدادات نادرة (تحديث إجباري، اللعب الجماعي، المفتاح)</button>
+      <div id="main-more" class="hidden">
+      <div class="card">
+        <h2>تحديث إجباري</h2>
+        <p class="lead">لو «أقل نسخة تقبلها اللعبة» أكبر من نسخة اللاعب، اللعبة تطلب منه يحدّث وميفتحش.</p>
+        <div class="row">
+          <div><label>أقل نسخة مسموحة</label><input type="number" id="in-minver" min="0" step="1"></div>
+          <div><label>آخر نسخة نزلت</label><input type="number" id="in-latver" min="0" step="1"></div>
+        </div>
+        <label>لينك التحديث في المتجر</label>
+        <input type="text" id="in-upurl" placeholder="https://play.google.com/store/apps/details?id=..." dir="ltr">
+      </div>
+
+      <div class="card">
+        <h2>قفل اللعب الجماعي</h2>
+        <p class="lead">بيقفل اللعب مع الناس بس، واللعب العادي بيفضل شغال.</p>
+        <button class="btn ghost wide" id="btn-online">أوقف الأونلاين</button>
+      </div>
+
+      <div class="card">
+        <h2>مفتاح الحفظ</h2>
+        <p class="lead">ده اللي بيخلي اللوحة تحفظ. محفوظ على التليفون ده بس.</p>
+        <button class="btn danger wide" id="key-forget">امسحي المفتاح من التليفون</button>
+        <label>مفتاح جديد</label>
+        <input type="password" id="new-key" placeholder="ghp_..." autocomplete="off" spellcheck="false" dir="ltr">
+        <button class="btn gold wide" id="key-change" style="margin-top:10px">تغيير المفتاح</button>
+        <div id="key-msg" class="hint" style="margin-top:8px"></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sec" id="sec-gifts">
+      <div class="card">
+        <h2>ابعتي هدية</h2>
+        <p class="lead">اختاري الأول لمين، وبعدين إيه اللي بياخده. اللاعب بيشوفها في صندوق الرسايل أول ما يفتح اللعبة — مش فورًا.</p>
+        <div class="seg" id="gift-mode">
+          <button class="btn on" data-mode="one">للاعب واحد</button>
+          <button class="btn" data-mode="all">لكل اللاعبين</button>
+        </div>
+        <div id="gift-one">
+          <label>كود اللاعب</label>
+          <input type="text" id="g-code" dir="ltr" placeholder="MW-XXXX-XXXX">
+        </div>
+        <div id="gift-all" class="hidden">
+          <div class="note">هدية واحدة لكل اللاعبين — مش قايمة أسماء. أي لاعب يفتح اللعبة هيلاقيها في صندوق الرسايل وياخدها مرة واحدة.</div>
+        </div>
+        <label>عملات</label>
+        <input type="number" id="g-coins" min="0" placeholder="0">
+        <button class="btn ghost wide" id="more-gift" style="margin-top:6px">خيارات زيادة (اسم، سكن، مهارة، رسالة، آخر يوم)</button>
+        <div id="gift-more" class="hidden">
+          <label>اسم اللاعب (اختياري)</label>
+          <input type="text" id="g-name" placeholder="اسم يظهر في الرسالة">
+          <label>سكنات (اختياري، بينهم فاصلة)</label>
+          <input type="text" id="g-skins" dir="ltr" placeholder="kaioken, joker">
+          <label>مهارات (اختياري، بينهم فاصلة)</label>
+          <input type="text" id="g-skills" dir="ltr" placeholder="nova, beam">
+          <label>رسالة تظهر مع الهدية (اختياري)</label>
+          <input type="text" id="g-msg" placeholder="كل سنة وأنت طيب">
+          <label>آخر يوم للهدية (اختياري)</label>
+          <input type="text" id="g-exp" dir="ltr" placeholder="2027-01-10">
+        </div>
+        <div id="g-err" class="hint" style="color:var(--bad);min-height:22px"></div>
+        <button class="btn gold wide" id="g-add">ضيفي الهدية للقايمة</button>
+      </div>
+      <div class="card">
+        <h2>الهدايا اللي هتتبعت</h2>
+        <p class="lead">دي اللي هتتحفظ لما تدوسي حفظ. مسح أي واحدة هنا بيشيلها من الملف.</p>
+        <div id="gift-list" style="min-height:140px"></div>
+      </div>
+    </div>
+
+    <div class="sec" id="sec-codes">
+      <div class="card">
+        <h2>الأكواد</h2>
+        <p class="lead">اللي هنا شغال، واللي مش هنا مرفوض. كل كود مرة واحدة على كل تليفون.</p>
+        <div class="note">كود <b class="mono">M1000MK</b> لوحده اللي بيدي <b>1000 عملة</b>. لو شلتيه، اللي خدها بتتخصم منه.</div>
+        <div id="code-list"></div>
+        <div class="row" style="margin-top:12px">
+          <input type="text" id="code-new" placeholder="كود جديد" dir="ltr">
+          <button class="btn gold" id="code-add" style="flex:0 0 auto">ضيفي</button>
+        </div>
+        <div class="hint" id="code-note"></div>
+      </div>
+    </div>
+
+    <div class="sec" id="sec-shop">
+      <div class="card">
+        <h2>أسعار المتجر</h2>
+        <p class="lead">اسم العنصر زي ما هو في اللعبة، وجنبه سعره بالعملات.</p>
+        <div id="price-list"></div>
+        <button class="btn wide" id="price-add">+ ضيفي سعر</button>
+      </div>
+      <div class="card">
+        <h2>إظهار وإخفاء العناصر</h2>
+        <p class="lead">العنصر اللي في «مخفي» بيختفي من المتجر، واللي في «مرجّع» بيظهر حتى لو كان مخفي تلقائيًا.</p>
+        <div id="shop-state"></div>
+        <div class="row" style="margin-top:12px">
+          <input type="text" id="shop-item" placeholder="اسم العنصر" dir="ltr">
+          <button class="btn sm" id="shop-hide" style="flex:0 0 auto">خبّيه</button>
+          <button class="btn sm ghost" id="shop-show" style="flex:0 0 auto">رجّعيه</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>أسماء تانية للعناصر</h2>
+        <p class="lead">تغيير اسم العنصر اللي بيظهر في المتجر.</p>
+        <div id="name-list"></div>
+        <button class="btn wide" id="name-add">+ ضيفي اسم</button>
+      </div>
+    </div>
+
+    <div class="sec" id="sec-texts">
+      <div class="card">
+        <h2>النصوص</h2>
+        <p class="lead">اكتبي النص القديم زي ما هو ظاهر في اللعبة، وجنبه الجديد.</p>
+        <div id="text-list"></div>
+        <button class="btn wide" id="text-add">+ ضيفي نص</button>
+      </div>
+    </div>
+
+    <div class="sec" id="sec-drag">
+      <div class="card" id="scr-pick">
+        <h2>الأماكن</h2>
+        <p class="lead">اختاري الشاشة اللي عايزة تظبطي عناصرها.</p>
+        <div id="scr-list"></div>
+        <div class="note" id="scr-line">دلوقتي اللعبة بتقرأ مكان «زر صندوق الرسايل» بس. باقي العناصر هتبقى شغالة بعد تحديث اللعبة الجاي.</div>
+      </div>
+      <div class="card hidden" id="scr-edit">
+        <div class="row" style="margin-bottom:10px;align-items:center">
+          <button class="btn ghost sm" id="scr-back">‹ الشاشات</button>
+          <b id="scr-title" style="font-size:16px"></b>
+        </div>
+        <div id="scr-elems"></div>
+        <select id="drag-target" class="hidden"></select>
+        <div class="row" style="margin-top:10px">
+          <button class="btn ghost sm" id="drag-reset">رجّعيه لمكانه</button>
+          <button class="btn ghost sm" id="drag-hide">خبّيه</button>
+        </div>
+        <div class="frameWrap" id="frame" style="margin-top:14px">
+          <div class="grid"></div>
+          <div class="tag"><span id="frame-tag">الشاشة</span> · <span dir="ltr">2400×1080</span></div>
+        </div>
+        <div class="readout">
+          <div class="v">من الشمال: <b id="ro-x">—</b></div>
+          <div class="v">من فوق: <b id="ro-y">—</b></div>
+          <div class="v">المقاس: <b id="ro-s">—</b></div>
+        </div>
+        <div class="note" id="drag-note">اسحبي المربع الذهبي. التغيير بيتسجل على طول وتقدري تحفظيه من تحت.</div>
+      </div>
+    </div>
+
+    <div class="sec" id="sec-data">
+      <div class="card">
+        <h2>مهارات اليد</h2>
+        <p class="lead">الاسم والسعر والشرح. اللي تسيبيه زي ما هو مش هيتغير.</p>
+        <div id="hand-list"></div>
+      </div>
+      <div class="card">
+        <h2>أسماء المراحل</h2>
+        <p class="lead">الاسم اللي بيظهر في اختيار المراحل وفي الأونلاين.</p>
+        <div id="level-list"></div>
+      </div>
+      <div class="card">
+        <h2>مكافآت يومية</h2>
+        <p class="lead">عملات الدخول اليومي، جائزة الأسبوع، سعر السكن المجاني، وعجلة الحظ.</p>
+        <div id="daily-box"></div>
+        <label>مراحل من غير إحياء بالإعلان (أرقام بينهم فاصلة)</label>
+        <input type="text" id="noadv-input" dir="ltr" placeholder="3, 11">
+      </div>
+    </div>
+
+    <div class="sec" id="sec-adv">
+      <div class="card">
+        <h2>الإعدادات كاملة</h2>
+        <p class="lead">ده ملف اللعبة كامل. عدّلي براحتك — اللوحة مش هتحفظ لو الصيغة غلط.</p>
+        <textarea id="adv-json" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="adv-check">راجعي الصيغة</button>
+          <button class="btn ghost" id="adv-reset">رجّعي نسخة السيرفر</button>
+        </div>
+        <div id="adv-msg" class="hint" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <h2>رفع تحديث للعبة (باتش)</h2>
+        <p class="lead">أي تغيير جوه اللعبة (كود، شاشة، صورة، سعر، مكان زر) بيتعمل بباتش، واللاعب بياخده أول ما يفتح اللعبة — من غير نسخة جديدة من المتجر.</p>
+        <div class="note">الباتش مش بيغيّر اسم التطبيق ولا الأيقونة ولا الأذونات ولا مكتبة Epic — دي محتاجة نسخة جديدة من المتجر. وخلّي الباتش صغير قد ما تقدري، كل لاعب بينزّله على النت بتاعه.</div>
+        <div id="patch-now" class="hint" style="margin-bottom:12px"></div>
+        <input type="file" id="patch-file" accept=".pck" class="hidden">
+        <button class="btn wide" id="patch-pick">اختاري ملف التحديث (.pck)</button>
+        <div id="patch-info" class="hidden" style="margin-top:12px">
+          <div class="item" style="margin:0">
+            <div class="head"><div class="ttl" id="patch-name">—</div></div>
+            <div class="chips">
+              <span class="chip" id="patch-size">—</span>
+              <span class="chip gold" id="patch-ver">—</span>
+            </div>
+            <div class="mono" id="patch-hash" style="margin-top:8px"></div>
+          </div>
+          <button class="btn gold wide" id="patch-go" style="margin-top:12px">انشر التحديث</button>
+        </div>
+        <div id="patch-msg" class="hint" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h2>الملفات</h2>
+        <p class="lead">الهدايا والأكواد والأسعار في ملفات منفصلة، وبتتحفظ مع بعض في نفس الضغطة.</p>
+        <div id="files-info" class="hint"></div>
+        <button class="btn ghost wide" id="reload-all" style="margin-top:12px">اقرأي كل حاجة من جديد</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="bar hidden" id="bar">
+  <div class="in">
+    <div class="cnt" id="dirty">مفيش تغييرات</div>
+    <button class="btn gold" id="save" disabled>حفظ</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="box">
+    <h2 id="sheet-title">مراجعة قبل الحفظ</h2>
+    <div id="sheet-body"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn gold" id="sheet-ok">تأكيد الحفظ</button>
+      <button class="btn ghost" id="sheet-cancel">رجوع</button>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+const OWNER = "monsterworld-games", REPO = "monster-world-config", BRANCH = "main";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const PAGES = `https://monsterworld-games.github.io/${REPO}/`;
+const TOKEN_KEY = "mw_panel_token";
+const TOKEN_PAGE = "https://github.com/settings/tokens/new?scopes=public_repo&description=Monster%20World%20admin%20panel";
+const TOKEN_URL = "https://github.com/login?return_to=" + encodeURIComponent(TOKEN_PAGE);
+const TAB_KEY = "mw_panel_tab";
+const FILES = ["config.json", "gifts.json", "codes.json", "catalog.json"];
+const SCREEN_W = 2400, SCREEN_H = 1080;
+
+const $ = (id) => document.getElementById(id);
+const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const toLatin = (v) => String(v == null ? "" : v).replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660)).replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0));
+const intOf = (v) => {
+  const s0 = toLatin(v).trim().replace(/[,\s]/g, "");
+  if (!/^[+-]?\d+(\.\d+)?$/.test(s0)) return null;
+  const n = Math.trunc(Number(s0));
+  return Number.isFinite(n) ? n : null;
+};
+const num = (v, d) => { const n = intOf(v); return n === null ? (d || 0) : n; };
+function numField(inp, apply, opt) {
+  const o = opt || {};
+  const check = () => {
+    const raw = String(inp.value || "").trim();
+    if (!raw) { inp.classList.remove("bad"); apply(0); return; }
+    const n = intOf(raw);
+    const bad = n === null || (o.min != null && n < o.min) || (o.max != null && n > o.max);
+    inp.classList.toggle("bad", bad);
+    if (!bad) apply(n);
+  };
+  inp.oninput = check;
+  inp.onblur = () => {
+    const n = intOf(inp.value);
+    if (n !== null) inp.value = String(Math.min(o.max == null ? n : o.max, Math.max(o.min == null ? n : o.min, n)));
+    check();
+  };
+  return check;
+}
+const badFields = () => document.querySelectorAll("input.bad").length;
+
+/* ---------- المفتاح ---------- */
+let TOKEN = "";
+function savedToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+function saveToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
+function forgetToken() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+
+/* ---------- الحالة ---------- */
+const S = { base: {}, work: {}, sha: {}, loaded: false, saving: false, lastCommit: "", sel: null };
+
+/* ---------- GitHub ---------- */
+async function tfetch(url, opt) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => { try { ctl.abort(); } catch (e) {} }, 25000);
+  try { return await fetch(url, Object.assign({}, opt || {}, { signal: ctl.signal })); }
+  catch (e) { throw new Error(e && e.name === "AbortError" ? "TIMEOUT" : "NET"); }
+  finally { clearTimeout(t); }
+}
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = ""; const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  return btoa(bin);
+}
+function b64decode(b64) {
+  const bin = atob(String(b64).replace(/\s/g, ""));
+  const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(u);
+}
+async function ghGet(file) {
+  const r = await tfetch(`${API}${file}?ref=${BRANCH}&t=${Date.now()}`, {
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+    cache: "no-store"
+  });
+  if (r.status === 404) return null;
+  if (r.status === 401) throw new Error("TOKEN_BAD");
+  if (!r.ok) throw new Error(`GET ${file} ${r.status}`);
+  const j = await r.json();
+  return { sha: j.sha, text: b64decode(j.content || "") };
+}
+async function ghPut(file, text, sha, message) {
+  const body = { message, content: b64encode(text), branch: BRANCH };
+  if (sha) body.sha = sha;
+  const r = await tfetch(`${API}${file}`, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (r.status === 401) throw new Error("TOKEN_BAD");
+  if (r.status === 409) throw new Error("CONFLICT");
+  if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch (e) {} throw new Error(`PUT ${file} ${r.status} ${m}`); }
+  return await r.json();
+}
+
+/* ---------- تحميل ---------- */
+async function loadAll() {
+  setStatus("بتحمّل…");
+  const [c, g, co, ca] = await Promise.all(FILES.map(f => ghGet(f)));
+  const pick = (r) => r ? JSON.parse(r.text || "{}") : {};
+  S.base.config = pick(c); S.base.gifts = pick(g); S.base.codes = pick(co); S.base.catalog = pick(ca);
+  S.sha = { config: c && c.sha, gifts: g && g.sha, codes: co && co.sha, catalog: ca && ca.sha };
+  normalize();
+  S.work = clone(S.base);
+  S.loaded = true;
+  renderAll();
+  showApp();
+  setStatus("متصل", true);
+  $("sub").textContent = `${OWNER}/${REPO} · ${BRANCH}`;
+}
+function normalize() {
+  const c = S.base.config, g = S.base.gifts, co = S.base.codes, ca = S.base.catalog;
+  if (c.texts === undefined) c.texts = {};
+  if (c.ui === undefined) c.ui = {};
+  if (g.gifts === undefined) g.gifts = [];
+  if (g.badges === undefined) g.badges = {};
+  if (g.reserved === undefined) g.reserved = {};
+  if (co.codes === undefined) co.codes = [];
+  if (ca.prices === undefined) ca.prices = {};
+  if (ca.hide === undefined) ca.hide = [];
+  if (ca.show === undefined) ca.show = [];
+  if (ca.names === undefined) ca.names = {};
+}
+function setStatus(t, ok) {
+  const n = $("status"); n.textContent = t;
+  n.className = "pill" + (ok === true ? " on" : ok === false ? " bad" : "");
+}
+function showApp() { $("setup-card").classList.add("hidden"); $("skeleton").classList.add("hidden"); $("sections").classList.remove("hidden"); $("tabs").classList.remove("hidden"); $("bar").classList.remove("hidden"); }
+function showSetup(msg) { $("skeleton").classList.add("hidden"); $("sections").classList.add("hidden"); $("tabs").classList.add("hidden"); $("bar").classList.add("hidden"); $("setup-card").classList.remove("hidden"); $("setup-msg").innerHTML = msg || ""; }
+
+/* ---------- الفرق ---------- */
+function topDiff(base, work) {
+  const keys = new Set([...Object.keys(base || {}), ...Object.keys(work || {})]);
+  const out = [];
+  for (const k of keys) if (JSON.stringify((base || {})[k]) !== JSON.stringify((work || {})[k])) out.push(k);
+  return out;
+}
+function changedFiles() {
+  const out = [];
+  for (const f of ["config", "gifts", "codes", "catalog"]) {
+    const d = topDiff(S.base[f], S.work[f]);
+    if (d.length) out.push({ key: f, keys: d, file: f + ".json" });
+  }
+  return out;
+}
+function giftKey(g) { return String((g && g.id) ? g.id : ""); }
+// دمج الهدايا بالـ id: اللي في السيرفر ومش ظاهر على الشاشة بيفضل، والمسح بيحصل بس لو هي مسحته بنفسها
+function mergeGifts(freshObj, workObj, baseObj) {
+  const fresh = Array.isArray(freshObj.gifts) ? freshObj.gifts : [];
+  const work = Array.isArray(workObj.gifts) ? workObj.gifts : [];
+  const base = Array.isArray(baseObj.gifts) ? baseObj.gifts : [];
+  const workIds = work.map(giftKey);
+  const removed = base.filter(g => workIds.indexOf(giftKey(g)) === -1).map(giftKey);
+  const out = [];
+  for (const g of fresh) {
+    const id = giftKey(g);
+    if (removed.indexOf(id) !== -1) continue;            // هي مسحتها من الشاشة
+    const w = work.filter(x => giftKey(x) === id)[0];
+    out.push(clone(w || g));                              // تعديلها لو موجود، وإلا اللي في السيرفر
+  }
+  for (const g of work) {
+    const id = giftKey(g);
+    if (!fresh.some(x => giftKey(x) === id)) out.push(clone(g));   // هدية جديدة
+  }
+  const res = clone(freshObj);
+  res.gifts = out;
+  return res;
+}
+function giftRemovals() {
+  const base = Array.isArray(S.base.gifts.gifts) ? S.base.gifts.gifts : [];
+  const work = Array.isArray(S.work.gifts.gifts) ? S.work.gifts.gifts : [];
+  const workIds = work.map(giftKey);
+  return base.filter(g => workIds.indexOf(giftKey(g)) === -1);
+}
+function giftAdditions() {
+  const base = Array.isArray(S.base.gifts.gifts) ? S.base.gifts.gifts : [];
+  const work = Array.isArray(S.work.gifts.gifts) ? S.work.gifts.gifts : [];
+  const baseIds = base.map(giftKey);
+  return work.filter(g => baseIds.indexOf(giftKey(g)) === -1);
+}
+
+function mergeInto(fresh, work, base) {
+  const obj = clone(fresh || {});
+  for (const k of topDiff(base, work)) {
+    if (work[k] === undefined) delete obj[k];
+    else obj[k] = clone(work[k]);
+  }
+  return obj;
+}
+const stringify = (o) => JSON.stringify(o, null, 1) + "\n";
+function markDirty() {
+  const ch = changedFiles();
+  const total = ch.reduce((a, c) => a + c.keys.length, 0);
+  $("dirty").textContent = total ? `${total} ${total === 1 ? "تغيير" : "تغييرات"} مستنية الحفظ` : "مفيش تغييرات";
+  $("save").disabled = total === 0 || S.saving;
+}
+
+/* ---------- رسم: الصيانة ---------- */
+const dtToText = (v) => (v ? v.replace("T", " ") : "");
+const textToDt = (v) => (v ? String(v).replace(" ", "T").slice(0, 16) : "");
+function explainMaint() {
+  const c = S.work.config || {};
+  const at = String(c.maintenance_at || "").trim();
+  const parts = [];
+  const atMs = at ? Date.parse(at.replace(" ", "T")) : 0;
+  if (atMs && atMs < Date.now() && !c.locked) {
+    parts.push("الميعاد ده عدّى واللعبة مش مقفولة — يعني مفيش صيانة بتحصل، والعدّاد مش بيظهر للاعبين. امسحيه لو مش عايزاه.");
+  }
+  if (c.locked) parts.push("النتيجة: أي لاعب يفتح اللعبة دلوقتي بيشوف شاشة الصيانة، واللي جوه مرحلة بيرجع للشاشة الرئيسية.");
+  else parts.push("النتيجة: اللعبة مفتوحة للاعبين، ومفيش شاشة صيانة.");
+  const past = atMs && atMs < Date.now();
+  if (at && !(past && !c.locked)) {
+    parts.push(`في <b>${esc(at)}</b> بتوقيت مصر اللعبة بتتقفل لوحدها: العدّاد يظهر على كل الشاشات، وأول ما الوقت يوصل اللاعب بيرجع للرئيسية ويشوف شاشة الصيانة.`);
+    parts.push("عشان تفتحيها تاني: امسحي الميعاد واقفلي «اللعبة مقفولة دلوقتي».");
+  } else if (!at && !c.locked) parts.push("لو حددتي ميعاد، اللعبة هتقفل لوحدها في الوقت ده، والعدّاد هيظهر على كل الشاشات قبلها.");
+  $("maint-explain").innerHTML = parts.join("<br>");
+}
+function renderMain() {
+  const c = S.work.config || {};
+  const b1 = $("btn-locked");
+  b1.textContent = c.locked ? "أوقف الصيانة" : "فعّل الصيانة";
+  b1.className = "btn wide " + (c.locked ? "danger" : "gold");
+  const b2 = $("btn-online");
+  b2.textContent = c.online_locked ? "شغّل الأونلاين" : "أوقف الأونلاين";
+  b2.className = "btn wide " + (c.online_locked ? "gold" : "ghost");
+  $("in-maint-at").value = textToDt(c.maintenance_at);
+  $("in-maint-note").value = c.maintenance_note || "";
+  $("in-announce").value = c.announcement || "";
+  $("in-message").value = c.message || "";
+  $("in-minver").value = c.min_version == null ? 0 : c.min_version;
+  $("in-latver").value = c.latest_version == null ? 0 : c.latest_version;
+  $("in-upurl").value = c.update_url || "";
+  explainMaint();
+}
+
+/* ---------- رسم: الهدايا ---------- */
+function giftWho(g) {
+  if (String(g.to || "") === "*") return "لكل اللاعبين";
+  if (g.to_code) return "كود " + String(g.to_code) + (g.to_name ? " · " + String(g.to_name) : "");
+  if (g.to_name) return "اسم " + String(g.to_name);
+  return "من غير مستلم";
+}
+function giftWhat(g) {
+  const out = [];
+  if (num(g.coins)) out.push(num(g.coins) + " عملة");
+  if (Array.isArray(g.skins) && g.skins.length) out.push("سكنات: " + g.skins.join(", "));
+  if (Array.isArray(g.skills) && g.skills.length) out.push("مهارات: " + g.skills.join(", "));
+  return out;
+}
+function renderGifts() {
+  const box = $("gift-list"); box.innerHTML = "";
+  const arr = (S.work.gifts.gifts = S.work.gifts.gifts || []);
+  if (!arr.length) {
+    const h = el("div", "hint");
+    h.innerHTML = "مفيش هدايا لسه. اكتبي كود اللاعب (أو اختاري «لكل اللاعبين»)، حدّدي العملات، وبعدين دوسي <b>«ضيفي الهدية للقايمة»</b> فوق — وبعدها <b>حفظ</b>.";
+    box.appendChild(h);
+    return;
+  }
+  arr.forEach((g, i) => box.appendChild(giftCard(g, i)));
+}
+function giftCard(g, i) {
+  const arr = S.work.gifts.gifts;
+  const box = el("div", "item");
+  const head = el("div", "head");
+  head.appendChild(el("div", "ttl", esc(giftWho(g))));
+  const act = el("div", "act");
+  const del = el("button", "btn sm danger", "مسح");
+  del.onclick = () => { arr.splice(i, 1); renderGifts(); markDirty(); };
+  act.appendChild(del);
+  head.appendChild(act);
+  box.appendChild(head);
+  const chips = el("div", "chips");
+  const what = giftWhat(g);
+  if (what.length) what.forEach(w => chips.appendChild(el("span", "chip gold", esc(w))));
+  else chips.appendChild(el("span", "chip off", "من غير جايزة"));
+  if (g.message) chips.appendChild(el("span", "chip", esc(String(g.message))));
+  if (g.expires) chips.appendChild(el("span", "chip", "ينتهي: " + esc(String(g.expires))));
+  if (g.id) chips.appendChild(el("span", "chip mono", esc(String(g.id))));
+  box.appendChild(chips);
+  return box;
+}
+function giftMode() { return (S.giftMode || "one"); }
+function setGiftMode(m) {
+  S.giftMode = m;
+  document.querySelectorAll("#gift-mode .btn").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+  $("gift-one").classList.toggle("hidden", m !== "one");
+  $("gift-all").classList.toggle("hidden", m !== "all");
+  $("g-err").textContent = "";
+}
+document.querySelectorAll("#gift-mode .btn").forEach(b => { b.onclick = () => setGiftMode(b.dataset.mode); });
+$("g-add").onclick = () => {
+  const err = $("g-err");
+  err.textContent = ""; err.className = "err";
+  const code = $("g-code").value.trim().toUpperCase().replace(/\s+/g, "");
+  const name = $("g-name").value.trim();
+  const coinsRaw = String($("g-coins").value || "").trim();
+  const coins = num($("g-coins").value);
+  const skins = $("g-skins").value.split(",").map(x => x.trim()).filter(Boolean);
+  const skills = $("g-skills").value.split(",").map(x => x.trim()).filter(Boolean);
+  const msg = $("g-msg").value.trim();
+  const exp = $("g-exp").value.trim();
+  if (giftMode() === "one" && !code) { err.textContent = "لازم كود اللاعب — اللعبة بتطابق بالكود، والاسم لوحده مش كفاية."; return; }
+  if (coinsRaw && intOf(coinsRaw) === null) { err.textContent = "العملات لازم تكون رقم صحيح — من غير حروف ولا كسور."; return; }
+  if (coinsRaw && intOf(coinsRaw) < 0) { err.textContent = "العملات لازم تكون صفر أو أكتر."; return; }
+  if (coins > 1000000000) { err.textContent = "الرقم كبير أوي — أقصى حد مليار عملة."; return; }
+  if (exp && !/^\d{4}-\d{2}-\d{2}$/.test(exp)) { err.textContent = "تاريخ الانتهاء بالشكل ده: 2026-12-31"; return; }
+  if (!coins && !skins.length && !skills.length) { err.textContent = "الهدية من غير حاجة. حدّدي عملات أو سكن أو مهارة."; return; }
+  const g = { id: "gift-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5) };
+  if (giftMode() === "all") g.to = "*";
+  else { g.to_code = code; if (name) g.to_name = name; }
+  if (coins) g.coins = coins;
+  if (skins.length) g.skins = skins;
+  if (skills.length) g.skills = skills;
+  if (msg) g.message = msg;
+  if (exp) g.expires = exp;
+  g.created = new Date().toISOString().slice(0, 16).replace("T", " ");
+  S.work.gifts.gifts = S.work.gifts.gifts || [];
+  S.work.gifts.gifts.push(g);
+  const unknown = giftMode() === "one" && (S.work.codes.codes || []).map(c => codeText(c).toUpperCase()).indexOf(code) === -1;
+  $("g-code").value = ""; $("g-name").value = ""; $("g-coins").value = ""; $("g-skins").value = "";
+  $("g-skills").value = ""; $("g-msg").value = ""; $("g-exp").value = "";
+  $("g-coins").classList.remove("bad");
+  renderGifts(); markDirty();
+  if (unknown) { err.className = "err soft"; err.textContent = "الهدية اتضافت، بس الكود ده مش في قايمة الأكواد — اللاعب مش هيستلمها قبل ما الكود يبقى في القايمة."; }
+  else toast("الهدية اتضافت — دوسي حفظ");
+};
+
+/* ---------- رسم: الأكواد (محرر) ---------- */
+const CODE_TYPES = [["coins", "عملات"], ["skill", "مهارة"], ["skin", "سكن"], ["levels", "فتح كل المراحل"], ["online", "فتح الأونلاين"], ["god", "وضع الخلود"], ["all_skills", "كل المهارات"]];
+const LEGACY_10 = ["RX78GP", "KY09LZ", "MN45WQ", "PL99HT", "VF22XA", "BK88JD", "QW11ER", "ZS33DF", "YU66IO", "HJ77KL"];
+function codeTypeName(t) { for (let i = 0; i < CODE_TYPES.length; i++) if (CODE_TYPES[i][0] === String(t)) return CODE_TYPES[i][1]; return String(t || "—"); }
+function codeIsObj(c) { return !!c && typeof c === "object" && !Array.isArray(c); }
+function codeText(c) { return codeIsObj(c) ? String(c.code || "") : String(c); }
+function usesLabel(u) { const n = Number(u); if (n < 0) return "مفتوح (من غير حد)"; if (n === 1) return "مرة واحدة"; return n + " مرات"; }
+function legacyGuess(code) {
+  const k = String(code).trim().toUpperCase();
+  if (k === "M1000MK") return { type: "coins", amount: 1000, label: "1000 عملة" };
+  if (k === "MRG909") return { type: "levels", amount: 0, label: "فتح كل المراحل" };
+  if (k === "MRHAK") return { type: "god", amount: 0, label: "وضع الخلود" };
+  if (k === "MRSKILLS") return { type: "all_skills", amount: 0, label: "كل المهارات" };
+  if (k === "MRONLINE") return { type: "online", amount: 0, label: "فتح الأونلاين" };
+  if (LEGACY_10.indexOf(k) !== -1) return { type: "coins", amount: 10, label: "10 عملات" };
+  if (k.indexOf("SK_") === 0) return { type: "skill", id: String(code).toLowerCase(), amount: 0, label: "مهارة" };
+  return { type: "skin", id: String(code), amount: 0, label: "سكن" };
+}
+function renderCodes() {
+  const box = $("code-list"); box.innerHTML = "";
+  const arr = (S.work.codes.codes = S.work.codes.codes || []);
+  if (!arr.length) box.appendChild(el("div", "hint", "مفيش أكواد شغالة. دوسي «ضيفي» تحت."));
+  arr.forEach((c, i) => box.appendChild(codeCard(c, i)));
+}
+function codeCard(c, i) {
+  const arr = S.work.codes.codes;
+  const box = el("div", "item");
+  const head = el("div", "head");
+  const code = codeText(c);
+  head.appendChild(el("div", "ttl mono", esc(code)));
+  const act = el("div", "act");
+  const copy = el("button", "btn sm ghost", "نسخ");
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(code); copy.textContent = "اتنسخ ✓"; setTimeout(() => { copy.textContent = "نسخ"; }, 1500); } catch (e) { copy.textContent = "مش متاح"; } };
+  const del = el("button", "btn sm danger", "مسح");
+  del.onclick = () => { arr.splice(i, 1); renderCodes(); markDirty(); };
+  act.appendChild(copy); act.appendChild(del);
+  head.appendChild(act); box.appendChild(head);
+
+  const chips = el("div", "chips");
+  if (codeIsObj(c)) {
+    chips.appendChild(el("span", "chip ok", "شغال"));
+    const t = String(c.type || "");
+    chips.appendChild(el("span", "chip gold", codeTypeName(t) + (t === "coins" ? " · " + num(c.amount) : (c.id ? " · " + esc(String(c.id)) : ""))));
+    chips.appendChild(el("span", "chip", usesLabel(c.uses)));
+  } else {
+    const g = legacyGuess(code);
+    chips.appendChild(el("span", "chip ok", "شغال"));
+    chips.appendChild(el("span", "chip off", "جايزته جوه اللعبة" + (g ? " · " + g.label : "")));
+    chips.appendChild(el("span", "chip", "مرة واحدة"));
+  }
+  box.appendChild(chips);
+
+  if (!codeIsObj(c)) {
+    const conv = el("button", "btn ghost sm", "تحويله لكود متحكم فيه");
+    conv.style.marginTop = "8px";
+    conv.onclick = () => {
+      const g = legacyGuess(code) || { type: "coins", amount: 100 };
+      arr[i] = { code: code, type: g.type, amount: num(g.amount), uses: 1, id: g.id || "" };
+      renderCodes(); markDirty();
+    };
+    box.appendChild(conv);
+    return box;
+  }
+
+  const edit = el("button", "btn ghost sm", "تعديل");
+  edit.style.marginTop = "8px";
+  const form = el("div", "hidden");
+  form.style.marginTop = "10px";
+  box.appendChild(edit); box.appendChild(form);
+
+  const fType = el("select");
+  fType.innerHTML = CODE_TYPES.map(t => '<option value="' + t[0] + '">' + t[1] + "</option>").join("");
+  fType.value = String(c.type || "coins");
+  const fAmount = el("input"); fAmount.type = "number"; fAmount.min = "0"; fAmount.value = num(c.amount);
+  const fId = el("input"); fId.type = "text"; fId.dir = "ltr"; fId.value = c.id || ""; fId.placeholder = "معرّف المهارة أو السكن";
+  const fUses = el("select");
+  fUses.innerHTML = '<option value="1">مرة واحدة</option><option value="n">عدد مرات</option><option value="-1">مفتوح (من غير حد)</option>';
+  const u = Number(c.uses);
+  fUses.value = (u < 0) ? "-1" : (u === 1 ? "1" : "n");
+  const fN = el("input"); fN.type = "number"; fN.min = "1"; fN.value = u > 1 ? u : 2;
+  fN.style.display = fUses.value === "n" ? "block" : "none";
+  const fLabel = el("input"); fLabel.type = "text"; fLabel.value = c.label || ""; fLabel.placeholder = "ملاحظة لنفسك (اختياري)";
+
+  const sync = () => {
+    const t = fType.value;
+    fAmount.style.display = t === "coins" ? "block" : "none";
+    fId.style.display = (t === "skill" || t === "skin") ? "block" : "none";
+    fN.style.display = fUses.value === "n" ? "block" : "none";
+  };
+  const write = () => {
+    c.type = fType.value;
+    if (c.type === "coins") { c.amount = num(fAmount.value); fAmount.classList.toggle("bad", !!fAmount.value.trim() && intOf(fAmount.value) === null); }
+    if (c.type === "skill" || c.type === "skin") c.id = fId.value.trim();
+    c.uses = fUses.value === "-1" ? -1 : (fUses.value === "n" ? Math.max(1, num(fN.value, 1)) : 1);
+    c.label = fLabel.value.trim();
+    sync(); markDirty();
+  };
+  fType.onchange = write; fAmount.oninput = write; fId.oninput = write; fUses.onchange = write; fN.oninput = write; fLabel.oninput = write;
+  sync();
+
+  const add = (label, input) => { form.appendChild(el("label", null, label)); form.appendChild(input); };
+  add("الجايزة", fType);
+  add("عدد العملات", fAmount);
+  add("العنصر (id)", fId);
+  add("عدد مرات الاستخدام", fUses);
+  add("العدد", fN);
+  add("ملاحظة", fLabel);
+  edit.onclick = () => { const h = form.classList.toggle("hidden"); edit.textContent = h ? "تعديل" : "إغلاق"; };
+  return box;
+}
+
+/* ---------- رسم: المتجر ---------- */
+const ITEM_NAMES = { wheel_legend: "سكن العجلة الأسطوري", wheel_skins: "سكنات العجلة" };
+function itemName(id) { return ITEM_NAMES[String(id)] || String(id); }
+function renderShop() {
+  const c = S.work.catalog;
+  c.prices = c.prices || {}; c.hide = c.hide || []; c.show = c.show || []; c.names = c.names || {};
+
+  const pl = $("price-list"); pl.innerHTML = "";
+  const items = Object.keys(c.prices);
+  if (!items.length) pl.appendChild(el("div", "hint", "مفيش أسعار مسجلة."));
+  items.forEach((k) => {
+    const item = el("div", "item");
+    const head = el("div", "head");
+    head.appendChild(el("div", "ttl", esc(itemName(k))));
+    const act = el("div", "act");
+    const del = el("button", "btn sm danger", "مسح");
+    del.onclick = () => { delete c.prices[k]; renderShop(); markDirty(); };
+    act.appendChild(del); head.appendChild(act);
+    item.appendChild(head);
+    const chips = el("div", "chips");
+    chips.appendChild(el("span", "chip gold", num(c.prices[k]) + " عملة"));
+    if (c.hide.indexOf(k) !== -1) chips.appendChild(el("span", "chip off", "مخفي"));
+    else chips.appendChild(el("span", "chip ok", "متاح"));
+    if (c.names[k]) chips.appendChild(el("span", "chip", "الاسم: " + esc(c.names[k])));
+    item.appendChild(chips);
+    const inp = el("input"); inp.type = "number"; inp.min = "0"; inp.value = num(c.prices[k]); inp.style.marginTop = "10px";
+    numField(inp, (n) => { c.prices[k] = n; markDirty(); }, { min: 0, max: 1000000000 });
+    item.appendChild(inp);
+    pl.appendChild(item);
+  });
+
+  const st = $("shop-state"); st.innerHTML = "";
+  const mk = (list, cls, label) => {
+    list.forEach((v, i) => {
+      const item = el("div", "item");
+      const head = el("div", "head");
+      head.appendChild(el("div", "ttl mono", esc(v)));
+      const act = el("div", "act");
+      const del = el("button", "btn sm ghost", "شيله من القايمة");
+      del.onclick = () => { list.splice(i, 1); renderShop(); markDirty(); };
+      act.appendChild(del); head.appendChild(act);
+      item.appendChild(head);
+      const chips = el("div", "chips");
+      chips.appendChild(el("span", "chip " + cls, label));
+      item.appendChild(chips);
+      st.appendChild(item);
+    });
+  };
+  if (!c.hide.length && !c.show.length) st.appendChild(el("div", "hint", "كل العناصر ظاهرة دلوقتي."));
+  mk(c.hide, "off", "مخفي من المتجر");
+  mk(c.show, "ok", "ظاهر بالإجبار");
+
+  const nl = $("name-list"); nl.innerHTML = "";
+  const names = Object.keys(c.names);
+  if (!names.length) nl.appendChild(el("div", "hint", "مفيش أسماء بديلة."));
+  names.forEach((k) => {
+    const item = el("div", "item");
+    const head = el("div", "head");
+    head.appendChild(el("div", "ttl mono", esc(k)));
+    const act = el("div", "act");
+    const del = el("button", "btn sm danger", "مسح");
+    del.onclick = () => { delete c.names[k]; renderShop(); markDirty(); };
+    act.appendChild(del); head.appendChild(act);
+    item.appendChild(head);
+    const inp = el("input"); inp.type = "text"; inp.value = c.names[k] || ""; inp.placeholder = "الاسم اللي يظهر في المتجر";
+    inp.oninput = () => { c.names[k] = inp.value; markDirty(); };
+    item.appendChild(inp);
+    nl.appendChild(item);
+  });
+}
+
+/* ---------- رسم: النصوص ---------- */
+function renderTexts() {
+  const box = $("text-list"); box.innerHTML = "";
+  const t = (S.work.config.texts = S.work.config.texts || {});
+  const keys = Object.keys(t);
+  if (!keys.length) box.appendChild(el("div", "hint", "مفيش نصوص متغيرة."));
+  keys.forEach((k) => {
+    const item = el("div", "item");
+    const head = el("div", "head");
+    head.appendChild(el("div", "ttl", "«" + esc(k) + "»"));
+    const act = el("div", "act");
+    const del = el("button", "btn sm danger", "مسح");
+    del.onclick = () => { delete t[k]; renderTexts(); markDirty(); };
+    act.appendChild(del); head.appendChild(act);
+    item.appendChild(head);
+    const b = el("input"); b.type = "text"; b.value = t[k]; b.placeholder = "النص الجديد";
+    b.oninput = () => { t[k] = b.value; markDirty(); };
+    item.appendChild(b);
+    box.appendChild(item);
+  });
+}
+
+/* ---------- محرر السحب ---------- */
+function uiObj() { return (S.work.config.ui = S.work.config.ui || {}); }
+const SCREENS = [{"id": "control", "ar": "الشاشة الرئيسية", "file": "control.tscn", "elements": [{"name": "Menu", "ar": "القائمة", "movable": true, "why": ""}, {"name": "VBox", "ar": "صندوق الأزرار", "movable": true, "why": ""}, {"name": "Play", "ar": "زر اللعب", "movable": false, "why": "داخل حاوية"}, {"name": "Shop", "ar": "زر المتجر", "movable": false, "why": "داخل حاوية"}, {"name": "Setting", "ar": "زر الإعدادات", "movable": false, "why": "داخل حاوية"}, {"name": "Quit", "ar": "زر الخروج", "movable": false, "why": "داخل حاوية"}, {"name": "Shade", "ar": "الطبقة الغامقة", "movable": true, "why": ""}, {"name": "VideoFrame", "ar": "إطار الفيديو", "movable": true, "why": ""}, {"name": "profile_button", "ar": "زر الملف الشخصي", "movable": true, "why": ""}, {"name": "daily_button", "ar": "زر التقويم اليومي", "movable": true, "why": ""}, {"name": "mailbox", "ar": "زر صندوق الرسايل", "movable": true, "why": ""}, {"name": "play_friends", "ar": "زر العب مع صحابك", "movable": true, "why": ""}, {"name": "coin_label", "ar": "عدّاد العملات", "movable": true, "why": ""}]}, {"id": "level_select_menu", "ar": "اختيار المرحلة", "file": "level_select_menu.tscn", "elements": [{"name": "Title", "ar": "العنوان", "movable": true, "why": ""}, {"name": "TextureRect", "ar": "الخلفية", "movable": true, "why": ""}, {"name": "ExitBtn", "ar": "زر الخروج", "movable": true, "why": ""}, {"name": "GridContainer", "ar": "شبكة المراحل", "movable": true, "why": ""}, {"name": "LevelBtn1", "ar": "زر المرحلة ١", "movable": false, "why": "داخل حاوية"}, {"name": "LevelBtn2", "ar": "زر المرحلة ٢", "movable": false, "why": "داخل حاوية"}, {"name": "LevelBtn3", "ar": "زر المرحلة ٣", "movable": false, "why": "داخل حاوية"}, {"name": "LevelBtn4", "ar": "زر المرحلة ٤", "movable": false, "why": "داخل حاوية"}, {"name": "LevelBtn5", "ar": "زر المرحلة ٥", "movable": false, "why": "داخل حاوية"}, {"name": "LockIcon", "ar": "أيقونة القفل", "movable": true, "why": ""}]}, {"id": "shop_menu", "ar": "المتجر", "file": "shop_menu.tscn", "elements": [{"name": "Dim", "ar": "التعتيم", "movable": true, "why": ""}, {"name": "Background", "ar": "الخلفية", "movable": true, "why": ""}, {"name": "ItemsArea", "ar": "منطقة العناصر", "movable": true, "why": ""}, {"name": "Rows", "ar": "صفوف العناصر", "movable": true, "why": ""}, {"name": "CoinLabel", "ar": "عدّاد العملات", "movable": true, "why": ""}, {"name": "CloseButton", "ar": "زر الإغلاق", "movable": true, "why": ""}]}, {"id": "setting", "ar": "الإعدادات", "file": "setting.tscn", "elements": [{"name": "BackButton", "ar": "زر الرجوع", "movable": true, "why": ""}, {"name": "Title", "ar": "العنوان", "movable": true, "why": ""}, {"name": "Header", "ar": "الترويسة", "movable": true, "why": ""}, {"name": "Background", "ar": "الخلفية", "movable": true, "why": ""}, {"name": "Body", "ar": "جسم الصفحة", "movable": true, "why": ""}, {"name": "VBox", "ar": "صندوق الخيارات", "movable": true, "why": ""}, {"name": "AudioCard", "ar": "كارت الصوت", "movable": false, "why": "داخل حاوية"}, {"name": "SocialCard", "ar": "كارت المتابعة", "movable": false, "why": "داخل حاوية"}, {"name": "YouTube", "ar": "زر يوتيوب", "movable": false, "why": "داخل حاوية"}]}, {"id": "pause", "ar": "قائمة الإيقاف", "file": "Pause Mineu.tscn", "elements": [{"name": "Backdrop", "ar": "التعتيم", "movable": true, "why": ""}, {"name": "Center", "ar": "المركز", "movable": true, "why": ""}, {"name": "Cards", "ar": "الكروت", "movable": true, "why": ""}, {"name": "Panel", "ar": "اللوحة", "movable": true, "why": ""}, {"name": "Title", "ar": "العنوان", "movable": false, "why": "داخل حاوية"}, {"name": "Back", "ar": "زر الرجوع", "movable": false, "why": "داخل حاوية"}, {"name": "Restart", "ar": "زر الإعادة", "movable": false, "why": "داخل حاوية"}, {"name": "Exit", "ar": "زر الخروج", "movable": false, "why": "داخل حاوية"}, {"name": "SettingsPanel", "ar": "لوحة الإعدادات", "movable": true, "why": ""}]}, {"id": "level_shop_overlay", "ar": "متجر داخل المرحلة", "file": "level_shop_overlay.tscn", "elements": [{"name": "Dim", "ar": "التعتيم", "movable": true, "why": ""}, {"name": "Panel", "ar": "اللوحة", "movable": true, "why": ""}, {"name": "Rows", "ar": "الصفوف", "movable": true, "why": ""}, {"name": "TitleLabel", "ar": "العنوان", "movable": true, "why": ""}, {"name": "CoinLabel", "ar": "عدّاد العملات", "movable": true, "why": ""}, {"name": "SkipButton", "ar": "زر التخطي", "movable": true, "why": ""}]}, {"id": "pregame_shop", "ar": "متجر قبل اللعب", "file": "pregame_shop.tscn", "elements": [{"name": "BackdropColor", "ar": "لون الخلفية", "movable": true, "why": ""}, {"name": "Backdrop", "ar": "الخلفية", "movable": true, "why": ""}, {"name": "ShopRoot", "ar": "جذر المتجر", "movable": true, "why": ""}, {"name": "Panel", "ar": "اللوحة", "movable": true, "why": ""}, {"name": "Rows", "ar": "الصفوف", "movable": true, "why": ""}, {"name": "CoinLabel", "ar": "عدّاد العملات", "movable": true, "why": ""}, {"name": "SkipButton", "ar": "زر التخطي", "movable": true, "why": ""}]}, {"id": "dialogue_screen", "ar": "شاشة الحوار", "file": "dialogue_screen.tscn", "elements": [{"name": "Panel", "ar": "اللوحة", "movable": true, "why": ""}, {"name": "TextLabel", "ar": "نص الحوار", "movable": true, "why": ""}, {"name": "ChoiceContainer", "ar": "خيارات الرد", "movable": true, "why": ""}, {"name": "Button1", "ar": "اختيار ١", "movable": false, "why": "داخل حاوية"}, {"name": "Button2", "ar": "اختيار ٢", "movable": false, "why": "داخل حاوية"}, {"name": "Button3", "ar": "اختيار ٣", "movable": false, "why": "داخل حاوية"}]}, {"id": "coodtxt", "ar": "شاشة الأكواد", "file": "coodtxt.tscn", "elements": [{"name": "Frame", "ar": "الإطار", "movable": true, "why": ""}, {"name": "Header", "ar": "العنوان", "movable": true, "why": ""}, {"name": "LineEdit", "ar": "خانة الكود", "movable": true, "why": ""}, {"name": "submit_button", "ar": "زر الإرسال", "movable": true, "why": ""}, {"name": "Button_Delete", "ar": "زر المسح", "movable": true, "why": ""}, {"name": "FeedbackLabel", "ar": "رسالة النتيجة", "movable": true, "why": ""}, {"name": "BackButton", "ar": "زر الرجوع", "movable": true, "why": ""}]}, {"id": "hud", "ar": "شريط اللعب", "file": "hud.tscn", "elements": [{"name": "CoinLabel", "ar": "عدّاد العملات", "movable": true, "why": ""}]}];
+const CODE_ELEMS = [{"name": "mailbox", "ar": "زر صندوق الرسايل"}, {"name": "gift_details", "ar": "تفاصيل الهدية"}, {"name": "daily_calendar", "ar": "التقويم اليومي"}, {"name": "revive_screen", "ar": "شاشة الإحياء"}, {"name": "reward_shop", "ar": "متجر مكافآت الإعلانات"}, {"name": "ad_wheel", "ar": "عجلة الإعلانات"}, {"name": "mail_badge", "ar": "شارة البريد"}, {"name": "ad_banner", "ar": "بانر الإعلان"}, {"name": "maintenance_bar", "ar": "شريط الصيانة"}, {"name": "lock_update_screen", "ar": "شاشة القفل والتحديث"}, {"name": "online_menu", "ar": "منيو الأونلاين والأصدقاء"}];
+function screenRows() {
+  const ui = uiObj();
+  const rows = [{ id: "mailbox", ar: "زر صندوق الرسايل", els: [{ name: "mailbox", ar: "زر صندوق الرسايل", movable: true }] }];
+  SCREENS.forEach(x => rows.push({ id: x.id, ar: x.ar, els: x.elements }));
+  rows.push({ id: "*", ar: "عناصر بتتولد من الكود", els: CODE_ELEMS.map(e => ({ name: e.name, ar: e.ar, movable: true })) });
+  Object.keys(ui).forEach(k => {
+    if (k === "mailbox" || k === "*") return;
+    if (rows.some(r => r.id === k)) return;
+    rows.push({ id: k, ar: k, els: Object.keys(ui[k] || {}).map(n => ({ name: n, ar: n, movable: true })) });
+  });
+  return rows;
+}
+function dragTargets() {
+  const id = S.screen || "mailbox";
+  const row = screenRows().filter(r => r.id === id)[0];
+  if (!row) return [{ key: "mailbox", label: "زر صندوق الرسايل", screen: null, node: null, movable: true }];
+  const ui = uiObj();
+  const out = row.els.map(e => ({
+    key: id === "mailbox" ? "mailbox" : "node|" + id + "|" + e.name,
+    label: e.ar || e.name, name: e.name, ar: e.ar || e.name, movable: e.movable !== false, why: e.why || "",
+    screen: id === "mailbox" ? null : id, node: id === "mailbox" ? null : e.name
+  }));
+  if (id !== "mailbox") {
+    const bucket = ui[id] || {};
+    Object.keys(bucket).forEach(n => {
+      if (row.els.some(e => e.name === n)) return;
+      out.push({ key: "node|" + id + "|" + n, label: n, name: n, ar: n, movable: true, why: "", screen: id, node: n });
+    });
+  }
+  return out;
+}
+function renderScreens() {
+  const box = $("scr-list");
+  if (!box) return;
+  box.innerHTML = "";
+  const ui = uiObj();
+  screenRows().forEach(r => {
+    const item = el("div", "item");
+    const head = el("div", "head");
+    head.appendChild(el("div", "ttl", esc(r.ar)));
+    const act = el("div", "act");
+    let moved = 0;
+    if (r.id === "mailbox") { if (ui.mailbox) moved = 1; }
+    else { moved = Object.keys(ui[r.id] || {}).length; }
+    act.appendChild(el("span", "chip " + (moved ? "gold" : "off"), moved ? moved + " متظبط" : "لسه زي ما هو"));
+    head.appendChild(act);
+    item.appendChild(head);
+    item.style.cursor = "pointer";
+    item.onclick = () => openScreen(r.id);
+    box.appendChild(item);
+  });
+}
+function openScreen(id) {
+  S.screen = id;
+  const row = screenRows().filter(r => r.id === id)[0];
+  $("scr-pick").classList.add("hidden");
+  $("scr-edit").classList.remove("hidden");
+  $("scr-title").textContent = row ? row.ar : id;
+  $("frame-tag").textContent = row ? row.ar : id;
+  renderDrag(); renderElemRows(); window.scrollTo(0, 0);
+}
+function scrBack() {
+  $("scr-edit").classList.add("hidden");
+  $("scr-pick").classList.remove("hidden");
+  S.screen = null;
+  renderScreens();
+}
+function renderElemRows() {
+  const box = $("scr-elems");
+  if (!box) return;
+  box.innerHTML = "";
+  const sel = $("drag-target");
+  dragTargets().forEach(t => {
+    const item = el("div", "item");
+    const head = el("div", "head");
+    head.appendChild(el("div", "ttl", esc(t.ar || t.label)));
+    const act = el("div", "act");
+    if (t.movable === false) act.appendChild(el("span", "chip off", "داخل حاوية"));
+    else if (t.key === sel.value) act.appendChild(el("span", "chip gold", "مختار"));
+    head.appendChild(act);
+    item.appendChild(head);
+    item.style.cursor = "pointer";
+    if (t.key === sel.value) item.style.borderColor = "var(--gold)";
+    item.onclick = () => {
+      sel.value = t.key;
+      $("drag-note").textContent = t.movable === false
+        ? "ده جوه حاوية — مش بيتحرك بالسحب لأن الحاوية هي اللي بتحدد مكانه، بس تقدر تخفيه."
+        : "اسحبي المربع الذهبي. التغيير بيتسجل على طول وتقدري تحفظيه من تحت.";
+      renderElemRows(); drawFrame();
+    };
+    box.appendChild(item);
+  });
+}
+function currentTarget() {
+  const sel = $("drag-target");
+  const list = dragTargets();
+  return list.find(t => t.key === sel.value) || list[0];
+}
+function renderDrag() {
+  const sel = $("drag-target");
+  if (!sel) return;
+  const list = dragTargets();
+  const keep = sel.value;
+  sel.innerHTML = "";
+  list.forEach(t => {
+    const o = el("option", null, esc(t.label));
+    o.value = t.key;
+    sel.appendChild(o);
+  });
+  if (list.some(t => t.key === keep)) sel.value = keep;
+  drawFrame();
+}
+function drawFrame() {
+  const frame = $("frame");
+  Array.from(frame.querySelectorAll(".el")).forEach(n => n.remove());
+  const W = frame.clientWidth || 360;
+  const sc = W / SCREEN_W;
+  const list = dragTargets();
+  const cur = currentTarget();
+  const shown = list.filter(t => t === cur || t.screen === null || t.screen === "Control" || t.screen === "*");
+  shown.forEach((t) => {
+    const r = targetRect(t);
+    const b = el("div", "el", esc(t.key === "mailbox" ? "البريد" : t.node));
+    b.style.left = (r.x * sc) + "px";
+    b.style.top = (r.y * sc) + "px";
+    b.style.width = Math.max(28, r.w * sc) + "px";
+    b.style.height = Math.max(24, r.h * sc) + "px";
+    if (r.hidden) b.style.opacity = ".35";
+    if (t === cur) b.classList.add("sel");
+    b.dataset.key = t.key;
+    frame.appendChild(b);
+    attachDrag(b, t, sc);
+  });
+  const r = targetRect(cur);
+  $("ro-x").textContent = Math.round(r.x);
+  $("ro-y").textContent = Math.round(r.y);
+  $("ro-s").textContent = Math.round(r.w) + "×" + Math.round(r.h);
+  $("drag-note").innerHTML = cur.key === "mailbox"
+    ? "ده زر البريد في الشاشة الرئيسية. اسحبيه لأي مكان، والأرقام بتتحدّث معاك."
+    : "العنصر ده في الشاشة «" + esc(cur.screen) + "». السحب بيحدد مكانه على الشاشة كلها.";
+}
+function attachDrag(box, t, sc) {
+  let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  box.addEventListener("pointerdown", (e) => {
+    dragging = true; box.setPointerCapture(e.pointerId);
+    sx = e.clientX; sy = e.clientY;
+    const r = targetRect(t); ox = r.x; oy = r.y;
+    $("drag-target").value = t.key;
+  });
+  box.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const nx = ox + (e.clientX - sx) / sc;
+    const ny = oy + (e.clientY - sy) / sc;
+    box.style.left = Math.max(0, nx * sc) + "px";
+    box.style.top = Math.max(0, ny * sc) + "px";
+    $("ro-x").textContent = Math.round(nx);
+    $("ro-y").textContent = Math.round(ny);
+  });
+  const end = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    const nx = ox + (e.clientX - sx) / sc;
+    const ny = oy + (e.clientY - sy) / sc;
+    setTargetPos(t, nx, ny);
+    markDirty();
+    drawFrame();
+  };
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", end);
+}
+
+/* ---------- متقدم ---------- */
+function renderAdv() {
+  $("adv-json").value = stringify(S.work.config);
+  renderPatchNow();
+  $("files-info").innerHTML = "config.json · gifts.json · codes.json · catalog.json · patches/<br>آخر حفظ: " +
+    (S.lastCommit ? '<span class="mono">' + esc(S.lastCommit) + "</span>" : "لسه محصلش في الجلسة دي");
+}
+/* ---------- رسم: البيانات ---------- */
+const LEVEL_DEFAULT = ["غابة الهمس", "كهف الأصداء", "مدينة الشيطان", "قلعة اللهب", "وادي البلور", "شعاب الغرق", "مغارة المرجان", "أعماق الهاوية", "مصر", "قلعة العملاق", "عرين العملاق"];
+const HAND_DEFAULT = [
+  { id: "dive_strike", name: "الهبوط الهجومي", price: 30 },
+  { id: "charged_punch", name: "اليد المشحونة", price: 90 },
+  { id: "slide_punch", name: "سرعة البرق", price: 60 }
+];
+const DAILY_FIELDS = [
+  ["day_coins", "عملات الدخول اليومي", 10],
+  ["week_coins", "جائزة اليوم السابع", 50],
+  ["free_skin_price", "سعر السكن المجاني", 50],
+  ["wheel_coins", "خانة العجلة العادية", 10],
+  ["wheel_bonus_coins", "خانة العجلة المكافأة", 50]
+];
+function dataBox() { const c = S.work.config; return (c.data && typeof c.data === "object") ? c.data : {}; }
+function dataWrite() { const c = S.work.config; c.data = (c.data && typeof c.data === "object") ? c.data : {}; return c.data; }
+function dataHand(id) { const d = dataBox(); const arr = Array.isArray(d.hand_skills) ? d.hand_skills : []; for (let i = 0; i < arr.length; i++) if (String(arr[i].id) === id) return arr[i]; return null; }
+function setHand(id, key, val) {
+  const d = dataWrite();
+  d.hand_skills = Array.isArray(d.hand_skills) ? d.hand_skills : [];
+  let row = null;
+  for (let i = 0; i < d.hand_skills.length; i++) if (String(d.hand_skills[i].id) === id) row = d.hand_skills[i];
+  if (!row) { row = { id: id }; d.hand_skills.push(row); }
+  row[key] = val;
+  markDirty();
+}
+function renderData() {
+  const hl = $("hand-list"); hl.innerHTML = "";
+  HAND_DEFAULT.forEach((h) => {
+    const row = dataHand(h.id);
+    const box = el("div", "item");
+    box.appendChild(el("div", "ttl", esc(h.name) + " · " + h.id));
+    const fName = el("input"); fName.type = "text"; fName.value = row && row.name != null ? row.name : h.name;
+    const fPrice = el("input"); fPrice.type = "number"; fPrice.min = "0"; fPrice.value = row && row.price != null ? row.price : h.price;
+    const fDesc = el("input"); fDesc.type = "text"; fDesc.value = row && row.desc != null ? row.desc : ""; fDesc.placeholder = "الشرح (اختياري)";
+    fName.oninput = () => setHand(h.id, "name", fName.value);
+    fPrice.oninput = () => setHand(h.id, "price", num(fPrice.value));
+    fDesc.oninput = () => setHand(h.id, "desc", fDesc.value);
+    hl.appendChild(box);
+    const add = (label, input) => { box.appendChild(el("label", null, label)); box.appendChild(input); };
+    add("الاسم", fName); add("السعر", fPrice); add("الشرح", fDesc);
+  });
+
+  const ll = $("level-list"); ll.innerHTML = "";
+  const d0 = dataBox();
+  const names = (d0.level_names && typeof d0.level_names === "object") ? d0.level_names : {};
+  for (let n = 1; n <= LEVEL_DEFAULT.length; n++) {
+    const f = el("input"); f.type = "text";
+    f.value = names[String(n)] != null ? names[String(n)] : LEVEL_DEFAULT[n - 1];
+    f.oninput = () => { const d = dataWrite(); d.level_names = (d.level_names && typeof d.level_names === "object") ? d.level_names : {}; d.level_names[String(n)] = f.value; markDirty(); };
+    ll.appendChild(el("label", null, "المرحلة " + n));
+    ll.appendChild(f);
+  }
+
+  const dl = $("daily-box"); dl.innerHTML = "";
+  DAILY_FIELDS.forEach((fdef) => {
+    const key = fdef[0];
+    const f = el("input"); f.type = "number"; f.min = "0";
+    const d = dataBox();
+    f.value = d[key] != null ? d[key] : fdef[2];
+    f.oninput = () => { const dd = dataWrite(); dd[key] = num(f.value); markDirty(); };
+    dl.appendChild(el("label", null, fdef[1]));
+    dl.appendChild(f);
+  });
+
+  const nf = $("noadv-input");
+  const cur = dataBox().no_ad_revive_levels;
+  nf.value = Array.isArray(cur) ? cur.join(", ") : "3, 11";
+  nf.oninput = () => {
+    const parts = nf.value.split(",").map(x => num(x, -1)).filter(x => x > 0);
+    const dd = dataWrite(); dd.no_ad_revive_levels = parts; markDirty();
+  };
+}
+
+function renderAll() {
+  renderMain(); renderGifts(); renderCodes(); renderShop(); renderTexts(); renderDrag(); renderScreens(); renderElemRows(); renderData(); renderAdv();
+  markDirty();
+}
+
+/* ---------- تابات ---------- */
+const TILES = [
+  ["main", "🛠", "الصيانة", "قفل اللعبة، العدّاد، والرسالة"],
+  ["gifts", "🎁", "الهدايا", "ابعتي عملات أو عناصر للاعبين"],
+  ["codes", "🔑", "الأكواد", "أكواد اللعبة وجايزتها"],
+  ["shop", "🛒", "المتجر", "أسعار العناصر"],
+  ["texts", "💬", "النصوص", "بدّلي كلام اللعبة"],
+  ["drag", "🎯", "الأماكن", "حرّكي أزرار الشاشة"],
+  ["data", "📊", "البيانات", "أسماء المراحل والمكافآت"],
+  ["adv", "⚙", "إعدادات إضافية", "التحديث، الملفات، والمفتاح"]
+];
+function renderTiles() {
+  const box = $("tiles");
+  if (!box || box.childElementCount) return;
+  TILES.forEach(t => {
+    const d = el("div", "tile");
+    d.innerHTML = '<div class="ic">' + t[1] + '</div><div class="t">' + t[2] + "</div><div class=\"d\">" + t[3] + "</div>";
+    d.onclick = () => openTab(t[0]);
+    box.appendChild(d);
+  });
+}
+function openTab(name) {
+  const isHome = name === "home";
+  renderTiles();
+  $("tabs").classList.toggle("hidden", !isHome);
+  $("sections").classList.toggle("hidden", isHome);
+  $("crumb").classList.toggle("hidden", isHome);
+  if (isHome) $("bar").classList.add("hidden"); else $("bar").classList.remove("hidden");
+  document.querySelectorAll(".sec").forEach(x => x.classList.toggle("on", x.id === "sec-" + name));
+  const t = TILES.filter(x => x[0] === name)[0];
+  $("crumb-title").textContent = t ? t[2] : "";
+  try { localStorage.setItem(TAB_KEY, name); } catch (e) {}
+  window.scrollTo(0, 0);
+  try {
+    if (S.loaded && !NAV_FROM_POP) {
+      if (isHome) history.replaceState({ s: "home" }, "", location.pathname + location.search);
+      else if (location.hash !== "#" + name) history.pushState({ s: name }, "", "#" + name);
+    }
+  } catch (e) {}
+  if (name === "drag") requestAnimationFrame(drawFrame);
+}
+$("back").onclick = () => openTab("home");
+$("tabs").addEventListener("click", (e) => {
+  const t = e.target.closest(".tab");
+  if (!t) return;
+  openTab(t.dataset.sec);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ---------- المفتاح ---------- */
+$("key-link").href = TOKEN_URL;
+async function tryKey(key, msgBox, inputBox) {
+  if (!key || key.length < 20) { $(msgBox).textContent = "المفتاح شكله مش كامل. انسخيه كله من جيت هاب."; return; }
+  $(msgBox).textContent = "بنتأكد من المفتاح…";
+  TOKEN = key;
+  try {
+    await loadAll();
+    saveToken(key);
+    if (inputBox) $(inputBox).value = "";
+    $(msgBox).textContent = "";
+    setStatus("متصل", true);
+    restoreTab();
+  } catch (err) {
+    TOKEN = "";
+    const m = String(err.message || err);
+    $(msgBox).innerHTML = m === "TOKEN_BAD"
+      ? "المفتاح مش مقبول. اتأكدي إنك نسختيه كله، وإن <b>public_repo</b> معلّم عليه وقت الإنشاء."
+      : "مشكلة: " + esc(m);
+  }
+}
+function restoreTab() {
+  let t = "main";
+  try { t = localStorage.getItem(TAB_KEY) || "home"; } catch (e) {}
+  if (!$("sec-" + t)) t = "main";
+  openTab(t);
+}
+$("setup-save").onclick = () => tryKey($("setup-key").value.trim(), "setup-msg", "setup-key");
+$("key-change").onclick = () => tryKey($("new-key").value.trim(), "key-msg", "new-key");
+$("key-forget").onclick = () => {
+  forgetToken(); TOKEN = "";
+  showSetup("المفتاح اتشال من التليفون. حطي واحد جديد في الخانة اللي فوق.");
+  setStatus("محتاجة مفتاح", false);
+};
+
+/* ---------- تنبيه صغير ---------- */
+let _toastT = null;
+function toast(msg) {
+  let n = $("toast");
+  if (!n) { n = el("div"); n.id = "toast"; document.body.appendChild(n); }
+  n.textContent = msg;
+  n.classList.add("on");
+  clearTimeout(_toastT);
+  _toastT = setTimeout(() => n.classList.remove("on"), 2600);
+}
+
+/* ---------- الصيانة ---------- */
+$("btn-locked").onclick = () => {
+  S.work.config.locked = !S.work.config.locked;
+  toast(S.work.config.locked ? "تم تفعيل وضع الصيانة" : "تم إيقاف وضع الصيانة");
+  renderMain(); markDirty();
+};
+$("btn-online").onclick = () => {
+  S.work.config.online_locked = !S.work.config.online_locked;
+  toast(S.work.config.online_locked ? "تم إيقاف الأونلاين" : "تم تشغيل الأونلاين");
+  renderMain(); markDirty();
+};
+$("in-maint-at").oninput = () => { S.work.config.maintenance_at = dtToText($("in-maint-at").value); explainMaint(); markDirty(); };
+$("maint-clear").onclick = () => { $("in-maint-at").value = ""; S.work.config.maintenance_at = ""; explainMaint(); markDirty(); };
+$("maint-2min").onclick = () => {
+  const d = new Date(Date.now() + 120000), p = (n) => String(n).padStart(2, "0");
+  const v = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+  $("in-maint-at").value = v; S.work.config.maintenance_at = dtToText(v); explainMaint(); markDirty();
+};
+numField($("g-coins"), () => {}, { min: 0, max: 1000000000 });
+$("in-maint-note").oninput = () => { S.work.config.maintenance_note = $("in-maint-note").value; markDirty(); };
+$("in-announce").oninput = () => { S.work.config.announcement = $("in-announce").value; markDirty(); };
+$("in-message").oninput = () => { S.work.config.message = $("in-message").value; markDirty(); };
+numField($("in-minver"), (n) => { S.work.config.min_version = n; markDirty(); }, { min: 0, max: 999999 });
+numField($("in-latver"), (n) => { S.work.config.latest_version = n; markDirty(); }, { min: 0, max: 999999 });
+$("in-upurl").oninput = () => { S.work.config.update_url = $("in-upurl").value; markDirty(); };
+
+/* ---------- إضافة ---------- */
+$("code-add").onclick = () => {
+  const note = $("code-note");
+  note.textContent = ""; note.className = "hint";
+  const v = $("code-new").value.trim().toUpperCase().replace(/\s+/g, "");
+  if (!v) { note.textContent = "اكتبي الكود الأول."; return; }
+  if (!/^[A-Z0-9_-]+$/.test(v)) { note.textContent = "الكود بحروف إنجليزي وأرقام بس — من غير مسافات ولا رموز."; return; }
+  S.work.codes.codes = S.work.codes.codes || [];
+  if (S.work.codes.codes.some(c => codeText(c).toUpperCase() === v)) { note.textContent = "الكود «" + v + "» موجود بالفعل في القايمة."; return; }
+  S.work.codes.codes.push({ code: v, type: "coins", amount: 100, uses: 1, id: "" });
+  $("code-new").value = ""; renderCodes(); markDirty();
+  note.textContent = "اتضاف «" + v + "» — لسه محتاج حفظ.";
+};
+function freeKey(obj, base) { let k = base, i = 2; while (Object.prototype.hasOwnProperty.call(obj, k)) k = base + " " + i++; return k; }
+$("price-add").onclick = () => { S.work.catalog.prices = S.work.catalog.prices || {}; S.work.catalog.prices[freeKey(S.work.catalog.prices, "عنصر جديد")] = 0; renderShop(); markDirty(); };
+$("shop-hide").onclick = () => { const v = $("shop-item").value.trim(); if (!v) return; S.work.catalog.hide = S.work.catalog.hide || []; if (S.work.catalog.hide.indexOf(v) === -1) S.work.catalog.hide.push(v); $("shop-item").value = ""; renderShop(); markDirty(); };
+$("shop-show").onclick = () => { const v = $("shop-item").value.trim(); if (!v) return; S.work.catalog.show = S.work.catalog.show || []; if (S.work.catalog.show.indexOf(v) === -1) S.work.catalog.show.push(v); $("shop-item").value = ""; renderShop(); markDirty(); };
+$("name-add").onclick = () => { S.work.catalog.names = S.work.catalog.names || {}; S.work.catalog.names[freeKey(S.work.catalog.names, "اسم جديد")] = ""; renderShop(); markDirty(); };
+$("text-add").onclick = () => {
+  S.work.config.texts = S.work.config.texts || {};
+  S.work.config.texts[freeKey(S.work.config.texts, "نص جديد")] = "";
+  renderTexts(); markDirty();
+  const ins = $("text-list").querySelectorAll("input");
+  if (ins.length) { const last = ins[ins.length - 1]; last.focus(); if (last.select) last.select(); }
+};
+
+/* ---------- السحب ---------- */
+$("drag-target").onchange = () => { renderElemRows(); drawFrame(); };
+$("scr-back").onclick = () => scrBack();
+$("drag-reset").onclick = () => {
+  const t = currentTarget();
+  const ui = uiObj();
+  if (t.key === "mailbox") { if (ui.mailbox) { delete ui.mailbox.pos; delete ui.mailbox.size; delete ui.mailbox.hidden; if (!Object.keys(ui.mailbox).length) delete ui.mailbox; } }
+  else if (ui[t.screen] && ui[t.screen][t.node]) { const r = ui[t.screen][t.node]; delete r.gpos; delete r.pos; delete r.size; delete r.visible; if (!Object.keys(r).length) { delete ui[t.screen][t.node]; if (!Object.keys(ui[t.screen]).length) delete ui[t.screen]; } }
+  markDirty(); renderDrag();
+};
+$("drag-hide").onclick = () => {
+  const t = currentTarget(); const ui = uiObj();
+  const r = targetRect(t);
+  if (t.key === "mailbox") { ui.mailbox = ui.mailbox || {}; ui.mailbox.hidden = !r.hidden; }
+  else { ui[t.screen][t.node].visible = r.hidden; }
+  toast("تم رجوع العنصر لمكانه");
+  markDirty(); renderDrag();
+};
+$("node-add").onclick = () => {
+  const sc = $("node-screen").value.trim() || "Control";
+  const nd = $("node-name").value.trim();
+  if (!nd) { $("drag-note").textContent = "اكتبي اسم العنصر الأول."; return; }
+  const ui = uiObj(); ui[sc] = ui[sc] || {};
+  const w = num($("node-w").value, 128) || 128, h = num($("node-h").value, 128) || 128;
+  ui[sc][nd] = ui[sc][nd] || {};
+  if (!ui[sc][nd].size) ui[sc][nd].size = [w, h];
+  $("node-name").value = ""; $("node-w").value = ""; $("node-h").value = "";
+  renderDrag();
+  $("drag-target").value = "node|" + sc + "|" + nd;
+  drawFrame(); markDirty();
+};
+window.addEventListener("resize", () => { if ($("sec-drag").classList.contains("on")) drawFrame(); });
+
+/* ---------- متقدم ---------- */
+let ADV_CONFIRM = "";
+$("more-main").onclick = () => {
+  const b = $("main-more");
+  b.classList.toggle("hidden");
+  $("more-main").textContent = b.classList.contains("hidden") ? "إعدادات نادرة (تحديث إجباري، اللعب الجماعي، المفتاح)" : "إخفاء الإعدادات النادرة";
+};
+$("more-gift").onclick = () => {
+  const b = $("gift-more");
+  b.classList.toggle("hidden");
+  $("more-gift").textContent = b.classList.contains("hidden") ? "خيارات زيادة (اسم، سكن، مهارة، رسالة، آخر يوم)" : "إخفاء الخيارات الزيادة";
+};
+$("adv-check").onclick = () => {
+  try {
+    const o = JSON.parse($("adv-json").value);
+    if (typeof o !== "object" || Array.isArray(o) || !o) throw new Error("لازم يكون كائن {}");
+    const dropped = Object.keys(S.base.config || {}).filter(k => !(k in o));
+    const critical = ["texts", "ui", "patch_version", "patch_url", "patch_sha256", "locked", "maintenance_at"].filter(k => dropped.indexOf(k) !== -1);
+    if (critical.length && ADV_CONFIRM !== "yes") {
+      ADV_CONFIRM = "yes";
+      $("adv-msg").innerHTML = '<span style="color:var(--bad)">النسخة دي هتشيل من اللعبة: ' + esc(critical.join(" · ")) + '</span><br><span class="hint">لو ده مقصود، دوسي «راجعي التنسيق» تاني.</span>';
+      return;
+    }
+    ADV_CONFIRM = "";
+    S.work.config = o;
+    renderMain(); renderTexts(); renderDrag(); markDirty();
+    $("adv-msg").innerHTML = '<span style="color:var(--ok)">التنسيق سليم ✓</span>' + (dropped.length ? '<br><span class="hint">هيتشال: ' + esc(dropped.join(" · ")) + "</span>" : "");
+  } catch (e) {
+    $("adv-msg").innerHTML = '<span style="color:var(--bad)">فيه غلطة: ' + esc(e.message) + "</span>";
+  }
+};
+$("adv-reset").onclick = () => { S.work.config = clone(S.base.config); renderAll(); $("adv-msg").textContent = "رجعت لنسخة السيرفر."; };
+$("reload-all").onclick = async () => { try { await loadAll(); } catch (e) { alert("مشكلة في القراءة: " + e.message); } };
+
+
+/* ---------- الباتش ---------- */
+let PATCH_BUF = null, PATCH_HASH = "", PATCH_BYTES = 0, PATCH_NAME = "";
+const PATCH_MAX = 40 * 1024 * 1024;
+
+function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(2) + " ميجا" : Math.max(1, Math.round(n / 1024)) + " كيلو"; }
+async function sha256hex(buf) {
+  const d = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(d)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function b64bytes(u8) {
+  let bin = ""; const chunk = 0x8000;
+  for (let i = 0; i < u8.length; i += chunk) bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+  return btoa(bin);
+}
+async function ghPutRaw(path, b64, sha, message) {
+  const body = { message, content: b64, branch: BRANCH };
+  if (sha) body.sha = sha;
+  const r = await fetch(`${API}${path}`, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (r.status === 401) throw new Error("TOKEN_BAD");
+  if (r.status === 409) throw new Error("CONFLICT");
+  if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch (e) {} throw new Error(`PUT ${path} ${r.status} ${m}`); }
+  return await r.json();
+}
+function nextPatchVersion() { return num((S.work.config || {}).patch_version, 0) + 1; }
+function renderPatchNow() {
+  const c = S.work.config || {};
+  const v = num(c.patch_version, 0);
+  const box = $("patch-now");
+  if (!v) { box.innerHTML = "مفيش باتش منشور دلوقتي. أول باتش هيتنشر كنسخة <b>1</b>."; return; }
+  box.innerHTML = "المنشور دلوقتي: النسخة <b>" + v + "</b>" +
+    (c.patch_sha256 ? ' · بصمة <span class="mono">' + esc(String(c.patch_sha256).slice(0, 12)) + "…</span>" : "") +
+    (c.patch_url ? ' · <span class="mono">' + esc(String(c.patch_url).split("/").pop()) + "</span>" : "") +
+    "<br>الباتش الجاي هيتنشر كنسخة <b>" + (v + 1) + "</b>.";
+}
+$("patch-pick").onclick = () => $("patch-file").click();
+$("patch-file").onchange = async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  $("patch-msg").textContent = "بنتأكد من الملف…";
+  PATCH_BUF = null; PATCH_HASH = ""; PATCH_BYTES = 0; PATCH_NAME = "";
+  if (!/\.pck$/i.test(f.name)) { $("patch-msg").innerHTML = '<span style="color:var(--bad)">ده مش ملف باتش. لازم يكون اسمه بينتهي بـ .pck ويطلع من جودوت.</span>'; return; }
+  if (f.size > PATCH_MAX) { $("patch-msg").innerHTML = '<span style="color:var(--bad)">الملف كبير (' + fmtSize(f.size) + "). خليه أصغر من 40 ميجا عشان اللاعبين ينزّلوه.</span>"; return; }
+  const buf = await f.arrayBuffer();
+  const head = new Uint8Array(buf.slice(0, 4));
+  const magic = String.fromCharCode(head[0], head[1], head[2], head[3]);
+  if (magic !== "GDPC") { $("patch-msg").innerHTML = '<span style="color:var(--bad)">الملف مش باتش جودوت سليم. اختاري الملف اللي بينتج من جودوت بصيغة pck.</span>'; return; }
+  PATCH_BUF = buf; PATCH_BYTES = f.size; PATCH_NAME = f.name;
+  PATCH_HASH = await sha256hex(buf);
+  $("patch-name").textContent = f.name;
+  $("patch-size").textContent = fmtSize(f.size);
+  $("patch-ver").textContent = "هتتنشر كنسخة " + nextPatchVersion();
+  $("patch-hash").textContent = "sha256: " + PATCH_HASH;
+  $("patch-info").classList.remove("hidden");
+  $("patch-msg").textContent = "";
+};
+$("patch-go").onclick = async () => {
+  if (!PATCH_BUF) return;
+  const v = nextPatchVersion();
+  const path = "patches/patch_v" + v + ".pck";
+  const url = PAGES + path;
+  $("patch-go").disabled = true;
+  $("patch-msg").innerHTML = '<span class="spin"></span> بنرفع الملف على جيت هاب… (' + fmtSize(PATCH_BYTES) + ")";
+  try {
+    await ghPutRaw(path, b64bytes(new Uint8Array(PATCH_BUF)), null, "باتش جديد: النسخة " + v);
+    $("patch-msg").innerHTML = '<span class="spin"></span> بنكتب النسخة الجديدة في إعدادات اللعبة…';
+    const fresh = await ghGet("config.json");
+    const cur = fresh ? JSON.parse(fresh.text || "{}") : {};
+    cur.patch_version = v;
+    cur.patch_url = url;
+    cur.patch_sha256 = PATCH_HASH;
+    await ghPut("config.json", stringify(cur), fresh ? fresh.sha : null, "لوحة التحكم: نشر باتش النسخة " + v);
+    S.base.config = clone(cur);
+    S.work.config = clone(cur);
+    renderMain(); renderPatchNow(); markDirty();
+    $("patch-msg").innerHTML = '<span class="spin"></span> بنستنى جيت هاب ينشر الملف… (ممكن ياخد دقيقة)';
+    const live = await waitPatchLive(v, url, PATCH_BYTES);
+    $("patch-msg").innerHTML = live
+      ? '<div class="good"><b>الباتش بقى جاهز.</b> النسخة ' + v + ' موجودة على النت، وأي لاعب يفتح اللعبة هياخدها أوتوماتيك. البصمة: <span class="mono">' + PATCH_HASH.slice(0, 16) + '…</span></div>'
+      : '<div class="note">الملف اترفع والإعدادات اتكتبت، بس النشر لسه. استني دقيقة وجرّبي «اقرأي كل حاجة من السيرفر من جديد».</div>';
+    setStatus(live ? "متصل · باتش جديد جاهز" : "متصل · مستني النشر", true);
+  } catch (err) {
+    const m = String(err.message || err);
+    $("patch-msg").innerHTML = '<div class="note">' + esc(m === "TOKEN_BAD" ? "المفتاح مش مقبول أو انتهى." : m) + "</div>";
+  } finally {
+    $("patch-go").disabled = false;
+  }
+};
+async function waitPatchLive(v, url, bytes) {
+  const end = Date.now() + 180000;
+  while (Date.now() < end) {
+    try {
+      const c = await fetch(PAGES + "config.json?cb=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+      if (Number(c.patch_version) === v && String(c.patch_sha256) === PATCH_HASH) {
+        const r = await fetch(url + "?cb=" + Date.now(), { cache: "no-store" });
+        if (r.ok) { const b = await r.arrayBuffer(); if (b.byteLength === bytes) return true; }
+      }
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 4000));
+  }
+  return false;
+}
+
+/* ---------- الحفظ ---------- */
+const LABELS = {
+  locked: "قفل اللعبة", maintenance_at: "ميعاد الصيانة", maintenance_note: "كلام الصيانة",
+  announcement: "الإعلان", message: "الرسالة", online_locked: "قفل الأونلاين",
+  min_version: "أقل نسخة مسموحة", latest_version: "آخر نسخة", update_url: "رابط التحديث",
+  texts: "النصوص", ui: "أماكن العناصر", prices: "الأسعار", hide: "عناصر مخفية",
+  show: "عناصر مرجّعة", names: "أسماء بديلة", codes: "الأكواد", gifts: "الهدايا",
+  version: "رقم الملف", reserved: "أسماء محجوزة", badges: "الشارات",
+  patch_version: "نسخة المحتوى", patch_url: "رابط المحتوى", patch_sha256: "بصمة المحتوى"
+};
+function short(v) {
+  if (v === undefined) return "—";
+  if (v === "") return "(فاضي)";
+  if (typeof v === "object") { const s = JSON.stringify(v); return s.length > 90 ? s.slice(0, 90) + "…" : s; }
+  const s = String(v);
+  return s.length > 90 ? s.slice(0, 90) + "…" : s;
+}
+function diffHtml() {
+  const changes = changedFiles();
+  if (!changes.length) return '<div class="hint">مفيش تغييرات.</div>';
+  let html = "";
+  for (const ch of changes) {
+    html += '<div class="diff"><div class="k">' + esc(ch.file) + "</div>";
+    for (const k of ch.keys) {
+      html += '<div class="line">' + esc(LABELS[k] || k) + ": <span class=\"old\">" + esc(short(S.base[ch.key][k])) +
+        '</span> <span class="new">' + esc(short(S.work[ch.key][k])) + "</span></div>";
+    }
+    if (ch.key === "gifts") {
+      for (const g of giftAdditions()) {
+        html += '<div class="line"><span class="new">هدية جديدة: ' + esc(String(g.to_code || g.to_name || g.to || "للكل")) + " · " + num(g.coins) + " عملة</span></div>";
+      }
+      for (const g of giftRemovals()) {
+        html += '<div class="line"><span class="old">هتتشال: ' + esc(String(g.to_code || g.to_name || g.to || "للكل")) + " · " + num(g.coins) + " عملة · " + esc(String(g.id || "")) + "</span></div>";
+      }
+    }
+    html += "</div>";
+  }
+  return html;
+}
+function commitMsg(changes) {
+  const names = [];
+  for (const c of changes) for (const k of c.keys) names.push(LABELS[k] || k);
+  return "لوحة التحكم: " + names.slice(0, 6).join(" · ");
+}
+async function waitLive(changes) {
+  const deadline = Date.now() + 120000;
+  const want = changes.map(c => ({ file: c.file, key: c.key, keys: c.keys }));
+  while (Date.now() < deadline) {
+    let ok = true;
+    for (const w of want) {
+      try {
+        const r = await fetch(`${PAGES}${w.file}?cb=${Date.now()}`, { cache: "no-store" });
+        if (!r.ok) { ok = false; continue; }
+        const j = await r.json();
+        for (const k of w.keys) if (JSON.stringify(j[k]) !== JSON.stringify(S.work[w.key][k])) ok = false;
+      } catch (e) { ok = false; }
+    }
+    if (ok) return true;
+    await new Promise(r => setTimeout(r, 3000));
+  }
+  return false;
+}
+async function doSave() {
+  if (S.saving) return;
+  const bad = badFields();
+  if (bad) {
+    $("sheet-title").textContent = "فيه خانة غلط";
+    $("sheet-body").innerHTML = '<div class="note">فيه ' + bad + ' خانة رقمها مش صح (معلّمة بالأحمر). صلّحيها الأول — مش هحفظ رقم غلط.</div>';
+    $("sheet-ok").classList.add("hidden");
+    $("sheet-cancel").textContent = "تمام";
+    return;
+  }
+  const changes = changedFiles();
+  if (!changes.length) return;
+  S.saving = true; markDirty();
+  $("sheet-title").textContent = "بنحفظ…";
+  $("sheet-body").innerHTML = '<div class="hint"><span class="spin"></span> بنكتب على جيت هاب…</div>';
+  $("sheet-ok").classList.add("hidden");
+  const commits = [];
+  try {
+    for (const ch of changes) {
+      const fresh = await ghGet(ch.file);
+      const freshObj = fresh ? JSON.parse(fresh.text || "{}") : {};
+      const merged = ch.key === "gifts" ? mergeGifts(freshObj, S.work.gifts, S.base.gifts) : mergeInto(freshObj, S.work[ch.key], S.base[ch.key]);
+      const text = stringify(merged);
+      JSON.parse(text);
+      if (fresh && text === fresh.text) { S.base[ch.key] = merged; continue; }
+      const res = await ghPut(ch.file, text, fresh ? fresh.sha : null, commitMsg([ch]));
+      commits.push({ file: ch.file, sha: res.commit.sha, url: res.commit.html_url });
+      S.base[ch.key] = merged;
+      S.baseText = S.baseText || {};
+      S.baseText[ch.key] = text;
+    }
+    S.work = clone(S.base);
+    S.lastCommit = commits.length ? commits[0].sha.slice(0, 7) : "";
+    renderAll();
+    let html = commits.length
+      ? commits.map(c => '<div class="good">اتحفظ ✓ — <span class="mono">' + esc(c.file) + '</span> · كوميت <a href="' + c.url + '" target="_blank" rel="noopener" class="mono">' + esc(c.sha.slice(0, 7)) + "</a></div>").join("")
+      : '<div class="hint">مفيش حاجة اتغيرت على السيرفر.</div>';
+    $("sheet-title").textContent = "اتحفظ ✓";
+    $("sheet-body").innerHTML = html + '<div class="hint" id="live-note"><span class="spin"></span> بنستنى جيت هاب ينشر التغيير في الخلفية. مش لازم تستني هنا — هقولك أول ما يبقى لايف.</div>';
+    $("sheet-cancel").textContent = "تمام";
+    setStatus("متصل · اتحفظ، بنستنى النشر", true);
+    setTimeout(() => { if ($("sheet").classList.contains("on") && $("sheet-title").textContent === "اتحفظ ✓") $("sheet").classList.remove("on"); }, 1100);
+    waitLive(changes).then((live) => {
+      const note = $("live-note");
+      if (note) note.innerHTML = live
+        ? '<span style="color:var(--ok)"><b>بقى لايف ✓</b> — أي لاعب يفتح اللعبة دلوقتي هيشوفه، واللي جوه اللعبة بياخده في خلال دقيقة.</span>'
+        : '<span style="color:var(--bad)">الكوميت اتحفظ، بس الصفحة لسه بتتحدّث. استني دقيقة وجرّبي تاني، أو دوسي «اقرأي كل حاجة من السيرفر من جديد».</span>';
+      setStatus(live ? "متصل · آخر حفظ لايف" : "متصل · مستني النشر", live);
+      toast(live ? "التغيير بقى لايف ✓" : "اتحفظ، والنشر لسه");
+    });
+  } catch (err) {
+    const m = String(err.message || err);
+    const msg = m === "TOKEN_BAD" ? "المفتاح مش مقبول أو انتهى. اعملي واحد جديد من الإعدادات والصقيه."
+      : m === "CONFLICT" ? "حد تاني عدّل الملف في نفس اللحظة. اقفلي الرسالة، اضغطي «اقرأي كل حاجة من السيرفر من جديد»، وبعدين احفظي تاني."
+      : m === "TIMEOUT" ? "جيت هاب مبيردّش. الشبكة واقفة — كل اللي كتبتيه لسه هنا. جرّبي تحفظي تاني بعد شوية."
+      : m === "NET" ? "الشبكة قطعت والحفظ وقف. كل اللي كتبتيه لسه هنا — جرّبي تاني."
+      : m;
+    const landed = commits.map(c => c.file).join(" · ");
+    $("sheet-title").textContent = m === "TOKEN_BAD" ? "المفتاح انتهى" : "مش اتحفظ";
+    const keyBlock = m === "TOKEN_BAD"
+      ? '<div class="note"><b>المفتاح انتهى.</b> جيت هاب رفض المفتاح، والحفظ مش هيشتغل لحد ما تحطي واحد جديد. كل اللي كتبتيه لسه هنا زي ما هو.</div>' +
+        '<a class="btn gold wide" href="' + TOKEN_URL + '" target="_blank" rel="noopener" style="margin-top:10px;display:block;text-align:center;text-decoration:none">افتحي صفحة المفتاح في جيت هاب</a>' +
+        '<div class="hint" style="margin-top:8px">بعد ما تجيبي المفتاح: اقفلي الرسالة دي، افتحي قسم <b>متقدم</b> → <b>المفتاح على التليفون</b>، والصقيه هناك. وبعدين احفظي عادي.</div>'
+      : '<div class="note">' + esc(msg) + "</div>" +
+        (landed ? '<div class="hint">اللي اتحفظ فعلاً: <span class="mono">' + esc(landed) + "</span> — الباقي لسه في الشاشة. دوسي حفظ تاني وكمّلي.</div>" : "");
+    $("sheet-body").innerHTML = keyBlock;
+    $("sheet-ok").classList.add("hidden");
+    $("sheet-cancel").textContent = "تمام";
+    setStatus("فيه مشكلة", false);
+  } finally {
+    S.saving = false; markDirty();
+  }
+}
+$("save").onclick = () => {
+  if (!S.loaded) return;
+  $("sheet-title").textContent = "مراجعة قبل الحفظ";
+  $("sheet-body").innerHTML = diffHtml() + '<div class="hint" style="margin-top:12px">هيتغير في اللعبة اللي فوق بس. أي حاجة تانية في الملفات هتفضل زي ما هي.</div>';
+  $("sheet-ok").classList.remove("hidden");
+  $("sheet-ok").textContent = "تأكيد الحفظ";
+  $("sheet-cancel").textContent = "رجوع";
+  SHEET_OPENED_AT = Date.now();
+  $("sheet").classList.add("on");
+};
+$("sheet-cancel").onclick = () => $("sheet").classList.remove("on");
+let SHEET_OPENED_AT = 0;
+$("sheet-ok").onclick = () => {
+  if (Date.now() - SHEET_OPENED_AT < 700) { toast("راجعي اللي هيتغير الأول"); return; }
+  $("sheet-ok").classList.add("hidden");
+  doSave();
+};
+
+/* ---------- حماية من القفل والرجوع ---------- */
+window.addEventListener("beforeunload", (e) => {
+  if (S.loaded && changedFiles().length) { e.preventDefault(); e.returnValue = "فيه تغييرات مش متحفظة"; return "فيه تغييرات مش متحفظة"; }
+});
+window.addEventListener("popstate", (e) => {
+  const st = e.state && e.state.s;
+  const fromHash = location.hash ? location.hash.slice(1) : "";
+  const want = st || fromHash || "home";
+  NAV_FROM_POP = true;
+  openTab($("sec-" + want) ? want : "home");
+  NAV_FROM_POP = false;
+});
+let NAV_FROM_POP = false;
+
+/* ---------- بداية ---------- */
+(function init() {
+  const t = savedToken();
+  if (!t) { showSetup(); setStatus("محتاجة مفتاح", false); return; }
+  TOKEN = t;
+  $("skeleton").classList.remove("hidden");
+  loadAll().then(() => restoreTab()).catch((err) => {
+    const m = String(err.message || err);
+    TOKEN = "";
+    if (m === "TOKEN_BAD") { forgetToken(); showSetup("المفتاح اللي على التليفون انتهى أو اتلغى. اعملي واحد جديد من الزرار اللي فوق."); setStatus("المفتاح انتهى", false); }
+    else { showSetup("مش عارف أقرأ من جيت هاب: " + esc(m)); setStatus("مشكلة اتصال", false); }
+  });
+})();
+</script>
+</body>
+</html>
+
