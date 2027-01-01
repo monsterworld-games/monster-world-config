@@ -1,7 +1,9 @@
 {
-    "enabled": true,
-    "users": ["monsterworld-games"],
-    "github_client_id": "Ov23liYBSaiCsnhoTKpd",
-    "leaderboard_stat": "mw_last_seen",
-    "note": "users = GitHub usernames allowed to open the in-game admin panel. Put the username you want and commit; the game reads it within a minute."
+ "enabled": false,
+ "users": [
+  "monsterworld-games"
+ ],
+ "github_client_id": "Ov23liYBSaiCsnhoTKpd",
+ "leaderboard_stat": "mw_last_seen",
+ "note": "users = GitHub usernames allowed to open the in-game admin panel. Put the username you want and commit; the game reads it within a minute."
 }
