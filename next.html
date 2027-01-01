@@ -1509,8 +1509,8 @@ $("drag-hide").onclick = () => {
   const t = currentTarget(); const ui = uiObj();
   const r = targetRect(t);
   if (t.key === "mailbox") { ui.mailbox = ui.mailbox || {}; ui.mailbox.hidden = !r.hidden; }
-  else { ui[t.screen][t.node].visible = r.hidden; }
-  toast("تم رجوع العنصر لمكانه");
+  else { ui[t.screen] = ui[t.screen] || {}; ui[t.screen][t.node] = ui[t.screen][t.node] || {}; ui[t.screen][t.node].visible = r.hidden; }
+  toast(r.hidden ? "تم إخفاء العنصر" : "تم إرجاعه");
   markDirty(); renderDrag();
 };
 $("node-add").onclick = () => {
