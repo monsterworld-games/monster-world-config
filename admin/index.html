@@ -2760,7 +2760,8 @@ let NAV_FROM_POP = false;
     try { renderAll(); } catch (e) {}
     try { renderTiles(); } catch (e) {}
     try { renderHeroStats(); } catch (e) {}
-    try { if ($("sub")) $("sub").textContent = "كل حاجة في اللعبة · من الموبايل"; } catch (e) {}
+    try { if ($("sub")) $("sub").textContent = "لوحة التحكم · جيت هاب"; } catch (e) {}
+    setTimeout(() => { try { if ($("sub")) $("sub").textContent = "لوحة التحكم · جيت هاب"; } catch (e) {} }, 900);
     try { if (!draftOffered) { draftOffered = true; offerDraft(); } } catch (e) {}
     try { addReservedCard(); } catch (e) {}
     try { addSkinSkillsSection(); } catch (e) {}
