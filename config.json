@@ -9,7 +9,7 @@
  "maintenance_at": "",
  "maintenance_note": "اللعبه هترجع بنحل جلتش جديد",
  "maintenance_minutes": 60,
- "maintenance_notice": true,
+ "maintenance_notice": false,
  "maintenance_lead_minutes": 2,
  "net_debug": false,
  "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_35.pck",
