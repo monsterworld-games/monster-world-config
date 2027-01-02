@@ -1,28 +1,28 @@
 {
-  "min_version": 1,
-  "latest_version": 1,
-  "locked": false,
-  "online_locked": false,
-  "message": "ساعتين وهخلص",
-  "update_url": "",
-  "announcement": "الصيانه",
-  "maintenance_at": "",
-  "maintenance_note": "اللعبه هترجع بنحل جلتش جديد",
-  "maintenance_minutes": 60,
-  "maintenance_notice": true,
-  "maintenance_lead_minutes": 2,
-  "net_debug": false,
-  "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_35.pck",
-  "patch_version": 35,
-  "patch_sha256": "e91e9869ab36411df6722d7fc3f8ed21ed8312a97ecc1f589d2d52545f37d6b6",
-  "texts": {},
-  "ui": {},
-  "maintenance_notice_show": true,
-  "maintenance_done_show": true,
-  "maintenance_done_text": "هلا",
-  "data": {
-    "skin_skills": {
-      "default": "punch_frost"
-    }
+ "min_version": 1,
+ "latest_version": 1,
+ "locked": false,
+ "online_locked": false,
+ "message": "ساعتين وهخلص",
+ "update_url": "",
+ "announcement": "الصيانه",
+ "maintenance_at": "",
+ "maintenance_note": "اللعبه هترجع بنحل جلتش جديد",
+ "maintenance_minutes": 60,
+ "maintenance_notice": true,
+ "maintenance_lead_minutes": 2,
+ "net_debug": false,
+ "patch_url": "https://monsterworld-games.github.io/monster-world-config/patches/patch_35.pck",
+ "patch_version": 35,
+ "patch_sha256": "e91e9869ab36411df6722d7fc3f8ed21ed8312a97ecc1f589d2d52545f37d6b6",
+ "texts": {},
+ "ui": {},
+ "maintenance_notice_show": true,
+ "maintenance_done_show": true,
+ "maintenance_done_text": "هلا",
+ "data": {
+  "skin_skills": {
+   "default": "punch_frost"
   }
+ }
 }
